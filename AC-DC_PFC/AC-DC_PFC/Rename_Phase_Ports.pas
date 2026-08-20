@@ -18,7 +18,7 @@ Begin
     CurrentSheet := SchServer.GetCurrentSchDocument;
     If CurrentSheet = Nil Then
     Begin
-        ShowError('Please open and focus the schematic document AC-DC_PFC.SchDoc before running this script.');
+        ShowMessage('Please open and focus the schematic document AC-DC_PFC.SchDoc before running this script.');
         Exit;
     End;
 
@@ -149,7 +149,7 @@ Begin
     AddStringParameter('Action', 'All');
     RunProcess('Sch:Zoom');
 
-    ShowInfo('Phase Port Renaming Complete!' + #13#10 +
+    ShowMessage('Phase Port Renaming Complete!' + #13#10 +
              'Total objects updated: ' + IntToStr(UpdateCount) + #13#10#13#10 +
              'Summary of changes:' + #13#10 + ReportStr);
 End;

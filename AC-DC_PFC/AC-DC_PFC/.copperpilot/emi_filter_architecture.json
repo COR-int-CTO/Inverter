@@ -1,0 +1,98 @@
+{
+  "project_name": "AC-DC_PFC",
+  "sheet_name": "AC-DC_PFC.SchDoc",
+  "block_name": "3-Phase 30kW EMI Filter & Input Stage",
+  "input_ratings": {
+    "voltage_line_to_line_vrms": 400,
+    "voltage_line_to_neutral_vrms": 230,
+    "power_kw": 30,
+    "frequency_hz": 50,
+    "nominal_current_irms_a": 43.5,
+    "peak_current_a": 68.3
+  },
+  "subcircuits": [
+    {
+      "name": "Input Power Connector J_IN",
+      "designator": "J_IN",
+      "footprint": "Wurth_REDCUBE_7461096_or_Phoenix_PC35_5P",
+      "pins": [
+        {"pin": "1", "net": "L1_IN", "desc": "Phase A AC Grid Input"},
+        {"pin": "2", "net": "L2_IN", "desc": "Phase B AC Grid Input"},
+        {"pin": "3", "net": "L3_IN", "desc": "Phase C AC Grid Input"},
+        {"pin": "4", "net": "N_IN", "desc": "Neutral Line Input"},
+        {"pin": "5", "net": "PE", "desc": "Protective Earth Chassis"}
+      ]
+    },
+    {
+      "name": "Semiconductor Fuses F1..F3",
+      "components": [
+        {"designator": "F1", "value": "63A 690V aR", "in": "L1_IN", "out": "L1_PROT", "mpn": "FWP-63A14Fa"},
+        {"designator": "F2", "value": "63A 690V aR", "in": "L2_IN", "out": "L2_PROT", "mpn": "FWP-63A14Fa"},
+        {"designator": "F3", "value": "63A 690V aR", "in": "L3_IN", "out": "L3_PROT", "mpn": "FWP-63A14Fa"}
+      ]
+    },
+    {
+      "name": "Surge Protection MOV + GDT",
+      "components": [
+        {"designator": "MOV1", "value": "S20K385 (385VAC)", "pin1": "L1_PROT", "pin2": "N_STAR_PROT"},
+        {"designator": "MOV2", "value": "S20K385 (385VAC)", "pin1": "L2_PROT", "pin2": "N_STAR_PROT"},
+        {"designator": "MOV3", "value": "S20K385 (385VAC)", "pin1": "L3_PROT", "pin2": "N_STAR_PROT"},
+        {"designator": "MOV_N", "value": "S20K385 (385VAC)", "pin1": "N_IN", "pin2": "N_STAR_PROT"},
+        {"designator": "GDT1", "value": "600V 20kA", "pin1": "N_STAR_PROT", "pin2": "PE"}
+      ]
+    },
+    {
+      "name": "Differential Mode Filter Stage 1",
+      "components": [
+        {"designator": "CX1_A", "value": "2.2uF 305VAC X2", "pin1": "L1_PROT", "pin2": "N_IN"},
+        {"designator": "CX1_B", "value": "2.2uF 305VAC X2", "pin1": "L2_PROT", "pin2": "N_IN"},
+        {"designator": "CX1_C", "value": "2.2uF 305VAC X2", "pin1": "L3_PROT", "pin2": "N_IN"},
+        {"designator": "R_BL1_A", "value": "440k (2x220k 1206)", "pin1": "L1_PROT", "pin2": "N_IN"},
+        {"designator": "R_BL1_B", "value": "440k (2x220k 1206)", "pin1": "L2_PROT", "pin2": "N_IN"},
+        {"designator": "R_BL1_C", "value": "440k (2x220k 1206)", "pin1": "L3_PROT", "pin2": "N_IN"}
+      ]
+    },
+    {
+      "name": "Common Mode Choke L_CMC",
+      "designator": "L_CMC1",
+      "value": "1.2mH 50A (4-line)",
+      "core": "Nanocrystalline Vitroperm 500F",
+      "connections": [
+        {"line": "L1", "in": "L1_PROT", "out": "PH_A"},
+        {"line": "L2", "in": "L2_PROT", "out": "PH_B"},
+        {"line": "L3", "in": "L3_PROT", "out": "PH_C"},
+        {"line": "N",  "in": "N_IN",     "out": "N_GND"}
+      ]
+    },
+    {
+      "name": "Differential Mode Filter Stage 2",
+      "components": [
+        {"designator": "CX2_A", "value": "1.5uF 305VAC X2", "pin1": "PH_A", "pin2": "N_GND"},
+        {"designator": "CX2_B", "value": "1.5uF 305VAC X2", "pin1": "PH_B", "pin2": "N_GND"},
+        {"designator": "CX2_C", "value": "1.5uF 305VAC X2", "pin1": "PH_C", "pin2": "N_GND"},
+        {"designator": "R_BL2_A", "value": "440k (2x220k 1206)", "pin1": "PH_A", "pin2": "N_GND"},
+        {"designator": "R_BL2_B", "value": "440k (2x220k 1206)", "pin1": "PH_B", "pin2": "N_GND"},
+        {"designator": "R_BL2_C", "value": "440k (2x220k 1206)", "pin1": "PH_C", "pin2": "N_GND"}
+      ]
+    },
+    {
+      "name": "Common Mode Y2 Filter Stage",
+      "components": [
+        {"designator": "CY_A", "value": "10nF 300VAC Y2", "pin1": "PH_A", "pin2": "PE"},
+        {"designator": "CY_B", "value": "10nF 300VAC Y2", "pin1": "PH_B", "pin2": "PE"},
+        {"designator": "CY_C", "value": "10nF 300VAC Y2", "pin1": "PH_C", "pin2": "PE"},
+        {"designator": "CY_N", "value": "10nF 300VAC Y2", "pin1": "N_GND", "pin2": "PE"}
+      ]
+    },
+    {
+      "name": "Interconnections to Existing Sensing and Relays",
+      "connections": [
+        {"net": "PH_A", "destinations": ["AMC3330 Phase A Divider R91..R93", "Precharge Relay U26 Pin 1"]},
+        {"net": "PH_B", "destinations": ["AMC3330 Phase B Divider R104..R106", "Precharge Relay U27 Pin 1"]},
+        {"net": "PH_C", "destinations": ["AMC3330 Phase C Divider R117..R119", "Precharge Relay U28 Pin 1"]},
+        {"net": "N_GND", "destinations": ["AMC3330 Low-Side Dividers R96/R109/R122", "DC-Link Midpoint J2 (180A)", "Neutral SiC MOSFETs Q2/Q7/Q9 Drains"]},
+        {"net": "PE", "destinations": ["Chassis Ground Terminal J_IN Pin 5", "GDT1", "CY_A..CY_N Star Point"]}
+      ]
+    }
+  ]
+}

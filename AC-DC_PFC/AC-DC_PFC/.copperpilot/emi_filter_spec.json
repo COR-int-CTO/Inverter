@@ -1,0 +1,83 @@
+{
+  "system_spec": {
+    "power_rating_kw": 30.0,
+    "input_voltage_vac_line_to_line": 400.0,
+    "input_voltage_vac_line_to_neutral": 230.0,
+    "frequency_hz": 50.0,
+    "nominal_current_rms_a": 43.48,
+    "max_continuous_current_rms_a": 48.31,
+    "peak_current_a": 68.32
+  },
+  "protection_components": {
+    "fuses": {
+      "quantity": 3,
+      "designators": ["F1", "F2", "F3"],
+      "rating": "63A 690VAC",
+      "type": "High-Speed Semiconductor (aR/gR)",
+      "mpn": "Eaton Bussmann FWP-63A14Fa",
+      "i2t_a2s": 2100
+    },
+    "varistors": {
+      "quantity": 4,
+      "designators": ["MOV1", "MOV2", "MOV3", "MOV_N"],
+      "rating": "385VAC RMS / 505VDC",
+      "energy_j": 320,
+      "i_max_ka": 10,
+      "mpn": "EPCOS/TDK B72220S0381K101 (S20K385)"
+    },
+    "gdt": {
+      "quantity": 1,
+      "designators": ["GDT1"],
+      "sparkover_voltage_v": 600,
+      "impulse_current_ka": 20,
+      "mpn": "Bourns 2095-60-SM-RPLF"
+    }
+  },
+  "filter_components": {
+    "dm_caps_stage1": {
+      "quantity": 3,
+      "designators": ["CX1_A", "CX1_B", "CX1_C"],
+      "value": "2.2uF 305VAC X2",
+      "mpn": "KEMET R463N422000N0M / TDK B32924"
+    },
+    "bleeder_resistors_stage1": {
+      "quantity": 6,
+      "designators": ["R_BL1_A1", "R_BL1_A2", "R_BL1_B1", "R_BL1_B2", "R_BL1_C1", "R_BL1_C2"],
+      "value": "220k 1/4W 1206",
+      "total_per_phase_kohm": 440
+    },
+    "cm_choke": {
+      "quantity": 1,
+      "designators": ["L_CMC1"],
+      "inductance_mh": 1.2,
+      "rated_current_a": 50.0,
+      "core_material": "Nanocrystalline (Vitroperm 500F)",
+      "windings": 4,
+      "pins": {
+        "L1_IN": "Pin 1", "L1_OUT": "Pin 2",
+        "L2_IN": "Pin 3", "L2_OUT": "Pin 4",
+        "L3_IN": "Pin 5", "L3_OUT": "Pin 6",
+        "N_IN": "Pin 7", "N_OUT": "Pin 8"
+      }
+    },
+    "dm_caps_stage2": {
+      "quantity": 3,
+      "designators": ["CX2_A", "CX2_B", "CX2_C"],
+      "value": "1.5uF 305VAC X2",
+      "mpn": "KEMET R463N415000N0M / TDK B32924"
+    },
+    "bleeder_resistors_stage2": {
+      "quantity": 6,
+      "designators": ["R_BL2_A1", "R_BL2_A2", "R_BL2_B1", "R_BL2_B2", "R_BL2_C1", "R_BL2_C2"],
+      "value": "220k 1/4W 1206",
+      "total_per_phase_kohm": 440
+    },
+    "cm_y_caps": {
+      "quantity": 4,
+      "designators": ["CY_A", "CY_B", "CY_C", "CY_N"],
+      "value": "10nF 300VAC Y2",
+      "mpn": "KEMET PHE850 / TDK B32021",
+      "earth_leakage_ma_per_phase": 0.72
+    }
+  }
+}
