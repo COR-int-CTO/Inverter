@@ -109,6 +109,7 @@ Var
     Loc : TLocation;
 Begin
     If Sheet = Nil Then Exit;
+
     Anno := SchServer.CreateSchObject(eAnnotation, eCreate_Default);
     If Anno = Nil Then Exit;
     Loc.X := MilsToCoord(X_Mils);
