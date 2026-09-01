@@ -1,0 +1,317 @@
+Removed Pin From Net: NetName=N_GND Pin=C1-1
+Removed Pin From Net: NetName=N_GND Pin=C2-1
+Removed Pin From Net: NetName=N_GND Pin=C3-1
+Removed Pin From Net: NetName=N_GND Pin=C4-1
+Removed Pin From Net: NetName=N_GND Pin=C5-2
+Removed Pin From Net: NetName=N_GND Pin=C6-1
+Removed Pin From Net: NetName=N_GND Pin=C8-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=J7-1
+Removed Pin From Net: NetName=N_GND Pin=K4-2
+Removed Pin From Net: NetName=NetK1_1 Pin=L1-1
+Removed Pin From Net: NetName=NetC4_2 Pin=L1-2
+Removed Pin From Net: NetName=NetK2_1 Pin=L1-3
+Removed Pin From Net: NetName=NetC6_2 Pin=L1-4
+Removed Pin From Net: NetName=NetK3_1 Pin=L1-5
+Removed Pin From Net: NetName=NetC8_2 Pin=L1-6
+Removed Pin From Net: NetName=NetC4_2 Pin=L2-1
+Removed Pin From Net: NetName=PH_A Pin=L2-2
+Removed Pin From Net: NetName=NetC6_2 Pin=L2-3
+Removed Pin From Net: NetName=PH_B Pin=L2-4
+Removed Pin From Net: NetName=NetC8_2 Pin=L2-5
+Removed Pin From Net: NetName=PH_C Pin=L2-6
+Removed Pin From Net: NetName=N_GND Pin=VR1-1
+Removed Pin From Net: NetName=N_GND Pin=VR2-1
+Removed Pin From Net: NetName=N_GND Pin=VR3-1
+Removed Member From Class: ClassName=AC INPUT-EMI FILTER Member=L1
+Removed Member From Class: ClassName=AC INPUT-EMI FILTER Member=L2
+Change Component Footprint: Designator=U7 Old Footprint=DGK0008A_N New Footprint=DGK0008A_N
+Change Component Footprint: Designator=FB1 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB2 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB3 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB4 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB5 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB6 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB7 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=U1 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=U4 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=U5 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=U9 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=C1 Old Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG New Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG
+Change Component Footprint: Designator=C2 Old Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG New Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG
+Change Component Footprint: Designator=C3 Old Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG New Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG
+Change Component Footprint: Designator=C5 Old Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG New Footprint=FP-DE2_D6_T4_F7_5_d0_6-0-MFG
+Change Component Designator: OldDesignator=   NewDesignator=K1
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(MKP63_300~Y2_472)
+Added Component: Designator=C?(MKP63_300~Y2_472)
+Added Component: Designator=C?(MKP63_300~Y2_472)
+Added Component: Designator=C?(MKP63_300~Y2_472)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(CAP-0603)
+Added Component: Designator=C?(AKMJ-P)
+Added Component: Designator=FB?(FP-BLM21-0_2-t0_85-e0_5-IPC_A)
+Added Component: Designator=FB?(FP-BLM21-0_2-t0_85-e0_5-IPC_A)
+Added Component: Designator=FB?(FP-BLM21-0_2-t0_85-e0_5-IPC_A)
+Added Component: Designator=J?(J_25_15)
+Added Component: Designator=J?(J_25_15)
+Added Component: Designator=L?(high-power ferrite choke 1.5mH 40A)
+Added Component: Designator=L?(high-power ferrite choke 1.5mH 40A)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-2512)
+Added Component: Designator=R?(RES-2512)
+Added Component: Designator=R?(RES-2512)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=R?(RES-0603)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(FP-DDC0005A-IPC_B)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(FP-DDC0005A-IPC_B)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(DGK0008A_N)
+Added Component: Designator=U?(FP-DDC0005A-IPC_B)
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=GND Pin=C?-1
+Added Pin To Net: NetName=PE Pin=C?-1
+Added Pin To Net: NetName=PE Pin=C?-1
+Added Pin To Net: NetName=PE Pin=C?-1
+Added Pin To Net: NetName=PE Pin=C?-1
+Added Pin To Net: NetName=PH_A Pin=C?-2
+Added Pin To Net: NetName=PH_B Pin=C?-2
+Added Pin To Net: NetName=PH_C Pin=C?-2
+Added Pin To Net: NetName=+5 Pin=FB?-2
+Added Pin To Net: NetName=+5 Pin=FB?-2
+Added Pin To Net: NetName=+5 Pin=FB?-2
+Added Pin To Net: NetName=NetC4_2 Pin=L?-1
+Added Pin To Net: NetName=NetK1_1 Pin=L?-1
+Added Pin To Net: NetName=NetC4_2 Pin=L?-2
+Added Pin To Net: NetName=PH_A Pin=L?-2
+Added Pin To Net: NetName=NetC6_2 Pin=L?-3
+Added Pin To Net: NetName=NetK2_1 Pin=L?-3
+Added Pin To Net: NetName=NetC6_2 Pin=L?-4
+Added Pin To Net: NetName=PH_B Pin=L?-4
+Added Pin To Net: NetName=NetC8_2 Pin=L?-5
+Added Pin To Net: NetName=NetK3_1 Pin=L?-5
+Added Pin To Net: NetName=NetC8_2 Pin=L?-6
+Added Pin To Net: NetName=PH_C Pin=L?-6
+Added Pin To Net: NetName=N_GND Pin=L?-7
+Added Pin To Net: NetName=GND Pin=U?-2
+Added Pin To Net: NetName=GND Pin=U?-2
+Added Pin To Net: NetName=GND Pin=U?-2
+Added Pin To Net: NetName=GND Pin=U?-4
+Added Pin To Net: NetName=GND Pin=U?-4
+Added Pin To Net: NetName=GND Pin=U?-4
+Added Pin To Net: NetName=+3V3_B Pin=C?-2
+Added Pin To Net: NetName=+3V3_B Pin=C?-2
+Added Pin To Net: NetName=+3V3_B Pin=C?-2
+Added Pin To Net: NetName=+3V3_B Pin=U?-5
+Added Pin To Net: NetName=+3V3_B Pin=U?-8
+Added Net: Name=+3V3_B
+Added Pin To Net: NetName=+3V3_C Pin=C?-2
+Added Pin To Net: NetName=+3V3_C Pin=C?-2
+Added Pin To Net: NetName=+3V3_C Pin=C?-2
+Added Pin To Net: NetName=+3V3_C Pin=U?-5
+Added Pin To Net: NetName=+3V3_C Pin=U?-8
+Added Net: Name=+3V3_C
+Added Pin To Net: NetName=+3V3_N Pin=C?-2
+Added Pin To Net: NetName=+3V3_N Pin=C?-2
+Added Pin To Net: NetName=+3V3_N Pin=C?-2
+Added Pin To Net: NetName=+3V3_N Pin=U?-5
+Added Pin To Net: NetName=+3V3_N Pin=U?-8
+Added Net: Name=+3V3_N
+Added Pin To Net: NetName=N Pin=C1-1
+Added Pin To Net: NetName=N Pin=C2-1
+Added Pin To Net: NetName=N Pin=C3-1
+Added Pin To Net: NetName=N Pin=J?-1
+Added Pin To Net: NetName=N Pin=J?-1
+Added Pin To Net: NetName=N Pin=L?-8
+Added Pin To Net: NetName=N Pin=VR1-1
+Added Pin To Net: NetName=N Pin=VR2-1
+Added Pin To Net: NetName=N Pin=VR3-1
+Added Net: Name=N
+Added Pin To Net: NetName=NetC4_1 Pin=C4-1
+Added Pin To Net: NetName=NetC4_1 Pin=C6-1
+Added Pin To Net: NetName=NetC4_1 Pin=C8-1
+Added Pin To Net: NetName=NetC4_1 Pin=L?-7
+Added Pin To Net: NetName=NetC4_1 Pin=L?-8
+Added Net: Name=NetC4_1
+Added Pin To Net: NetName=NetC5_2 Pin=C5-2
+Added Pin To Net: NetName=NetC5_2 Pin=C?-2
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J7-1
+Added Pin To Net: NetName=NetC5_2 Pin=J?-2
+Added Pin To Net: NetName=NetC5_2 Pin=J?-2
+Added Pin To Net: NetName=NetC5_2 Pin=K4-2
+Added Net: Name=NetC5_2
+Added Pin To Net: NetName=NetC?_2 Pin=C?-2
+Added Pin To Net: NetName=NetC?_2 Pin=C?-2
+Added Pin To Net: NetName=NetC?_2 Pin=FB?-1
+Added Pin To Net: NetName=NetC?_2 Pin=U?-3
+Added Pin To Net: NetName=NetC?_2 Pin=U?-4
+Added Net: Name=NetC?_2
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Add Net: Net with name "NetC?_2" already exists
+Added Pin To Net: NetName=NetR?_1 Pin=R?-1
+Added Pin To Net: NetName=NetR?_1 Pin=R?-1
+Added Pin To Net: NetName=NetR?_1 Pin=R?-2
+Added Pin To Net: NetName=NetR?_1 Pin=T4-2
+Added Net: Name=NetR?_1
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Add Net: Net with name "NetR?_1" already exists
+Added Pin To Net: NetName=NetR?_2 Pin=R?-2
+Added Pin To Net: NetName=NetR?_2 Pin=R?-2
+Added Pin To Net: NetName=NetR?_2 Pin=R?-2
+Added Pin To Net: NetName=NetR?_2 Pin=T1-1
+Added Net: Name=NetR?_2
+Add Net: Net with name "NetR?_2" already exists
+Add Net: Net with name "NetR?_2" already exists
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 330pF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 300VAC 4.7nF Y2
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 300VAC 4.7nF Y2
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 300VAC 4.7nF Y2
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 300VAC 4.7nF Y2
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? 0.1uF
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component C? CAP_Y/Y1
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component FB? BLM21PG221SN1D
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component FB? BLM21PG221SN1D
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component FB? BLM21PG221SN1D
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component J? Jumper
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component J? Jumper
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component L? 1.5mH 40A
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component L? 1.5mH 40A
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 62
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 62
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 62
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 50
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 50
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 50
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 12K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component R? 15K
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? REF2033AIDDCT
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? REF2033AIDDCT
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? OPA2376AIDGKR
+Added Member To Class: ClassName=AC INPUT-EMI FILTER Member=Component U? REF2033AIDDCT
+Added Rule: Name=Schematic Supply Nets_13
+Added Rule: Name=Schematic Supply Nets_14
+Added Rule: Name=Schematic Supply Nets_15
+Added Rule: Name=Schematic Supply Nets_16
