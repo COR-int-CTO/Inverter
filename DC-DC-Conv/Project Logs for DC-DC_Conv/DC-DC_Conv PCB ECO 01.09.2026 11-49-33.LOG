@@ -1,4 +1,0 @@
-Removed Pin From Net: NetName=GND Pin=C123-1
-Removed Pin From Net: NetName=GND Pin=C125-1
-Added Pin To Net: NetName=PE Pin=C123-1
-Added Pin To Net: NetName=PE Pin=C125-1
