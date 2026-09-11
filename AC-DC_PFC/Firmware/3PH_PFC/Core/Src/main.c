@@ -65,7 +65,19 @@ const osThreadAttr_t defaultTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
   .stack_size = 128 * 4
 };
+/* Definitions for AdcMonitoringTa */
+osThreadId_t AdcMonitoringTaHandle;
+const osThreadAttr_t AdcMonitoringTa_attributes = {
+  .name = "AdcMonitoringTa",
+  .priority = (osPriority_t) osPriorityLow,
+  .stack_size = 256 * 4
+};
 /* USER CODE BEGIN PV */
+volatile uint16_t adc1_value = 0;
+volatile uint16_t adc2_value = 0;
+volatile uint16_t adc3_value = 0;
+volatile uint16_t adc4_value = 0;
+volatile uint16_t adc5_value = 0;
 
 /* USER CODE END PV */
 
@@ -84,9 +96,11 @@ static void MX_DAC2_Init(void);
 static void MX_FDCAN1_Init(void);
 static void MX_USART3_UART_Init(void);
 void StartDefaultTask(void *argument);
+void ADC_Monitor(void *argument);
 
 /* USER CODE BEGIN PFP */
-
+static void HRTIM_ADC_CMP3_Init(void);
+static void HRTIM_ADC_Trigger_Init(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -161,6 +175,71 @@ int main(void)
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
 
+
+  /* ============================================================
+   * ADC1: HRTIM TRG1 -> ADC conversion
+   * ============================================================ */
+
+  if (HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED) != HAL_OK)
+  {
+      Error_Handler();
+  }
+
+
+
+  if (HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED) != HAL_OK)
+	{
+		Error_Handler();
+	}
+
+
+
+if (HAL_ADCEx_Calibration_Start(&hadc3, ADC_SINGLE_ENDED) != HAL_OK)
+	{
+		Error_Handler();
+	}
+
+
+
+if (HAL_ADCEx_Calibration_Start(&hadc4, ADC_SINGLE_ENDED) != HAL_OK)
+	{
+		Error_Handler();
+	}
+
+
+if (HAL_ADCEx_Calibration_Start(&hadc5, ADC_SINGLE_ENDED) != HAL_OK)
+	{
+		Error_Handler();
+	}
+
+
+
+if (HAL_ADC_Start_IT(&hadc1) != HAL_OK)
+{
+ Error_Handler();
+}
+
+if (HAL_ADC_Start_IT(&hadc2) != HAL_OK)
+{
+	Error_Handler();
+}
+
+if (HAL_ADC_Start_IT(&hadc3) != HAL_OK)
+{
+	Error_Handler();
+}
+
+if (HAL_ADC_Start(&hadc4) != HAL_OK)
+{
+	Error_Handler();
+}
+
+
+if (HAL_ADC_Start(&hadc5) != HAL_OK)
+{
+	Error_Handler();
+}
+
   printf("\r\n");
   printf("========================================\r\n");
   printf("STM32G474 START\r\n");
@@ -223,6 +302,9 @@ int main(void)
 
   printf("========================================\r\n");
 
+
+  HRTIM_ADC_CMP3_Init();
+  HRTIM_ADC_Trigger_Init();
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -247,6 +329,9 @@ int main(void)
   /* Create the thread(s) */
   /* creation of defaultTask */
   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+
+  /* creation of AdcMonitoringTa */
+  AdcMonitoringTaHandle = osThreadNew(ADC_Monitor, NULL, &AdcMonitoringTa_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -350,8 +435,8 @@ static void MX_ADC1_Init(void)
   hadc1.Init.ContinuousConvMode = DISABLE;
   hadc1.Init.NbrOfConversion = 1;
   hadc1.Init.DiscontinuousConvMode = DISABLE;
-  hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
+  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc1.Init.DMAContinuousRequests = DISABLE;
   hadc1.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc1.Init.OversamplingMode = DISABLE;
@@ -417,8 +502,8 @@ static void MX_ADC2_Init(void)
   hadc2.Init.ContinuousConvMode = DISABLE;
   hadc2.Init.NbrOfConversion = 1;
   hadc2.Init.DiscontinuousConvMode = DISABLE;
-  hadc2.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc2.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc2.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
+  hadc2.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc2.Init.DMAContinuousRequests = DISABLE;
   hadc2.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc2.Init.OversamplingMode = DISABLE;
@@ -477,8 +562,8 @@ static void MX_ADC3_Init(void)
   hadc3.Init.ContinuousConvMode = DISABLE;
   hadc3.Init.NbrOfConversion = 1;
   hadc3.Init.DiscontinuousConvMode = DISABLE;
-  hadc3.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc3.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc3.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
+  hadc3.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc3.Init.DMAContinuousRequests = DISABLE;
   hadc3.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc3.Init.OversamplingMode = DISABLE;
@@ -544,8 +629,8 @@ static void MX_ADC4_Init(void)
   hadc4.Init.ContinuousConvMode = DISABLE;
   hadc4.Init.NbrOfConversion = 1;
   hadc4.Init.DiscontinuousConvMode = DISABLE;
-  hadc4.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc4.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc4.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
+  hadc4.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc4.Init.DMAContinuousRequests = DISABLE;
   hadc4.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc4.Init.OversamplingMode = DISABLE;
@@ -603,8 +688,8 @@ static void MX_ADC5_Init(void)
   hadc5.Init.ContinuousConvMode = DISABLE;
   hadc5.Init.NbrOfConversion = 1;
   hadc5.Init.DiscontinuousConvMode = DISABLE;
-  hadc5.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc5.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc5.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
+  hadc5.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc5.Init.DMAContinuousRequests = DISABLE;
   hadc5.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc5.Init.OversamplingMode = DISABLE;
@@ -787,8 +872,7 @@ static void MX_HRTIM1_Init(void)
 
   /* USER CODE END HRTIM1_Init 0 */
 
-  HRTIM_FaultCfgTypeDef pFaultCfg = {0};
-  HRTIM_FaultBlankingCfgTypeDef pFaultBlkCfg = {0};
+  HRTIM_ADCTriggerCfgTypeDef pADCTriggerCfg = {0};
   HRTIM_TimeBaseCfgTypeDef pTimeBaseCfg = {0};
   HRTIM_TimerCtlTypeDef pTimerCtl = {0};
   HRTIM_TimerCfgTypeDef pTimerCfg = {0};
@@ -814,30 +898,16 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  if (HAL_HRTIM_FaultPrescalerConfig(&hhrtim1, HRTIM_FAULTPRESCALER_DIV1) != HAL_OK)
+  pADCTriggerCfg.UpdateSource = HRTIM_ADCTRIGGERUPDATE_TIMER_A;
+  pADCTriggerCfg.Trigger = HRTIM_ADCTRIGGEREVENT13_TIMERA_RESET;
+  if (HAL_HRTIM_ADCTriggerConfig(&hhrtim1, HRTIM_ADCTRIGGER_1, &pADCTriggerCfg) != HAL_OK)
   {
     Error_Handler();
   }
-  pFaultCfg.Source = HRTIM_FAULTSOURCE_DIGITALINPUT;
-  pFaultCfg.Polarity = HRTIM_FAULTPOLARITY_HIGH;
-  pFaultCfg.Filter = HRTIM_FAULTFILTER_NONE;
-  pFaultCfg.Lock = HRTIM_FAULTLOCK_READWRITE;
-  if (HAL_HRTIM_FaultConfig(&hhrtim1, HRTIM_FAULT_1, &pFaultCfg) != HAL_OK)
+  if (HAL_HRTIM_ADCPostScalerConfig(&hhrtim1, HRTIM_ADCTRIGGER_1, 0x0) != HAL_OK)
   {
     Error_Handler();
   }
-  pFaultBlkCfg.Threshold = 0;
-  pFaultBlkCfg.ResetMode = HRTIM_FAULTCOUNTERRST_UNCONDITIONAL;
-  pFaultBlkCfg.BlankingSource = HRTIM_FAULTBLANKINGMODE_RSTALIGNED;
-  if (HAL_HRTIM_FaultCounterConfig(&hhrtim1, HRTIM_FAULT_1, &pFaultBlkCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_HRTIM_FaultBlankingConfigAndEnable(&hhrtim1, HRTIM_FAULT_1, &pFaultBlkCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  HAL_HRTIM_FaultModeCtl(&hhrtim1, HRTIM_FAULT_1, HRTIM_FAULTMODECTL_ENABLED);
   pTimeBaseCfg.Period = 0xA36;
   pTimeBaseCfg.RepetitionCounter = 0x00;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_MUL2;
@@ -847,6 +917,8 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCtl.UpDownMode = HRTIM_TIMERUPDOWNMODE_UPDOWN;
+  pTimerCtl.TrigHalf = HRTIM_TIMERTRIGHALF_DISABLED;
+  pTimerCtl.GreaterCMP3 = HRTIM_TIMERGTCMP3_EQUAL;
   pTimerCtl.GreaterCMP1 = HRTIM_TIMERGTCMP1_EQUAL;
   pTimerCtl.DualChannelDacEnable = HRTIM_TIMER_DCDE_DISABLED;
   if (HAL_HRTIM_WaveformTimerControl(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, &pTimerCtl) != HAL_OK)
@@ -899,8 +971,21 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pCompareCfg.CompareValue = 0x51B;
+  pCompareCfg.CompareValue = 0x28C;
   if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, HRTIM_COMPAREUNIT_1, &pCompareCfg) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  pCompareCfg.CompareValue = 0x51B;
+  pCompareCfg.AutoDelayedMode = HRTIM_AUTODELAYEDMODE_REGULAR;
+  pCompareCfg.AutoDelayedTimeout = 0x0000;
+
+  if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, HRTIM_COMPAREUNIT_2, &pCompareCfg) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  pCompareCfg.CompareValue = 0x7A8;
+  if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, HRTIM_COMPAREUNIT_3, &pCompareCfg) != HAL_OK)
   {
     Error_Handler();
   }
@@ -933,7 +1018,7 @@ static void MX_HRTIM1_Init(void)
   }
   pOutputCfg.Polarity = HRTIM_OUTPUTPOLARITY_HIGH;
   pOutputCfg.SetSource = HRTIM_OUTPUTSET_TIMPER;
-  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP1;
+  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP2;
   pOutputCfg.IdleMode = HRTIM_OUTPUTIDLEMODE_NONE;
   pOutputCfg.IdleLevel = HRTIM_OUTPUTIDLELEVEL_INACTIVE;
   pOutputCfg.FaultLevel = HRTIM_OUTPUTFAULTLEVEL_NONE;
@@ -989,6 +1074,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
+  pCompareCfg.CompareValue = 0x51B;
   if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_COMPAREUNIT_1, &pCompareCfg) != HAL_OK)
   {
     Error_Handler();
@@ -1153,7 +1239,17 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, GPIO_PIN_10, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin : LED_1_Pin */
+  GPIO_InitStruct.Pin = LED_1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(LED_1_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : PD10 */
   GPIO_InitStruct.Pin = GPIO_PIN_10;
@@ -1168,6 +1264,115 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    if (hadc->Instance == ADC1)
+    {
+    	 adc1_value = HAL_ADC_GetValue(hadc);
+        HAL_GPIO_TogglePin(GPIOF, GPIO_PIN_10);
+    }
+    if (hadc->Instance == ADC2)
+        {
+        	 adc2_value = HAL_ADC_GetValue(hadc);
+
+        }
+    if (hadc->Instance == ADC3)
+           {
+           	 adc3_value = HAL_ADC_GetValue(hadc);
+
+           }
+
+    if (hadc->Instance == ADC4)
+	   {
+		 adc4_value = HAL_ADC_GetValue(hadc);
+
+	   }
+    if (hadc->Instance == ADC5)
+   	   {
+   		 adc5_value = HAL_ADC_GetValue(hadc);
+
+   	   }
+
+
+}
+
+
+
+
+
+
+static void HRTIM_ADC_CMP3_Init(void)
+{
+    HRTIM_CompareCfgTypeDef pCompareCfg = {0};
+
+    /*
+     * Current PWM:
+     *
+     * PER  = 2614
+     * CMP2 = 1307
+     *
+     * PWM HIGH interval: PER -> CMP2
+     *
+     * Midpoint:
+     *     (PER + CMP2) / 2
+     *   = (2614 + 1307) / 2
+     *   = 1960
+     *   = 0x7A8
+     */
+    pCompareCfg.CompareValue = 0x7A8;
+
+    pCompareCfg.AutoDelayedMode = HRTIM_AUTODELAYEDMODE_REGULAR;
+    pCompareCfg.AutoDelayedTimeout = 0x0000;
+
+    if (HAL_HRTIM_WaveformCompareConfig(
+            &hhrtim1,
+            HRTIM_TIMERINDEX_TIMER_A,
+            HRTIM_COMPAREUNIT_3,
+            &pCompareCfg) != HAL_OK)
+    {
+        Error_Handler();
+    }
+}
+
+
+
+static void HRTIM_ADC_Trigger_Init(void)
+{
+    HRTIM_ADCTriggerCfgTypeDef pADCTriggerCfg = {0};
+
+    pADCTriggerCfg.UpdateSource = HRTIM_ADCTRIGGERUPDATE_TIMER_A;
+    pADCTriggerCfg.Trigger =
+        HRTIM_ADCTRIGGEREVENT13_TIMERA_CMP3;
+
+    if (HAL_HRTIM_ADCTriggerConfig(
+            &hhrtim1,
+            HRTIM_ADCTRIGGER_1,
+            &pADCTriggerCfg) != HAL_OK)
+    {
+        Error_Handler();
+    }
+
+    MODIFY_REG(
+        hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].TIMxCR2,
+        HRTIM_TIMCR2_ADROM,
+        HRTIM_TIMCR2_ADROM_0
+    );
+
+    /*
+     * ADC trigger postscaler = 1 event
+     */
+    if (HAL_HRTIM_ADCPostScalerConfig(&hhrtim1, HRTIM_ADCTRIGGER_1,0x0) != HAL_OK)
+    {
+        Error_Handler();
+    }
+}
+
+
+
+
+
+
+
 
 /* USER CODE END 4 */
 
@@ -1187,6 +1392,31 @@ void StartDefaultTask(void *argument)
     osDelay(1);
   }
   /* USER CODE END 5 */
+}
+
+/* USER CODE BEGIN Header_ADC_Monitor */
+/**
+* @brief Function implementing the AdcMonitoringTa thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_ADC_Monitor */
+void ADC_Monitor(void *argument)
+{
+  /* USER CODE BEGIN ADC_Monitor */
+  /* Infinite loop */
+  for(;;)
+  {
+	  uint16_t value1 = adc1_value;
+	  uint16_t value2 = adc2_value;
+	  uint16_t value3 = adc3_value;
+	  uint16_t value4 = adc4_value;
+	  uint16_t value5 = adc5_value;
+
+	  printf("ADC1 = %u ADC2 = %u ADC3 = %u ADC4 = %u ADC5 = %u  \r\n", value1,value2,value3,value4,value5);
+    osDelay(1000);
+  }
+  /* USER CODE END ADC_Monitor */
 }
 
 /**

@@ -1,0 +1,14 @@
+../Core/Src/stm32g4xx_it.c:73:6:NMI_Handler	1
+../Core/Src/stm32g4xx_it.c:88:6:HardFault_Handler	1
+../Core/Src/stm32g4xx_it.c:103:6:MemManage_Handler	1
+../Core/Src/stm32g4xx_it.c:118:6:BusFault_Handler	1
+../Core/Src/stm32g4xx_it.c:133:6:UsageFault_Handler	1
+../Core/Src/stm32g4xx_it.c:148:6:DebugMon_Handler	1
+../Core/Src/stm32g4xx_it.c:161:6:SysTick_Handler	2
+../Core/Src/stm32g4xx_it.c:194:6:ADC1_2_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:209:6:HRTIM1_Master_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:223:6:HRTIM1_TIMA_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:237:6:HRTIM1_TIMB_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:251:6:HRTIM1_TIMC_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:265:6:HRTIM1_TIMD_IRQHandler	1
+../Core/Src/stm32g4xx_it.c:279:6:HRTIM1_FLT_IRQHandler	1
