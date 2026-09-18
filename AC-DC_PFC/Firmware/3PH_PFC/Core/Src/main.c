@@ -55,7 +55,6 @@ FDCAN_HandleTypeDef hfdcan1;
 
 HRTIM_HandleTypeDef hhrtim1;
 
-UART_HandleTypeDef huart1;
 UART_HandleTypeDef huart3;
 
 /* Definitions for defaultTask */
@@ -90,7 +89,6 @@ static void MX_ADC2_Init(void);
 static void MX_ADC3_Init(void);
 static void MX_ADC4_Init(void);
 static void MX_ADC5_Init(void);
-static void MX_USART1_UART_Init(void);
 static void MX_DAC1_Init(void);
 static void MX_DAC2_Init(void);
 static void MX_FDCAN1_Init(void);
@@ -168,143 +166,95 @@ int main(void)
   MX_ADC3_Init();
   MX_ADC4_Init();
   MX_ADC5_Init();
-  MX_USART1_UART_Init();
   MX_DAC1_Init();
   MX_DAC2_Init();
   MX_FDCAN1_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
 
-
-  /* ============================================================
-   * ADC1: HRTIM TRG1 -> ADC conversion
-   * ============================================================ */
-
+  /* ============================================================ * 1. ADC calibration * ============================================================ */
+  printf("ADC calibration...\r\n");
   if (HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED) != HAL_OK)
-  {
-      Error_Handler();
-  }
-
-
-
+  { printf("ERROR: ADC1 calibration\r\n");
+  Error_Handler(); }
   if (HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED) != HAL_OK)
-	{
-		Error_Handler();
-	}
-
-
-
-if (HAL_ADCEx_Calibration_Start(&hadc3, ADC_SINGLE_ENDED) != HAL_OK)
-	{
-		Error_Handler();
-	}
-
-
-
-if (HAL_ADCEx_Calibration_Start(&hadc4, ADC_SINGLE_ENDED) != HAL_OK)
-	{
-		Error_Handler();
-	}
-
-
-if (HAL_ADCEx_Calibration_Start(&hadc5, ADC_SINGLE_ENDED) != HAL_OK)
-	{
-		Error_Handler();
-	}
-
-
-
-if (HAL_ADC_Start_IT(&hadc1) != HAL_OK)
-{
- Error_Handler();
-}
-
-if (HAL_ADC_Start_IT(&hadc2) != HAL_OK)
-{
-	Error_Handler();
-}
-
-if (HAL_ADC_Start_IT(&hadc3) != HAL_OK)
-{
-	Error_Handler();
-}
-
-if (HAL_ADC_Start(&hadc4) != HAL_OK)
-{
-	Error_Handler();
-}
-
-
-if (HAL_ADC_Start(&hadc5) != HAL_OK)
-{
-	Error_Handler();
-}
-
-  printf("\r\n");
-  printf("========================================\r\n");
-  printf("STM32G474 START\r\n");
-  printf("========================================\r\n");
-
-  printf("SystemCoreClock = %lu Hz\r\n", SystemCoreClock);
-  printf("HCLK            = %lu Hz\r\n", HAL_RCC_GetHCLKFreq());
-  printf("PCLK1           = %lu Hz\r\n", HAL_RCC_GetPCLK1Freq());
-  printf("PCLK2           = %lu Hz\r\n", HAL_RCC_GetPCLK2Freq());
-
-  printf("HRTIM init OK\r\n");
-
-  if (HAL_HRTIM_WaveformOutputStart(
-          &hhrtim1,
-          HRTIM_OUTPUT_TA1 |
-          HRTIM_OUTPUT_TA2 |
-          HRTIM_OUTPUT_TB1 |
-          HRTIM_OUTPUT_TB2 |
-          HRTIM_OUTPUT_TC1 |
-          HRTIM_OUTPUT_TC2 |
-          HRTIM_OUTPUT_TD1 |
-          HRTIM_OUTPUT_TD2) != HAL_OK)
-  {
-      printf("ERROR: WaveformOutputStart\r\n");
-      Error_Handler();
-  }
-
-  printf("HRTIM TA1 + TA2 + TB1 + TB2 + TC1 + TC2 + TD1 + TD2 outputs started\r\n");
-
-
-  if (HAL_HRTIM_WaveformCounterStart(
-          &hhrtim1,
-          HRTIM_TIMERID_TIMER_A |
-          HRTIM_TIMERID_TIMER_B |
-          HRTIM_TIMERID_TIMER_C |
-          HRTIM_TIMERID_TIMER_D) != HAL_OK)
-  {
-      printf("ERROR: WaveformCounterStart\r\n");
-      Error_Handler();
-  }
-
-  printf("HRTIM Timer A + B + C + D started\r\n");
-
-  printf("OENR       = 0x%08lX\r\n",
-         (unsigned long)HRTIM1->sCommonRegs.OENR);
-
-  printf("TIMA PER   = 0x%04lX\r\n",
-         (unsigned long)HRTIM1->sTimerxRegs[0].PERxR);
-
-  printf("TIMA CMP1  = 0x%04lX\r\n",
-         (unsigned long)HRTIM1->sTimerxRegs[0].CMP1xR);
-
-  printf("TIMA CNT   = 0x%04lX\r\n",
-         (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
-
-  HAL_Delay(10);
-
-  printf("TIMA CNT+10ms = 0x%04lX\r\n",
-         (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
-
-  printf("========================================\r\n");
-
-
-  HRTIM_ADC_CMP3_Init();
-  HRTIM_ADC_Trigger_Init();
+  { printf("ERROR: ADC2 calibration\r\n");
+  Error_Handler(); }
+  if (HAL_ADCEx_Calibration_Start(&hadc3, ADC_SINGLE_ENDED) != HAL_OK) {
+	  printf("ERROR: ADC3 calibration\r\n");
+	  Error_Handler(); }
+  if (HAL_ADCEx_Calibration_Start(&hadc4, ADC_SINGLE_ENDED) != HAL_OK) {
+	  printf("ERROR: ADC4 calibration\r\n");
+	  Error_Handler(); }
+  if (HAL_ADCEx_Calibration_Start(&hadc5, ADC_SINGLE_ENDED) != HAL_OK) {
+	  printf("ERROR: ADC5 calibration\r\n");
+	  Error_Handler(); }
+      printf("ADC calibration OK\r\n");
+	  /* ============================================================ *
+	   * 2. Configure HRTIM ADC compare event *
+	   * * CMP3 = point where ADC conversion will be triggered *
+	   * ============================================================ */
+	  printf("HRTIM ADC CMP3 init...\r\n"); HRTIM_ADC_CMP3_Init();
+	  printf("HRTIM ADC CMP3 OK\r\n");
+	  /* ============================================================
+	   * * 3. Configure HRTIM ADC trigger *
+	   * * Timer A CMP3 -> ADC Trigger 1
+	   * * ============================================================ */
+	  printf("HRTIM ADC Trigger init...\r\n");
+	  HRTIM_ADC_Trigger_Init();
+	  printf("HRTIM ADC Trigger OK\r\n");
+	  /* ============================================================
+	   * * 4. Start ADCs * * IMPORTANT: * ADCs are armed BEFORE HRTIM counter starts.
+	   *  * Therefore the first HRTIM TRG1 event can immediately * start an ADC conversion.
+	   *  * ============================================================ */
+	      printf("Starting ADCs...\r\n");
+	  if (HAL_ADC_Start_IT(&hadc1) != HAL_OK) {
+		  printf("ERROR: ADC1 Start_IT\r\n");
+		  Error_Handler(); }
+	  if (HAL_ADC_Start_IT(&hadc2) != HAL_OK) {
+		  printf("ERROR: ADC2 Start_IT\r\n");
+		  Error_Handler(); }
+	  if (HAL_ADC_Start_IT(&hadc3) != HAL_OK) {
+		  printf("ERROR: ADC3 Start_IT\r\n");
+		  Error_Handler(); }
+	  if (HAL_ADC_Start_IT(&hadc4) != HAL_OK) {
+		  printf("ERROR: ADC4 Start\r\n");
+		  Error_Handler(); }
+	  if (HAL_ADC_Start_IT(&hadc5) != HAL_OK) {
+		  printf("ERROR: ADC5 Start\r\n");
+		  Error_Handler(); }
+	      printf("ADCs started\r\n");
+	  /* ============================================================ * 5. Diagnostics * ============================================================ */
+	  printf("\r\n"); printf("========================================\r\n");
+	  printf("STM32G474 START\r\n"); printf("========================================\r\n");
+	  printf("SystemCoreClock = %lu Hz\r\n", SystemCoreClock);
+	  printf("HCLK = %lu Hz\r\n", HAL_RCC_GetHCLKFreq());
+	  printf("PCLK1 = %lu Hz\r\n", HAL_RCC_GetPCLK1Freq());
+	  printf("PCLK2 = %lu Hz\r\n", HAL_RCC_GetPCLK2Freq());
+	  printf("HRTIM init OK\r\n");
+	  /* ============================================================
+	   * * 6. Enable HRTIM outputs * * Counters are still stopped at this point.
+	   * * ============================================================ */
+	  if (HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TA1 |
+			  HRTIM_OUTPUT_TA2 | HRTIM_OUTPUT_TB1 | HRTIM_OUTPUT_TB2 |
+			  HRTIM_OUTPUT_TC1 | HRTIM_OUTPUT_TC2 | HRTIM_OUTPUT_TD1 |
+			  HRTIM_OUTPUT_TD2) != HAL_OK) {
+		  printf("ERROR: WaveformOutputStart\r\n"); Error_Handler(); }
+	  printf("HRTIM outputs enabled\r\n");
+	  /* ============================================================
+	   * * 7. Start HRTIM counters * * THIS is what actually starts generating CMP3 events.
+	   *  * ADCs are already armed at this point.
+	   *   * ============================================================ */
+	  if (HAL_HRTIM_WaveformCounterStart( &hhrtim1, HRTIM_TIMERID_TIMER_A | HRTIM_TIMERID_TIMER_B | HRTIM_TIMERID_TIMER_C | HRTIM_TIMERID_TIMER_D) != HAL_OK) {
+		  printf("ERROR: WaveformCounterStart\r\n"); Error_Handler(); }
+	  printf("HRTIM Timer A + B + C + D started\r\n");
+	  /* ============================================================ * 8. HRTIM diagnostics * ============================================================ */
+	  printf("OENR = 0x%08lX\r\n", (unsigned long)HRTIM1->sCommonRegs.OENR);
+	  printf("TIMA PER = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].PERxR);
+	  printf("TIMA CMP1 = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CMP1xR);
+	  printf("TIMA CNT = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR); HAL_Delay(10);
+	  printf("TIMA CNT+10ms = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
+	  printf("========================================\r\n");
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -429,11 +379,11 @@ static void MX_ADC1_Init(void)
   hadc1.Init.Resolution = ADC_RESOLUTION_12B;
   hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc1.Init.GainCompensation = 0;
-  hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
+  hadc1.Init.EOCSelection = ADC_EOC_SEQ_CONV;
   hadc1.Init.LowPowerAutoWait = DISABLE;
   hadc1.Init.ContinuousConvMode = DISABLE;
-  hadc1.Init.NbrOfConversion = 1;
+  hadc1.Init.NbrOfConversion = 2;
   hadc1.Init.DiscontinuousConvMode = DISABLE;
   hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
@@ -461,6 +411,15 @@ static void MX_ADC1_Init(void)
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_2;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -496,11 +455,11 @@ static void MX_ADC2_Init(void)
   hadc2.Init.Resolution = ADC_RESOLUTION_12B;
   hadc2.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc2.Init.GainCompensation = 0;
-  hadc2.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc2.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  hadc2.Init.ScanConvMode = ADC_SCAN_ENABLE;
+  hadc2.Init.EOCSelection = ADC_EOC_SEQ_CONV;
   hadc2.Init.LowPowerAutoWait = DISABLE;
   hadc2.Init.ContinuousConvMode = DISABLE;
-  hadc2.Init.NbrOfConversion = 1;
+  hadc2.Init.NbrOfConversion = 2;
   hadc2.Init.DiscontinuousConvMode = DISABLE;
   hadc2.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc2.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
@@ -520,6 +479,15 @@ static void MX_ADC2_Init(void)
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_5;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -641,7 +609,7 @@ static void MX_ADC4_Init(void)
 
   /** Configure Regular Channel
   */
-  sConfig.Channel = ADC_CHANNEL_6;
+  sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
@@ -1123,54 +1091,6 @@ static void MX_HRTIM1_Init(void)
 }
 
 /**
-  * @brief USART1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_USART1_UART_Init(void)
-{
-
-  /* USER CODE BEGIN USART1_Init 0 */
-
-  /* USER CODE END USART1_Init 0 */
-
-  /* USER CODE BEGIN USART1_Init 1 */
-
-  /* USER CODE END USART1_Init 1 */
-  huart1.Instance = USART1;
-  huart1.Init.BaudRate = 115200;
-  huart1.Init.WordLength = UART_WORDLENGTH_8B;
-  huart1.Init.StopBits = UART_STOPBITS_1;
-  huart1.Init.Parity = UART_PARITY_NONE;
-  huart1.Init.Mode = UART_MODE_TX_RX;
-  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
-  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
-  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
-  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-  if (HAL_UART_Init(&huart1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN USART1_Init 2 */
-
-  /* USER CODE END USART1_Init 2 */
-
-}
-
-/**
   * @brief USART3 Initialization Function
   * @param None
   * @retval None
@@ -1231,32 +1151,45 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOE_CLK_ENABLE();
   __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
-  __HAL_RCC_GPIOE_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, LED_1_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin
+                          |LED_5_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_10, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(LED_1F10_GPIO_Port, LED_1F10_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : LED_1_Pin */
-  GPIO_InitStruct.Pin = LED_1_Pin;
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(DIRECT_GPIO_Port, DIRECT_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : LED_1_Pin LED_2_Pin LED_3_Pin LED_4_Pin
+                           LED_5_Pin */
+  GPIO_InitStruct.Pin = LED_1_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin
+                          |LED_5_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED_1_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PD10 */
-  GPIO_InitStruct.Pin = GPIO_PIN_10;
+  /*Configure GPIO pin : LED_1F10_Pin */
+  GPIO_InitStruct.Pin = LED_1F10_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+  HAL_GPIO_Init(LED_1F10_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : DIRECT_Pin */
+  GPIO_InitStruct.Pin = DIRECT_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(DIRECT_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
