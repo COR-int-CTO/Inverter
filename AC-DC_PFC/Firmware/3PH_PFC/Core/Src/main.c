@@ -47,6 +47,11 @@ ADC_HandleTypeDef hadc2;
 ADC_HandleTypeDef hadc3;
 ADC_HandleTypeDef hadc4;
 ADC_HandleTypeDef hadc5;
+DMA_HandleTypeDef hdma_adc1;
+DMA_HandleTypeDef hdma_adc2;
+DMA_HandleTypeDef hdma_adc3;
+DMA_HandleTypeDef hdma_adc4;
+DMA_HandleTypeDef hdma_adc5;
 
 DAC_HandleTypeDef hdac1;
 DAC_HandleTypeDef hdac2;
@@ -72,17 +77,24 @@ const osThreadAttr_t AdcMonitoringTa_attributes = {
   .stack_size = 256 * 4
 };
 /* USER CODE BEGIN PV */
-volatile uint16_t adc1_value = 0;
-volatile uint16_t adc2_value = 0;
-volatile uint16_t adc3_value = 0;
-volatile uint16_t adc4_value = 0;
-volatile uint16_t adc5_value = 0;
+volatile uint32_t adc1_dma_count = 0;
+volatile uint32_t adc2_dma_count = 0;
+volatile uint32_t adc3_dma_count = 0;
+volatile uint32_t adc4_dma_count = 0;
+volatile uint32_t adc5_dma_count = 0;
+
+volatile uint16_t adc1_dma[2];
+volatile uint16_t adc2_dma[2];
+volatile uint16_t adc3_dma[2];
+volatile uint16_t adc4_dma[2];
+volatile uint16_t adc5_dma[2];
 
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
+static void MX_DMA_Init(void);
 static void MX_HRTIM1_Init(void);
 static void MX_ADC1_Init(void);
 static void MX_ADC2_Init(void);
@@ -160,6 +172,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_HRTIM1_Init();
   MX_ADC1_Init();
   MX_ADC2_Init();
@@ -207,6 +220,7 @@ int main(void)
 	   * * 4. Start ADCs * * IMPORTANT: * ADCs are armed BEFORE HRTIM counter starts.
 	   *  * Therefore the first HRTIM TRG1 event can immediately * start an ADC conversion.
 	   *  * ============================================================ */
+	  /*
 	      printf("Starting ADCs...\r\n");
 	  if (HAL_ADC_Start_IT(&hadc1) != HAL_OK) {
 		  printf("ERROR: ADC1 Start_IT\r\n");
@@ -224,6 +238,7 @@ int main(void)
 		  printf("ERROR: ADC5 Start\r\n");
 		  Error_Handler(); }
 	      printf("ADCs started\r\n");
+	      */
 	  /* ============================================================ * 5. Diagnostics * ============================================================ */
 	  printf("\r\n"); printf("========================================\r\n");
 	  printf("STM32G474 START\r\n"); printf("========================================\r\n");
@@ -241,6 +256,49 @@ int main(void)
 			  HRTIM_OUTPUT_TD2) != HAL_OK) {
 		  printf("ERROR: WaveformOutputStart\r\n"); Error_Handler(); }
 	  printf("HRTIM outputs enabled\r\n");
+
+	  printf("Starting ADC DMA...\r\n");
+
+	  if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc1_dma, 2) != HAL_OK)
+	  {
+	      printf("ERROR ADC1 Start_DMA, error=0x%08lX\r\n",
+	             HAL_ADC_GetError(&hadc1));
+	      Error_Handler();
+	  }
+	  printf("ADC1 DMA started\r\n");
+
+	  if (HAL_ADC_Start_DMA(&hadc2, (uint32_t *)adc2_dma, 2) != HAL_OK)
+	  {
+	      printf("ERROR ADC2 Start_DMA, error=0x%08lX\r\n",
+	             HAL_ADC_GetError(&hadc2));
+	      Error_Handler();
+	  }
+	  printf("ADC2 DMA started\r\n");
+
+	  if (HAL_ADC_Start_DMA(&hadc3, (uint32_t *)adc3_dma, 2) != HAL_OK)
+	  {
+	      printf("ERROR ADC3 Start_DMA, error=0x%08lX\r\n",
+	             HAL_ADC_GetError(&hadc3));
+	      Error_Handler();
+	  }
+	  printf("ADC3 DMA started\r\n");
+
+	  if (HAL_ADC_Start_DMA(&hadc4, (uint32_t *)adc4_dma, 2) != HAL_OK)
+	  {
+	      printf("ERROR ADC4 Start_DMA, error=0x%08lX\r\n",
+	             HAL_ADC_GetError(&hadc4));
+	      Error_Handler();
+	  }
+	  printf("ADC4 DMA started\r\n");
+
+	  if (HAL_ADC_Start_DMA(&hadc5, (uint32_t *)adc5_dma, 2) != HAL_OK)
+	  {
+	      printf("ERROR ADC5 Start_DMA, error=0x%08lX\r\n",
+	             HAL_ADC_GetError(&hadc5));
+	      Error_Handler();
+	  }
+	  printf("ADC5 DMA started\r\n");
+
 	  /* ============================================================
 	   * * 7. Start HRTIM counters * * THIS is what actually starts generating CMP3 events.
 	   *  * ADCs are already armed at this point.
@@ -387,7 +445,7 @@ static void MX_ADC1_Init(void)
   hadc1.Init.DiscontinuousConvMode = DISABLE;
   hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
-  hadc1.Init.DMAContinuousRequests = DISABLE;
+  hadc1.Init.DMAContinuousRequests = ENABLE;
   hadc1.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc1.Init.OversamplingMode = DISABLE;
   if (HAL_ADC_Init(&hadc1) != HAL_OK)
@@ -463,7 +521,7 @@ static void MX_ADC2_Init(void)
   hadc2.Init.DiscontinuousConvMode = DISABLE;
   hadc2.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc2.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
-  hadc2.Init.DMAContinuousRequests = DISABLE;
+  hadc2.Init.DMAContinuousRequests = ENABLE;
   hadc2.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc2.Init.OversamplingMode = DISABLE;
   if (HAL_ADC_Init(&hadc2) != HAL_OK)
@@ -524,15 +582,15 @@ static void MX_ADC3_Init(void)
   hadc3.Init.Resolution = ADC_RESOLUTION_12B;
   hadc3.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc3.Init.GainCompensation = 0;
-  hadc3.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc3.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  hadc3.Init.ScanConvMode = ADC_SCAN_ENABLE;
+  hadc3.Init.EOCSelection = ADC_EOC_SEQ_CONV;
   hadc3.Init.LowPowerAutoWait = DISABLE;
   hadc3.Init.ContinuousConvMode = DISABLE;
-  hadc3.Init.NbrOfConversion = 1;
+  hadc3.Init.NbrOfConversion = 2;
   hadc3.Init.DiscontinuousConvMode = DISABLE;
   hadc3.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc3.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
-  hadc3.Init.DMAContinuousRequests = DISABLE;
+  hadc3.Init.DMAContinuousRequests = ENABLE;
   hadc3.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc3.Init.OversamplingMode = DISABLE;
   if (HAL_ADC_Init(&hadc3) != HAL_OK)
@@ -556,6 +614,15 @@ static void MX_ADC3_Init(void)
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc3, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_2;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc3, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -591,15 +658,15 @@ static void MX_ADC4_Init(void)
   hadc4.Init.Resolution = ADC_RESOLUTION_12B;
   hadc4.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc4.Init.GainCompensation = 0;
-  hadc4.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc4.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  hadc4.Init.ScanConvMode = ADC_SCAN_ENABLE;
+  hadc4.Init.EOCSelection = ADC_EOC_SEQ_CONV;
   hadc4.Init.LowPowerAutoWait = DISABLE;
   hadc4.Init.ContinuousConvMode = DISABLE;
-  hadc4.Init.NbrOfConversion = 1;
+  hadc4.Init.NbrOfConversion = 2;
   hadc4.Init.DiscontinuousConvMode = DISABLE;
   hadc4.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc4.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
-  hadc4.Init.DMAContinuousRequests = DISABLE;
+  hadc4.Init.DMAContinuousRequests = ENABLE;
   hadc4.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc4.Init.OversamplingMode = DISABLE;
   if (HAL_ADC_Init(&hadc4) != HAL_OK)
@@ -615,6 +682,15 @@ static void MX_ADC4_Init(void)
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc4, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_2;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc4, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -650,15 +726,15 @@ static void MX_ADC5_Init(void)
   hadc5.Init.Resolution = ADC_RESOLUTION_12B;
   hadc5.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc5.Init.GainCompensation = 0;
-  hadc5.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc5.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  hadc5.Init.ScanConvMode = ADC_SCAN_ENABLE;
+  hadc5.Init.EOCSelection = ADC_EOC_SEQ_CONV;
   hadc5.Init.LowPowerAutoWait = DISABLE;
   hadc5.Init.ContinuousConvMode = DISABLE;
-  hadc5.Init.NbrOfConversion = 1;
+  hadc5.Init.NbrOfConversion = 2;
   hadc5.Init.DiscontinuousConvMode = DISABLE;
   hadc5.Init.ExternalTrigConv = ADC_EXTERNALTRIG_HRTIM_TRG1;
   hadc5.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
-  hadc5.Init.DMAContinuousRequests = DISABLE;
+  hadc5.Init.DMAContinuousRequests = ENABLE;
   hadc5.Init.Overrun = ADC_OVR_DATA_PRESERVED;
   hadc5.Init.OversamplingMode = DISABLE;
   if (HAL_ADC_Init(&hadc5) != HAL_OK)
@@ -674,6 +750,15 @@ static void MX_ADC5_Init(void)
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc5, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_11;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc5, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -1139,6 +1224,35 @@ static void MX_USART3_UART_Init(void)
 }
 
 /**
+  * Enable DMA controller clock
+  */
+static void MX_DMA_Init(void)
+{
+
+  /* DMA controller clock enable */
+  __HAL_RCC_DMAMUX1_CLK_ENABLE();
+  __HAL_RCC_DMA1_CLK_ENABLE();
+
+  /* DMA interrupt init */
+  /* DMA1_Channel1_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
+  /* DMA1_Channel2_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel2_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel2_IRQn);
+  /* DMA1_Channel3_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel3_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel3_IRQn);
+  /* DMA1_Channel4_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel4_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel4_IRQn);
+  /* DMA1_Channel5_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+
+}
+
+/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -1159,30 +1273,30 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED_1_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin
+  HAL_GPIO_WritePin(GPIOE, ERR_OUT_Pin|LED_7_Pin|LED_6_Pin|LED_4_Pin
                           |LED_5_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED_1F10_GPIO_Port, LED_1F10_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOF, LED_2_Pin|LED_3_Pin|LED_1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(DIRECT_GPIO_Port, DIRECT_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : LED_1_Pin LED_2_Pin LED_3_Pin LED_4_Pin
+  /*Configure GPIO pins : ERR_OUT_Pin LED_7_Pin LED_6_Pin LED_4_Pin
                            LED_5_Pin */
-  GPIO_InitStruct.Pin = LED_1_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin
+  GPIO_InitStruct.Pin = ERR_OUT_Pin|LED_7_Pin|LED_6_Pin|LED_4_Pin
                           |LED_5_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : LED_1F10_Pin */
-  GPIO_InitStruct.Pin = LED_1F10_Pin;
+  /*Configure GPIO pins : LED_2_Pin LED_3_Pin LED_1_Pin */
+  GPIO_InitStruct.Pin = LED_2_Pin|LED_3_Pin|LED_1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED_1F10_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
 
   /*Configure GPIO pin : DIRECT_Pin */
   GPIO_InitStruct.Pin = DIRECT_Pin;
@@ -1197,39 +1311,24 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance == ADC1)
-    {
-    	 adc1_value = HAL_ADC_GetValue(hadc);
-        HAL_GPIO_TogglePin(GPIOF, GPIO_PIN_10);
-    }
-    if (hadc->Instance == ADC2)
-        {
-        	 adc2_value = HAL_ADC_GetValue(hadc);
+        adc1_dma_count++;
 
-        }
-    if (hadc->Instance == ADC3)
-           {
-           	 adc3_value = HAL_ADC_GetValue(hadc);
+    else if (hadc->Instance == ADC2)
+        adc2_dma_count++;
 
-           }
+    else if (hadc->Instance == ADC3)
+        adc3_dma_count++;
 
-    if (hadc->Instance == ADC4)
-	   {
-		 adc4_value = HAL_ADC_GetValue(hadc);
+    else if (hadc->Instance == ADC4)
+        adc4_dma_count++;
 
-	   }
-    if (hadc->Instance == ADC5)
-   	   {
-   		 adc5_value = HAL_ADC_GetValue(hadc);
-
-   	   }
-
-
+    else if (hadc->Instance == ADC5)
+        adc5_dma_count++;
 }
-
-
 
 
 
@@ -1338,17 +1437,65 @@ void ADC_Monitor(void *argument)
 {
   /* USER CODE BEGIN ADC_Monitor */
   /* Infinite loop */
-  for(;;)
-  {
-	  uint16_t value1 = adc1_value;
-	  uint16_t value2 = adc2_value;
-	  uint16_t value3 = adc3_value;
-	  uint16_t value4 = adc4_value;
-	  uint16_t value5 = adc5_value;
 
-	  printf("ADC1 = %u ADC2 = %u ADC3 = %u ADC4 = %u ADC5 = %u  \r\n", value1,value2,value3,value4,value5);
-    osDelay(1000);
-  }
+	    uint32_t old1 = 0;
+	    uint32_t old2 = 0;
+	    uint32_t old3 = 0;
+	    uint32_t old4 = 0;
+	    uint32_t old5 = 0;
+
+	for (;;)
+	    {
+	        osDelay(1000);
+
+	        printf(
+	            "\r\n"
+	            "ADC1: %4u %4u  DMA=%lu\r\n"
+	            "ADC2: %4u %4u  DMA=%lu\r\n"
+	            "ADC3: %4u %4u  DMA=%lu\r\n"
+	            "ADC4: %4u %4u  DMA=%lu\r\n"
+	            "ADC5: %4u %4u  DMA=%lu\r\n"
+	            "ERR : %08lX %08lX %08lX %08lX %08lX\r\n",
+	            adc1_dma[0], adc1_dma[1], adc1_dma_count,
+	            adc2_dma[0], adc2_dma[1], adc2_dma_count,
+	            adc3_dma[0], adc3_dma[1], adc3_dma_count,
+	            adc4_dma[0], adc4_dma[1], adc4_dma_count,
+	            adc5_dma[0], adc5_dma[1], adc5_dma_count,
+	            HAL_ADC_GetError(&hadc1),
+	            HAL_ADC_GetError(&hadc2),
+	            HAL_ADC_GetError(&hadc3),
+	            HAL_ADC_GetError(&hadc4),
+	            HAL_ADC_GetError(&hadc5)
+	        );
+
+	        printf(
+	            "ADC state: %08lX %08lX %08lX %08lX %08lX\r\n",
+	            HAL_ADC_GetState(&hadc1),
+	            HAL_ADC_GetState(&hadc2),
+	            HAL_ADC_GetState(&hadc3),
+	            HAL_ADC_GetState(&hadc4),
+	            HAL_ADC_GetState(&hadc5)
+	        );
+
+	        if (adc1_dma_count != old1 ||
+	            adc2_dma_count != old2 ||
+	            adc3_dma_count != old3 ||
+	            adc4_dma_count != old4 ||
+	            adc5_dma_count != old5)
+	        {
+	            printf("ADC DMA IS RUNNING\r\n");
+	        }
+	        else
+	        {
+	            printf("WARNING: ADC DMA COUNTERS NOT CHANGING\r\n");
+	        }
+
+	        old1 = adc1_dma_count;
+	        old2 = adc2_dma_count;
+	        old3 = adc3_dma_count;
+	        old4 = adc4_dma_count;
+	        old5 = adc5_dma_count;
+	    }
   /* USER CODE END ADC_Monitor */
 }
 
