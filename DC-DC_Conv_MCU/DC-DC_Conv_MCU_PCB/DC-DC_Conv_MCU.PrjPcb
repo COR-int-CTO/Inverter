@@ -83,6 +83,10 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=KOVUSPIK
 
+[GeneratedDocument1]
+DocumentPath=Project Outputs for DC-DC_Conv_MCU\Design Rule Check - DC-DC_Conv_MCU.html
+DItemRevisionGUID=
+
 [Configuration1]
 Name=Sources
 ParameterCount=0
