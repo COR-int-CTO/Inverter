@@ -1,0 +1,8 @@
+Change Component Designator: OldDesignator=R? NewDesignator=R106
+Change Component Designator: OldDesignator=R? NewDesignator=R107
+Change Net Name : Old Net Name=NetR?_2 New Net Name=NetR107_2
+Added Pin To Net: NetName=NetR106_2 Pin=R106-2
+Added Pin To Net: NetName=NetR106_2 Pin=U8-2
+Added Pin To Net: NetName=NetR106_2 Pin=U16-83
+Added Net: Name=NetR106_2
+Added Member To Class: ClassName=DC-DC_Conv_MCU Member=Component R106 10K
