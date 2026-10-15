@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=+3V3_MCU Pin=C57-1
+Removed Pin From Net: NetName=+3V3_MCU Pin=SW1-B1
+Removed Pin From Net: NetName=+3V3_MCU Pin=SW1-B2
+Added Pin To Net: NetName=3v3 Pin=C57-1
+Added Pin To Net: NetName=3v3 Pin=SW1-B1
+Added Pin To Net: NetName=3v3 Pin=SW1-B2
