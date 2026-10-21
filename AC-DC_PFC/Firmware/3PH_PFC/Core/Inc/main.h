@@ -77,6 +77,10 @@ void Error_Handler(void);
 #define LED_1_GPIO_Port GPIOF
 #define DIRECT_Pin GPIO_PIN_10
 #define DIRECT_GPIO_Port GPIOD
+#define START_Pin GPIO_PIN_8
+#define START_GPIO_Port GPIOC
+#define DELAY_Pin GPIO_PIN_9
+#define DELAY_GPIO_Port GPIOC
 
 /* USER CODE BEGIN Private defines */
 
