@@ -1,3 +1,0 @@
-Removed Pin From Net: NetName=NetD28_1 Pin=R114-1
-Removed Pin From Net: NetName=GND Pin=R114-2
-Removed Member From Class: ClassName=DC-DC_Conv_MCU Member=R114
