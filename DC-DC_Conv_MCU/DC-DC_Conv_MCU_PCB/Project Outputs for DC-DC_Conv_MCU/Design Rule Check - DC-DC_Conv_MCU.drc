@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
 PCB File : D:\GitHub\Inverter\DC-DC_Conv_MCU\DC-DC_Conv_MCU_PCB\DC-DC_Conv_MCU.PcbDoc
-Date     : 23.10.2026
-Time     : 14:34:52
+Date     : 27.10.2026
+Time     : 10:39:30
 
 Processing Rule : Clearance Constraint (Gap=0.1mm) (All),(All)
 Rule Violations :0
@@ -132,8 +132,6 @@ Processing Rule : Silk to Silk (Clearance=0.1mm) (All),(All)
    Violation between Silk To Silk Clearance Constraint: (0.017mm < 0.1mm) Between Text "R24" (342.122mm,529.855mm) on Bottom Overlay And Track (342.201mm,529.187mm)(345.051mm,529.187mm) on Bottom Overlay Silk Text to Silk Clearance [0.017mm]
    Violation between Silk To Silk Clearance Constraint: (0.043mm < 0.1mm) Between Text "R25" (348.421mm,533.512mm) on Bottom Overlay And Track (348.475mm,531.47mm)(348.475mm,532.82mm) on Bottom Overlay Silk Text to Silk Clearance [0.043mm]
    Violation between Silk To Silk Clearance Constraint: (0.043mm < 0.1mm) Between Text "R25" (348.421mm,533.512mm) on Bottom Overlay And Track (348.475mm,532.82mm)(351.325mm,532.82mm) on Bottom Overlay Silk Text to Silk Clearance [0.043mm]
-   Violation between Silk To Silk Clearance Constraint: (0.017mm < 0.1mm) Between Text "R26" (336.91mm,529.254mm) on Bottom Overlay And Track (337.577mm,527.835mm)(337.577mm,530.685mm) on Bottom Overlay Silk Text to Silk Clearance [0.017mm]
-   Violation between Silk To Silk Clearance Constraint: (0.044mm < 0.1mm) Between Text "R26" (336.91mm,529.254mm) on Bottom Overlay And Track (337.577mm,530.685mm)(338.927mm,530.685mm) on Bottom Overlay Silk Text to Silk Clearance [0.044mm]
    Violation between Silk To Silk Clearance Constraint: (0.006mm < 0.1mm) Between Text "R27" (340.112mm,503.711mm) on Bottom Overlay And Track (338.734mm,503.555mm)(340.258mm,503.555mm) on Bottom Overlay Silk Text to Silk Clearance [0.006mm]
    Violation between Silk To Silk Clearance Constraint: (0.064mm < 0.1mm) Between Text "R27" (340.112mm,503.711mm) on Bottom Overlay And Track (340.258mm,500.507mm)(340.258mm,503.555mm) on Bottom Overlay Silk Text to Silk Clearance [0.064mm]
    Violation between Silk To Silk Clearance Constraint: (0.094mm < 0.1mm) Between Text "R3" (366.501mm,531.255mm) on Bottom Overlay And Track (366.257mm,529.459mm)(366.257mm,532.309mm) on Bottom Overlay Silk Text to Silk Clearance [0.094mm]
@@ -215,7 +213,7 @@ Processing Rule : Silk to Silk (Clearance=0.1mm) (All),(All)
    Violation between Silk To Silk Clearance Constraint: (0.043mm < 0.1mm) Between Text "U25" (356.023mm,487.182mm) on Bottom Overlay And Track (357.2mm,485.139mm)(357.2mm,486.489mm) on Bottom Overlay Silk Text to Silk Clearance [0.043mm]
    Violation between Silk To Silk Clearance Constraint: (0.079mm < 0.1mm) Between Text "U8" (387.913mm,514.111mm) on Bottom Overlay And Track (387.684mm,512.023mm)(387.684mm,519.37mm) on Bottom Overlay Silk Text to Silk Clearance [0.079mm]
    Violation between Silk To Silk Clearance Constraint: (Collision < 0.1mm) Between Text "VT1" (434.518mm,482.041mm) on Top Overlay And Track (423.342mm,482.422mm)(458.394mm,482.422mm) on Top Overlay Silk Text to Silk Clearance [0mm]
-Rule Violations :155
+Rule Violations :153
 
 Processing Rule : Net Antennae (Tolerance=0mm) (All)
 Rule Violations :0
@@ -224,6 +222,6 @@ Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (Al
 Rule Violations :0
 
 
-Violations Detected : 178
+Violations Detected : 176
 Waived Violations : 0
 Time Elapsed        : 00:00:00
