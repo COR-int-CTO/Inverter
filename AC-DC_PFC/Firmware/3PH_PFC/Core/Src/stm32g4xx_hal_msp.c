@@ -251,11 +251,10 @@ void HAL_ADC_MspInit(ADC_HandleTypeDef* hadc)
 
     __HAL_RCC_GPIOE_CLK_ENABLE();
     /**ADC3 GPIO Configuration
-    PE7     ------> ADC3_IN4
     PE9     ------> ADC3_IN2
     PE13     ------> ADC3_IN3
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_7|GPIO_PIN_9|GPIO_PIN_13;
+    GPIO_InitStruct.Pin = GPIO_PIN_9|GPIO_PIN_13;
     GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
@@ -376,11 +375,10 @@ void HAL_ADC_MspInit(ADC_HandleTypeDef* hadc)
     __HAL_RCC_GPIOD_CLK_ENABLE();
     /**ADC5 GPIO Configuration
     PE10     ------> ADC5_IN14
-    PE12     ------> ADC5_IN16
     PD13     ------> ADC5_IN10
     PD14     ------> ADC5_IN11
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_12;
+    GPIO_InitStruct.Pin = GPIO_PIN_10;
     GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
@@ -510,11 +508,10 @@ void HAL_ADC_MspDeInit(ADC_HandleTypeDef* hadc)
     }
 
     /**ADC3 GPIO Configuration
-    PE7     ------> ADC3_IN4
     PE9     ------> ADC3_IN2
     PE13     ------> ADC3_IN3
     */
-    HAL_GPIO_DeInit(GPIOE, GPIO_PIN_7|GPIO_PIN_9|GPIO_PIN_13);
+    HAL_GPIO_DeInit(GPIOE, GPIO_PIN_9|GPIO_PIN_13);
 
     /* ADC3 DMA DeInit */
     HAL_DMA_DeInit(hadc->DMA_Handle);
@@ -570,11 +567,10 @@ void HAL_ADC_MspDeInit(ADC_HandleTypeDef* hadc)
 
     /**ADC5 GPIO Configuration
     PE10     ------> ADC5_IN14
-    PE12     ------> ADC5_IN16
     PD13     ------> ADC5_IN10
     PD14     ------> ADC5_IN11
     */
-    HAL_GPIO_DeInit(GPIOE, GPIO_PIN_10|GPIO_PIN_12);
+    HAL_GPIO_DeInit(GPIOE, GPIO_PIN_10);
 
     HAL_GPIO_DeInit(GPIOD, GPIO_PIN_13|GPIO_PIN_14);
 
