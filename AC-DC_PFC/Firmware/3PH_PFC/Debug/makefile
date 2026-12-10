@@ -65,7 +65,7 @@ main-build: 3PH_PFC.elf secondary-outputs
 
 # Tool invocations
 3PH_PFC.elf 3PH_PFC.map: $(OBJS) $(USER_OBJS) D:\GitHub\Inverter\AC-DC_PFC\Firmware\3PH_PFC\STM32G474VETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "3PH_PFC.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\GitHub\Inverter\AC-DC_PFC\Firmware\3PH_PFC\STM32G474VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="3PH_PFC.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "3PH_PFC.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\GitHub\Inverter\AC-DC_PFC\Firmware\3PH_PFC\STM32G474VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="3PH_PFC.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

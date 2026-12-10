@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [DC-DC_Conv_MCU.PrjPcb]
+   Generated File[DC-DC_Conv_MCU.TXT]
+   Generated File[DC-DC_Conv_MCU.LDP]
+   Generated File[DC-DC_Conv_MCU.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 13:41:24 On 11.11.2026

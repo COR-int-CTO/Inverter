@@ -14,9 +14,9 @@
 ../Core/Src/main.c:1218:13:MX_USART3_UART_Init	5
 ../Core/Src/main.c:1264:13:MX_DMA_Init	1
 ../Core/Src/main.c:1295:13:MX_GPIO_Init	1
-../Core/Src/main.c:1360:6:HAL_ADC_ConvCpltCallback	6
-../Core/Src/main.c:1381:13:HRTIM_ADC_CMP3_Init	2
-../Core/Src/main.c:1416:13:HRTIM_ADC_Trigger_Init	3
-../Core/Src/main.c:1463:6:StartDefaultTask	1
-../Core/Src/main.c:1481:6:ADC_Monitor	6
-../Core/Src/main.c:1551:6:Error_Handler	1
+../Core/Src/main.c:1374:6:HAL_ADC_ConvCpltCallback	6
+../Core/Src/main.c:1395:13:HRTIM_ADC_CMP3_Init	2
+../Core/Src/main.c:1430:13:HRTIM_ADC_Trigger_Init	3
+../Core/Src/main.c:1477:6:StartDefaultTask	1
+../Core/Src/main.c:1495:6:ADC_Monitor	6
+../Core/Src/main.c:1565:6:Error_Handler	1

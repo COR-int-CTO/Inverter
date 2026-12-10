@@ -1,0 +1,27 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: DC-DC_Conv_MCU.PcbDoc   11.11.2026  13:41:24
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer 1 to Bottom Layer 1
+ASCII RoundHoles File : DC-DC_Conv_MCU.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.4mm (16mil)                                             Round             1347      PTH        2898.89mm (114.13inch)
+T2      0.6mm (24mil)                                             Round             4         PTH        63.45mm (2.50inch)
+T3      0.711mm (28mil)                                           Round             4         PTH        65.38mm (2.57inch)
+T4      0.762mm (30mil)                                           Round             4         PTH        20.23mm (0.80inch)
+T5      0.8mm (31mil)                                             Round             1         PTH        0.00mm (0.00inch)
+T6      0.95mm (37mil)                                            Round             17        PTH        293.66mm (11.56inch)
+T7      1mm (39mil)                                               Round             16        PTH        90.76mm (3.57inch)
+T8      1.016mm (40mil)                                           Round             6         PTH        63.14mm (2.49inch)
+T9      1.1mm (43mil)                                             Round             34        PTH        132.68mm (5.22inch)
+T10     1.2mm (47mil)                                             Round             4         PTH        16.22mm (0.64inch)
+T11     1.4mm (55mil)                                             Round             6         PTH        26.09mm (1.03inch)
+T12     1.5mm (59mil)                                             Round             13        PTH        86.36mm (3.40inch)
+T13     1.524mm (60mil)                                           Round             2         PTH        52.98mm (2.09inch)
+T14     1.8mm (71mil)                                             Round             5         PTH        15.84mm (0.62inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1463
+
+Total Processing Time (hh:mm:ss) : 00:00:00
