@@ -1,0 +1,120 @@
+Removed Pin From Net: NetName=NetC10_2 Pin=C33-1
+Removed Pin From Net: NetName=NetC33_2 Pin=C33-2
+Removed Pin From Net: NetName=NetC10_2 Pin=L1-1
+Removed Pin From Net: NetName=NetC33_2 Pin=L1-3
+Removed Pin From Net: NetName=NetL1_2 Pin=R62-2
+Removed Pin From Net: NetName=NetL1_2 Pin=R182-1
+Removed Pin From Net: NetName=NetL1_2 Pin=R182-1
+Change Component Footprint: Designator=U21 Old Footprint=DBV0005A_M New Footprint=DBV0005A_M
+Change Component Footprint: Designator=U23 Old Footprint=DBV0005A_M New Footprint=DBV0005A_M
+Change Component Footprint: Designator=U25 Old Footprint=DBV0005A_M New Footprint=DBV0005A_M
+Change Component Footprint: Designator=U40 Old Footprint=DGK0008A_N New Footprint=DGK0008A_N
+Change Component Footprint: Designator=FB1 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB2 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB3 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=FB4 Old Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A New Footprint=FP-BLM21-0_2-t0_85-e0_5-IPC_A
+Change Component Footprint: Designator=U34 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=U35 Old Footprint=FP-DDC0005A-IPC_B New Footprint=FP-DDC0005A-IPC_B
+Change Component Footprint: Designator=U1 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U4 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U8 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U11 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U14 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U15 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U27 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U28 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U31 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U32 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U36 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U43 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=U45 Old Footprint=FP-MGJ2D121505SC-MFG New Footprint=FP-MGJ2D121505SC-MFG
+Change Component Footprint: Designator=D2 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D5 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D7 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D9 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D12 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D14 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D17 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D19 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D22 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D24 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D26 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D29 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D31 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D33 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D35 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D37 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Added Component: Designator=C237(CAP-0603)
+Added Component: Designator=C238(CAP-0603)
+Added Component: Designator=L7(Coil-40x23x17)
+Add component: Footprint Not Found 61203421621
+Added Component: Designator=U50(STK-PL50A)
+Added Pin To Net: NetName=NetC33_2 Pin=C33-1
+Added Pin To Net: NetName=GND Pin=C237-1
+Added Pin To Net: NetName=+5V_1 Pin=C237-2
+Added Pin To Net: NetName=GND Pin=C238-1
+Added Pin To Net: NetName=+5V_1 Pin=C238-2
+Added Pin To Net: NetName=NetC33_2 Pin=L1-1
+Added Pin To Net: NetName=NetC10_2 Pin=L7-1
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin P1-4
+Add Pin To Net: Unknown Pin: Pin P1-5
+Add Pin To Net: Unknown Pin: Pin P1-6
+Add Pin To Net: Unknown Pin: Pin P1-7
+Add Pin To Net: Unknown Pin: Pin P1-8
+Add Pin To Net: Unknown Pin: Pin P1-9
+Add Pin To Net: Unknown Pin: Pin P1-10
+Add Pin To Net: Unknown Pin: Pin P1-11
+Add Pin To Net: Unknown Pin: Pin P1-12
+Add Pin To Net: Unknown Pin: Pin P1-13
+Add Pin To Net: Unknown Pin: Pin P1-14
+Add Pin To Net: Unknown Pin: Pin P1-15
+Add Pin To Net: Unknown Pin: Pin P1-16
+Add Pin To Net: Unknown Pin: Pin P1-17
+Add Pin To Net: Unknown Pin: Pin P1-18
+Add Pin To Net: Unknown Pin: Pin P1-19
+Add Pin To Net: Unknown Pin: Pin P1-20
+Add Pin To Net: Unknown Pin: Pin P1-21
+Add Pin To Net: Unknown Pin: Pin P1-22
+Add Pin To Net: Unknown Pin: Pin P1-23
+Add Pin To Net: Unknown Pin: Pin P1-24
+Add Pin To Net: Unknown Pin: Pin P1-25
+Add Pin To Net: Unknown Pin: Pin P1-26
+Add Pin To Net: Unknown Pin: Pin P1-27
+Add Pin To Net: Unknown Pin: Pin P1-28
+Add Pin To Net: Unknown Pin: Pin P1-29
+Add Pin To Net: Unknown Pin: Pin P1-30
+Add Pin To Net: Unknown Pin: Pin P1-31
+Add Pin To Net: Unknown Pin: Pin P1-32
+Add Pin To Net: Unknown Pin: Pin P1-33
+Add Pin To Net: Unknown Pin: Pin P1-34
+Added Pin To Net: NetName=NetP1_3 Pin=U50-2
+Added Pin To Net: NetName=GND Pin=U50-3
+Added Pin To Net: NetName=+5V_1 Pin=U50-4
+Added Pin To Net: NetName=NetL1_2 Pin=U50-8
+Added Pin To Net: NetName=NetL1_2 Pin=U50-9
+Added Pin To Net: NetName=NetL1_2 Pin=U50-10
+Change Net Name : Old Net Name=NetC33_2 New Net Name=NetC33_1
+Added Pin To Net: NetName=NetC33_2 Pin=C33-2
+Added Pin To Net: NetName=NetC33_2 Pin=L1-3
+Added Pin To Net: NetName=NetC33_2 Pin=L7-2
+Added Net: Name=NetC33_2
+Added Pin To Net: NetName=NetL1_4 Pin=L1-4
+Added Pin To Net: NetName=NetL1_4 Pin=R62-2
+Added Pin To Net: NetName=NetL1_4 Pin=R182-1
+Added Pin To Net: NetName=NetL1_4 Pin=R182-1
+Added Net: Name=NetL1_4
+Added Pin To Net: NetName=NetU50_1 Pin=U50-1
+Added Net: Name=NetU50_1
+Added Pin To Net: NetName=NetU50_5 Pin=U50-5
+Added Pin To Net: NetName=NetU50_5 Pin=U50-6
+Added Pin To Net: NetName=NetU50_5 Pin=U50-7
+Added Net: Name=NetU50_5
+Added Member To Class: ClassName=DC-AC_800V Member=Component C237 0.01uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component C238 2.2uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component L7 Coil
+Add Class Member: Failed to add class member : Component P1 61203421621
+Added Member To Class: ClassName=DC-AC_800V Member=Component R13 3
+Added Member To Class: ClassName=DC-AC_800V Member=Component U50 STK-PL50A
