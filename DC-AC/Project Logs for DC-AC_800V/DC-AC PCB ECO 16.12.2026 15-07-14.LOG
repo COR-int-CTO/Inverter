@@ -1,0 +1,133 @@
+Change Component Footprint: Designator=D9 Old Footprint=FP-SMB-CA-MFG New Footprint=FP-SMB-CA-MFG
+Added Component: Designator=D11(US1G_SMA)
+Added Component: Designator=D12(US1G_SMA)
+Added Component: Designator=D13(US1G_SMA)
+Added Component: Designator=D14(US1G_SMA)
+Added Component: Designator=D16(US1G_SMA)
+Added Component: Designator=D17(US1G_SMA)
+Added Component: Designator=D18(US1G_SMA)
+Added Component: Designator=D19(US1G_SMA)
+Add component: Footprint Not Found 61203421621
+Added Component: Designator=R73(RES-1206)
+Added Component: Designator=R74(RES-1206)
+Added Component: Designator=R75(RES-1206)
+Added Component: Designator=R80(RES-1206)
+Added Component: Designator=R120(RES-1206)
+Added Component: Designator=R124(RES-1206)
+Added Component: Designator=R125(RES-1206)
+Added Component: Designator=R126(RES-1206)
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin P1-4
+Add Pin To Net: Unknown Pin: Pin P1-5
+Add Pin To Net: Unknown Pin: Pin P1-6
+Add Pin To Net: Unknown Pin: Pin P1-7
+Add Pin To Net: Unknown Pin: Pin P1-8
+Add Pin To Net: Unknown Pin: Pin P1-9
+Add Pin To Net: Unknown Pin: Pin P1-10
+Add Pin To Net: Unknown Pin: Pin P1-11
+Add Pin To Net: Unknown Pin: Pin P1-12
+Add Pin To Net: Unknown Pin: Pin P1-13
+Add Pin To Net: Unknown Pin: Pin P1-14
+Add Pin To Net: Unknown Pin: Pin P1-15
+Add Pin To Net: Unknown Pin: Pin P1-16
+Add Pin To Net: Unknown Pin: Pin P1-17
+Add Pin To Net: Unknown Pin: Pin P1-18
+Add Pin To Net: Unknown Pin: Pin P1-19
+Add Pin To Net: Unknown Pin: Pin P1-20
+Add Pin To Net: Unknown Pin: Pin P1-21
+Add Pin To Net: Unknown Pin: Pin P1-22
+Add Pin To Net: Unknown Pin: Pin P1-23
+Add Pin To Net: Unknown Pin: Pin P1-24
+Add Pin To Net: Unknown Pin: Pin P1-25
+Add Pin To Net: Unknown Pin: Pin P1-26
+Add Pin To Net: Unknown Pin: Pin P1-27
+Add Pin To Net: Unknown Pin: Pin P1-28
+Add Pin To Net: Unknown Pin: Pin P1-29
+Add Pin To Net: Unknown Pin: Pin P1-30
+Add Pin To Net: Unknown Pin: Pin P1-31
+Add Pin To Net: Unknown Pin: Pin P1-32
+Add Pin To Net: Unknown Pin: Pin P1-33
+Add Pin To Net: Unknown Pin: Pin P1-34
+Added Pin To Net: NetName=NetD1_2 Pin=R73-1
+Added Pin To Net: NetName=NetD2_2 Pin=R74-1
+Added Pin To Net: NetName=NetD3_2 Pin=R75-1
+Added Pin To Net: NetName=NetD5_2 Pin=R80-1
+Added Pin To Net: NetName=NetD6_2 Pin=R120-1
+Added Pin To Net: NetName=NetD7_2 Pin=R124-1
+Added Pin To Net: NetName=NetD8_2 Pin=R125-1
+Added Pin To Net: NetName=NetD9_2 Pin=R126-1
+Added Pin To Net: NetName=NetD11_1 Pin=D11-1
+Added Pin To Net: NetName=NetD11_1 Pin=R3-2
+Added Pin To Net: NetName=NetD11_1 Pin=U2-5
+Added Net: Name=NetD11_1
+Added Pin To Net: NetName=NetD11_2 Pin=D11-2
+Added Pin To Net: NetName=NetD11_2 Pin=R73-2
+Added Net: Name=NetD11_2
+Added Pin To Net: NetName=NetD12_1 Pin=D12-1
+Added Pin To Net: NetName=NetD12_1 Pin=R6-2
+Added Pin To Net: NetName=NetD12_1 Pin=U7-5
+Added Net: Name=NetD12_1
+Added Pin To Net: NetName=NetD12_2 Pin=D12-2
+Added Pin To Net: NetName=NetD12_2 Pin=R74-2
+Added Net: Name=NetD12_2
+Added Pin To Net: NetName=NetD13_1 Pin=D13-1
+Added Pin To Net: NetName=NetD13_1 Pin=R22-2
+Added Pin To Net: NetName=NetD13_1 Pin=U13-5
+Added Net: Name=NetD13_1
+Added Pin To Net: NetName=NetD13_2 Pin=D13-2
+Added Pin To Net: NetName=NetD13_2 Pin=R75-2
+Added Net: Name=NetD13_2
+Added Pin To Net: NetName=NetD14_1 Pin=D14-1
+Added Pin To Net: NetName=NetD14_1 Pin=R25-2
+Added Pin To Net: NetName=NetD14_1 Pin=U20-5
+Added Net: Name=NetD14_1
+Added Pin To Net: NetName=NetD14_2 Pin=D14-2
+Added Pin To Net: NetName=NetD14_2 Pin=R80-2
+Added Net: Name=NetD14_2
+Added Pin To Net: NetName=NetD16_1 Pin=D16-1
+Added Pin To Net: NetName=NetD16_1 Pin=R29-2
+Added Pin To Net: NetName=NetD16_1 Pin=U30-5
+Added Net: Name=NetD16_1
+Added Pin To Net: NetName=NetD16_2 Pin=D16-2
+Added Pin To Net: NetName=NetD16_2 Pin=R120-2
+Added Net: Name=NetD16_2
+Added Pin To Net: NetName=NetD17_1 Pin=D17-1
+Added Pin To Net: NetName=NetD17_1 Pin=R45-2
+Added Pin To Net: NetName=NetD17_1 Pin=U33-5
+Added Net: Name=NetD17_1
+Added Pin To Net: NetName=NetD17_2 Pin=D17-2
+Added Pin To Net: NetName=NetD17_2 Pin=R124-2
+Added Net: Name=NetD17_2
+Added Pin To Net: NetName=NetD18_1 Pin=D18-1
+Added Pin To Net: NetName=NetD18_1 Pin=R48-2
+Added Pin To Net: NetName=NetD18_1 Pin=U42-5
+Added Net: Name=NetD18_1
+Added Pin To Net: NetName=NetD18_2 Pin=D18-2
+Added Pin To Net: NetName=NetD18_2 Pin=R125-2
+Added Net: Name=NetD18_2
+Added Pin To Net: NetName=NetD19_1 Pin=D19-1
+Added Pin To Net: NetName=NetD19_1 Pin=R64-2
+Added Pin To Net: NetName=NetD19_1 Pin=U44-5
+Added Net: Name=NetD19_1
+Added Pin To Net: NetName=NetD19_2 Pin=D19-2
+Added Pin To Net: NetName=NetD19_2 Pin=R126-2
+Added Net: Name=NetD19_2
+Added Member To Class: ClassName=DC-AC_800V Member=Component D11 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D12 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D13 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D14 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D16 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D17 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D18 US1G
+Added Member To Class: ClassName=DC-AC_800V Member=Component D19 US1G
+Add Class Member: Failed to add class member : Component P1 61203421621
+Added Member To Class: ClassName=DC-AC_800V Member=Component R73 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R74 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R75 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R80 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R120 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R124 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R125 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R126 10

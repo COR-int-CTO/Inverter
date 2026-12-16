@@ -1,0 +1,138 @@
+Removed Pin From Net: NetName=GND Pin=C209-1
+Removed Pin From Net: NetName=+12 Pin=C209-2
+Removed Pin From Net: NetName=+12 Pin=C210-1
+Removed Pin From Net: NetName=GND Pin=C210-2
+Removed Pin From Net: NetName=+12 Pin=C212-1
+Removed Pin From Net: NetName=GND Pin=C212-2
+Removed Pin From Net: NetName=NetR2_1 Pin=R190-1
+Removed Member From Class: ClassName=DC-AC_800V Member=C208
+Removed Member From Class: ClassName=DC-AC_800V Member=C209
+Removed Member From Class: ClassName=DC-AC_800V Member=C210
+Removed Member From Class: ClassName=DC-AC_800V Member=C211
+Removed Member From Class: ClassName=DC-AC_800V Member=C212
+Removed Member From Class: ClassName=DC-AC_800V Member=C213
+Removed Member From Class: ClassName=DC-AC_800V Member=C214
+Removed Member From Class: ClassName=DC-AC_800V Member=D37
+Removed Member From Class: ClassName=DC-AC_800V Member=R190
+Removed Member From Class: ClassName=DC-AC_800V Member=R191
+Removed Member From Class: ClassName=DC-AC_800V Member=R192
+Change Component Footprint: Designator=C51 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C77 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C110 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C140 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C167 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C177 Old Footprint=CAP_SMD_Size_E New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C21 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C52 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C78 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C113 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C141 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C168 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Footprint: Designator=C178 Old Footprint=CAP_SMD_Size_G New Footprint=CAP_SMD_SIZE_D
+Change Component Comment : Designator=C51 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C77 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C110 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C140 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C167 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C177 Old Comment=100uF_50V New Comment=100uF 50V
+Change Component Comment : Designator=C21 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C52 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C78 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C113 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C141 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C168 Old Comment=330uF 25V New Comment=100uF 50V
+Change Component Comment : Designator=C178 Old Comment=330uF 25V New Comment=100uF 50V
+Added Component: Designator=C183(CAP-0805)
+Added Component: Designator=C184(CAP-0805)
+Added Component: Designator=C185(CAP-0805)
+Added Component: Designator=C186(CAP_SMD_SIZE_D)
+Added Component: Designator=C190(CAP_SMD_SIZE_D)
+Added Component: Designator=C191(CAP-TAN-C)
+Added Component: Designator=C193(CAP-0805)
+Added Component: Designator=D9(FP-SMB-CA-MFG)
+Add component: Footprint Not Found 61203421621
+Added Component: Designator=R63(RES-0603)
+Added Component: Designator=R64(RES-1206)
+Added Component: Designator=R71(RES-0805)
+Added Pin To Net: NetName=GND Pin=C184-1
+Added Pin To Net: NetName=+12 Pin=C184-2
+Added Pin To Net: NetName=+12 Pin=C185-1
+Added Pin To Net: NetName=GND Pin=C185-2
+Added Pin To Net: NetName=+12 Pin=C190-1
+Added Pin To Net: NetName=GND Pin=C190-2
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin P1-4
+Add Pin To Net: Unknown Pin: Pin P1-5
+Add Pin To Net: Unknown Pin: Pin P1-6
+Add Pin To Net: Unknown Pin: Pin P1-7
+Add Pin To Net: Unknown Pin: Pin P1-8
+Add Pin To Net: Unknown Pin: Pin P1-9
+Add Pin To Net: Unknown Pin: Pin P1-10
+Add Pin To Net: Unknown Pin: Pin P1-11
+Add Pin To Net: Unknown Pin: Pin P1-12
+Add Pin To Net: Unknown Pin: Pin P1-13
+Add Pin To Net: Unknown Pin: Pin P1-14
+Add Pin To Net: Unknown Pin: Pin P1-15
+Add Pin To Net: Unknown Pin: Pin P1-16
+Add Pin To Net: Unknown Pin: Pin P1-17
+Add Pin To Net: Unknown Pin: Pin P1-18
+Add Pin To Net: Unknown Pin: Pin P1-19
+Add Pin To Net: Unknown Pin: Pin P1-20
+Add Pin To Net: Unknown Pin: Pin P1-21
+Add Pin To Net: Unknown Pin: Pin P1-22
+Add Pin To Net: Unknown Pin: Pin P1-23
+Add Pin To Net: Unknown Pin: Pin P1-24
+Add Pin To Net: Unknown Pin: Pin P1-25
+Add Pin To Net: Unknown Pin: Pin P1-26
+Add Pin To Net: Unknown Pin: Pin P1-27
+Add Pin To Net: Unknown Pin: Pin P1-28
+Add Pin To Net: Unknown Pin: Pin P1-29
+Add Pin To Net: Unknown Pin: Pin P1-30
+Add Pin To Net: Unknown Pin: Pin P1-31
+Add Pin To Net: Unknown Pin: Pin P1-32
+Add Pin To Net: Unknown Pin: Pin P1-33
+Add Pin To Net: Unknown Pin: Pin P1-34
+Added Pin To Net: NetName=NetR2_1 Pin=R63-1
+Added Pin To Net: NetName=NetC183_1 Pin=C183-1
+Added Pin To Net: NetName=NetC183_1 Pin=C186-2
+Added Pin To Net: NetName=NetC183_1 Pin=C191-1
+Added Pin To Net: NetName=NetC183_1 Pin=C193-2
+Added Pin To Net: NetName=NetC183_1 Pin=D9-1
+Added Pin To Net: NetName=NetC183_1 Pin=R71-2
+Added Pin To Net: NetName=NetC183_1 Pin=U45-6
+Added Net: Name=NetC183_1
+Added Pin To Net: NetName=NetC183_2 Pin=C183-2
+Added Pin To Net: NetName=NetC183_2 Pin=C186-1
+Added Pin To Net: NetName=NetC183_2 Pin=U44-6
+Added Pin To Net: NetName=NetC183_2 Pin=U45-7
+Added Net: Name=NetC183_2
+Added Pin To Net: NetName=NetC191_2 Pin=C191-2
+Added Pin To Net: NetName=NetC191_2 Pin=C193-1
+Added Pin To Net: NetName=NetC191_2 Pin=U44-4
+Added Pin To Net: NetName=NetC191_2 Pin=U45-5
+Added Net: Name=NetC191_2
+Added Pin To Net: NetName=NetD9_2 Pin=D9-2
+Added Pin To Net: NetName=NetD9_2 Pin=R64-1
+Added Pin To Net: NetName=NetD9_2 Pin=R71-1
+Added Pin To Net: NetName=NetD9_2 Pin=VT19-4
+Added Net: Name=NetD9_2
+Added Pin To Net: NetName=NetR63_2 Pin=R63-2
+Added Pin To Net: NetName=NetR63_2 Pin=U44-1
+Added Net: Name=NetR63_2
+Added Pin To Net: NetName=NetR64_2 Pin=R64-2
+Added Pin To Net: NetName=NetR64_2 Pin=U44-5
+Added Net: Name=NetR64_2
+Added Member To Class: ClassName=DC-AC_800V Member=Component C183 0.1uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component C184 0.01uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component C185 2.2uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component C186 100uF 50V
+Added Member To Class: ClassName=DC-AC_800V Member=Component C190 100uF 50V
+Added Member To Class: ClassName=DC-AC_800V Member=Component C191 16V_47uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component C193 0.1uF
+Added Member To Class: ClassName=DC-AC_800V Member=Component D9 SMBJ15CA-TR
+Add Class Member: Failed to add class member : Component P1 61203421621
+Added Member To Class: ClassName=DC-AC_800V Member=Component R63 150
+Added Member To Class: ClassName=DC-AC_800V Member=Component R64 10
+Added Member To Class: ClassName=DC-AC_800V Member=Component R71 1K

@@ -1,0 +1,855 @@
+Removed Pin From Net: NetName=NetC162_1 Pin=C162-1
+Removed Pin From Net: NetName=NetC162_1 Pin=C167-2
+Removed Pin From Net: NetName=+12 Pin=C171-1
+Removed Pin From Net: NetName=GND Pin=C171-2
+Removed Pin From Net: NetName=NetC162_1 Pin=C172-1
+Removed Pin From Net: NetName=GND Pin=C173-1
+Removed Pin From Net: NetName=NetC162_1 Pin=C177-2
+Removed Pin From Net: NetName=GND Pin=C178-1
+Removed Pin From Net: NetName=GND Pin=C180-2
+Removed Pin From Net: NetName=GND Pin=C182-2
+Removed Pin From Net: NetName=GND Pin=C190-1
+Removed Pin From Net: NetName=GND Pin=C191-1
+Removed Pin From Net: NetName=GND Pin=C193-1
+Removed Pin From Net: NetName=GND Pin=C194-1
+Removed Pin From Net: NetName=NetC137_1 Pin=C201-1
+Removed Pin From Net: NetName=GND Pin=C202-1
+Removed Pin From Net: NetName=+12 Pin=C202-2
+Removed Pin From Net: NetName=+12 Pin=C203-1
+Removed Pin From Net: NetName=GND Pin=C203-2
+Removed Pin From Net: NetName=NetC137_1 Pin=C204-2
+Removed Pin From Net: NetName=+12 Pin=C205-1
+Removed Pin From Net: NetName=GND Pin=C205-2
+Removed Pin From Net: NetName=NetC137_1 Pin=C206-1
+Removed Pin From Net: NetName=NetC137_1 Pin=C207-2
+Removed Pin From Net: NetName=NetC16_1 Pin=D2-1
+Removed Pin From Net: NetName=NetC16_1 Pin=D5-1
+Removed Pin From Net: NetName=NetC45_1 Pin=D7-1
+Removed Pin From Net: NetName=NetC45_1 Pin=D9-1
+Removed Pin From Net: NetName=NetC72_1 Pin=D12-1
+Removed Pin From Net: NetName=NetC72_1 Pin=D14-1
+Removed Pin From Net: NetName=NetC106_1 Pin=D17-1
+Removed Pin From Net: NetName=NetC106_1 Pin=D19-1
+Removed Pin From Net: NetName=NetC137_1 Pin=D22-1
+Removed Pin From Net: NetName=NetC137_1 Pin=D24-1
+Removed Pin From Net: NetName=NetC162_1 Pin=D26-1
+Removed Pin From Net: NetName=NetC162_1 Pin=D29-1
+Removed Pin From Net: NetName=NetD29_2 Pin=D29-2
+Removed Pin From Net: NetName=NetC137_1 Pin=D31-1
+Removed Pin From Net: NetName=NetC137_1 Pin=D33-1
+Removed Pin From Net: NetName=NetC162_1 Pin=D35-1
+Removed Pin From Net: NetName=+5 Pin=FB2-2
+Removed Pin From Net: NetName=+3V3 Pin=FB3-2
+Removed Pin From Net: NetName=NetD2_2 Pin=R2-1
+Removed Pin From Net: NetName=NetD1_2 Pin=R2-2
+Removed Pin From Net: NetName=NetD2_2 Pin=R3-1
+Removed Pin From Net: NetName=NetD2_2 Pin=R4-1
+Removed Pin From Net: NetName=NetD5_2 Pin=R5-1
+Removed Pin From Net: NetName=NetD3_2 Pin=R5-2
+Removed Pin From Net: NetName=NetD5_2 Pin=R8-1
+Removed Pin From Net: NetName=NetD5_2 Pin=R14-1
+Removed Pin From Net: NetName=NetC16_1 Pin=R14-2
+Removed Pin From Net: NetName=NetD7_2 Pin=R22-1
+Removed Pin From Net: NetName=NetD6_2 Pin=R22-2
+Removed Pin From Net: NetName=NetD7_2 Pin=R23-1
+Removed Pin From Net: NetName=NetD7_2 Pin=R24-1
+Removed Pin From Net: NetName=NetC45_1 Pin=R24-2
+Removed Pin From Net: NetName=NetD8_2 Pin=R25-2
+Removed Pin From Net: NetName=NetC45_1 Pin=R29-2
+Removed Pin From Net: NetName=NetC72_1 Pin=R45-2
+Removed Pin From Net: NetName=NetC72_1 Pin=R49-2
+Removed Pin From Net: NetName=NetC106_1 Pin=R71-2
+Removed Pin From Net: NetName=NetC106_1 Pin=R80-2
+Removed Pin From Net: NetName=NetC137_1 Pin=R125-2
+Removed Pin From Net: NetName=NetC137_1 Pin=R133-2
+Removed Pin From Net: NetName=NetC162_1 Pin=R137-2
+Removed Pin From Net: NetName=NetD29_2 Pin=R138-1
+Removed Pin From Net: NetName=NetD29_2 Pin=R140-1
+Removed Pin From Net: NetName=NetD29_2 Pin=R142-1
+Removed Pin From Net: NetName=NetC162_1 Pin=R142-2
+Removed Pin From Net: NetName=NetR152_2 Pin=R160-1
+Removed Pin From Net: NetName=NetC137_1 Pin=R174-2
+Removed Pin From Net: NetName=NetC137_1 Pin=R179-2
+Removed Pin From Net: NetName=NetC162_1 Pin=R188-2
+Removed Pin From Net: NetName=NetD29_2 Pin=R189-1
+Removed Pin From Net: NetName=NetR6_2 Pin=U2-1
+Removed Pin From Net: NetName=NetR47_2 Pin=U13-1
+Removed Pin From Net: NetName=GND Pin=U35-2
+Removed Pin From Net: NetName=NetC162_1 Pin=U36-6
+Removed Pin From Net: NetName=GND Pin=U38-9
+Removed Pin From Net: NetName=GND Pin=U38-15
+Removed Pin From Net: NetName=NetR152_2 Pin=U40-2
+Removed Pin From Net: NetName=GND Pin=U40-4
+Removed Pin From Net: NetName=NetC137_1 Pin=U43-6
+Removed Pin From Net: NetName=NetC1_1 Pin=VT1-3
+Removed Pin From Net: NetName=NetVT5_4 Pin=VT6-4
+Removed Pin From Net: NetName=NetC34_1 Pin=VT8-3
+Removed Pin From Net: NetName=NetVT5_3 Pin=VT18-3
+Removed Pin From Net: NetName=NetVT5_4 Pin=VT18-4
+Removed Pin From Net: NetName=NetVT5_3 Pin=VT22-3
+Removed Pin From Net: NetName=NetVT5_4 Pin=VT22-4
+Removed Member From Class: ClassName=DC-AC_800V Member=C183
+Removed Member From Class: ClassName=DC-AC_800V Member=C184
+Removed Member From Class: ClassName=DC-AC_800V Member=C185
+Removed Member From Class: ClassName=DC-AC_800V Member=C186
+Removed Member From Class: ClassName=DC-AC_800V Member=C190
+Removed Member From Class: ClassName=DC-AC_800V Member=C191
+Removed Member From Class: ClassName=DC-AC_800V Member=C193
+Removed Member From Class: ClassName=DC-AC_800V Member=C194
+Removed Member From Class: ClassName=DC-AC_800V Member=C201
+Removed Member From Class: ClassName=DC-AC_800V Member=C202
+Removed Member From Class: ClassName=DC-AC_800V Member=C203
+Removed Member From Class: ClassName=DC-AC_800V Member=C204
+Removed Member From Class: ClassName=DC-AC_800V Member=C205
+Removed Member From Class: ClassName=DC-AC_800V Member=C206
+Removed Member From Class: ClassName=DC-AC_800V Member=C207
+Removed Member From Class: ClassName=DC-AC_800V Member=D9
+Removed Member From Class: ClassName=DC-AC_800V Member=D11
+Removed Member From Class: ClassName=DC-AC_800V Member=D12
+Removed Member From Class: ClassName=DC-AC_800V Member=D13
+Removed Member From Class: ClassName=DC-AC_800V Member=D14
+Removed Member From Class: ClassName=DC-AC_800V Member=D16
+Removed Member From Class: ClassName=DC-AC_800V Member=D17
+Removed Member From Class: ClassName=DC-AC_800V Member=D18
+Removed Member From Class: ClassName=DC-AC_800V Member=D19
+Removed Member From Class: ClassName=DC-AC_800V Member=D21
+Removed Member From Class: ClassName=DC-AC_800V Member=D22
+Removed Member From Class: ClassName=DC-AC_800V Member=D23
+Removed Member From Class: ClassName=DC-AC_800V Member=D24
+Removed Member From Class: ClassName=DC-AC_800V Member=D25
+Removed Member From Class: ClassName=DC-AC_800V Member=D26
+Removed Member From Class: ClassName=DC-AC_800V Member=D27
+Removed Member From Class: ClassName=DC-AC_800V Member=D29
+Removed Member From Class: ClassName=DC-AC_800V Member=D30
+Removed Member From Class: ClassName=DC-AC_800V Member=D31
+Removed Member From Class: ClassName=DC-AC_800V Member=D32
+Removed Member From Class: ClassName=DC-AC_800V Member=D33
+Removed Member From Class: ClassName=DC-AC_800V Member=D34
+Removed Member From Class: ClassName=DC-AC_800V Member=D35
+Removed Member From Class: ClassName=DC-AC_800V Member=D36
+Removed Member From Class: ClassName=DC-AC_800V Member=FB2
+Removed Member From Class: ClassName=DC-AC_800V Member=FB3
+Removed Member From Class: ClassName=DC-AC_800V Member=R63
+Removed Member From Class: ClassName=DC-AC_800V Member=R64
+Removed Member From Class: ClassName=DC-AC_800V Member=R71
+Removed Member From Class: ClassName=DC-AC_800V Member=R73
+Removed Member From Class: ClassName=DC-AC_800V Member=R74
+Removed Member From Class: ClassName=DC-AC_800V Member=R75
+Removed Member From Class: ClassName=DC-AC_800V Member=R80
+Removed Member From Class: ClassName=DC-AC_800V Member=R120
+Removed Member From Class: ClassName=DC-AC_800V Member=R124
+Removed Member From Class: ClassName=DC-AC_800V Member=R125
+Removed Member From Class: ClassName=DC-AC_800V Member=R126
+Removed Member From Class: ClassName=DC-AC_800V Member=R127
+Removed Member From Class: ClassName=DC-AC_800V Member=R131
+Removed Member From Class: ClassName=DC-AC_800V Member=R133
+Removed Member From Class: ClassName=DC-AC_800V Member=R134
+Removed Member From Class: ClassName=DC-AC_800V Member=R136
+Removed Member From Class: ClassName=DC-AC_800V Member=R137
+Removed Member From Class: ClassName=DC-AC_800V Member=R138
+Removed Member From Class: ClassName=DC-AC_800V Member=R139
+Removed Member From Class: ClassName=DC-AC_800V Member=R140
+Removed Member From Class: ClassName=DC-AC_800V Member=R142
+Removed Member From Class: ClassName=DC-AC_800V Member=R171
+Removed Member From Class: ClassName=DC-AC_800V Member=R173
+Removed Member From Class: ClassName=DC-AC_800V Member=R174
+Removed Member From Class: ClassName=DC-AC_800V Member=R175
+Removed Member From Class: ClassName=DC-AC_800V Member=R177
+Removed Member From Class: ClassName=DC-AC_800V Member=R178
+Removed Member From Class: ClassName=DC-AC_800V Member=R179
+Removed Member From Class: ClassName=DC-AC_800V Member=R186
+Removed Member From Class: ClassName=DC-AC_800V Member=R187
+Removed Member From Class: ClassName=DC-AC_800V Member=R188
+Removed Member From Class: ClassName=DC-AC_800V Member=R189
+Change Component Footprint: Designator=C170 Old Footprint=CAP-0603 New Footprint=CAP-0805
+Change Component Footprint: Designator=C173 Old Footprint=CAP-0603 New Footprint=CAP-0805
+Change Component Footprint: Designator=C182 Old Footprint=CAP-0603 New Footprint=CAP-0805
+Change Component Footprint: Designator=C168 Old Footprint=CAP-0603 New Footprint=CAP_SMD_Size_G
+Change Component Footprint: Designator=C178 Old Footprint=CAP-0603 New Footprint=CAP_SMD_Size_G
+Change Component Footprint: Designator=C169 Old Footprint=CAP-0603 New Footprint=CAP-TAN-C
+Change Component Footprint: Designator=C180 Old Footprint=CAP-0603 New Footprint=CAP-TAN-C
+Change Component Footprint: Designator=C177 Old Footprint=CAP-0805 New Footprint=CAP_SMD_Size_E
+Change Component Footprint: Designator=C171 Old Footprint=CAP_SMD_Size_G New Footprint=CAP-0805
+Change Component Footprint: Designator=C172 Old Footprint=CAP-TAN-C New Footprint=CAP-0805
+Change Component Footprint: Designator=U40 Old Footprint=DGK0008A_N New Footprint=PW0020A_L
+Change Component Footprint: Designator=U38 Old Footprint=DWE0016A-IPC_A New Footprint=PW0020A_L
+Change Component Footprint: Designator=U35 Old Footprint=FP-DDC0005A-IPC_B New Footprint=PW0020A_L
+Change Component Footprint: Designator=R26 Old Footprint=RES-0603 New Footprint=RES-0805
+Change Component Footprint: Designator=R6 Old Footprint=RES-0603 New Footprint=RES-1206
+Change Component Footprint: Designator=R14 Old Footprint=RES-0805 New Footprint=RES-0603
+Change Component Footprint: Designator=R24 Old Footprint=RES-0805 New Footprint=RES-0603
+Change Component Footprint: Designator=R29 Old Footprint=RES-0805 New Footprint=RES-1206
+Change Component Footprint: Designator=R45 Old Footprint=RES-0805 New Footprint=RES-1206
+Change Component Footprint: Designator=R2 Old Footprint=RES-1206 New Footprint=RES-0603
+Change Component Footprint: Designator=R5 Old Footprint=RES-1206 New Footprint=RES-0603
+Change Component Footprint: Designator=R27 Old Footprint=RES-1206 New Footprint=RES-0603
+Change Component Footprint: Designator=R44 Old Footprint=RES-1206 New Footprint=RES-0603
+Change Component Footprint: Designator=R8 Old Footprint=RES-1206 New Footprint=RES-0805
+Change Component Footprint: Designator=R23 Old Footprint=RES-1206 New Footprint=RES-0805
+Change Component Footprint: Designator=R43 Old Footprint=RES-1206 New Footprint=RES-0805
+Change Component Footprint: Designator=R46 Old Footprint=RES-1206 New Footprint=RES-0805
+Change Component Footprint: Designator=R162 Old Footprint=RES-3921 New Footprint=RES-0603
+Change Component Footprint: Designator=R163 Old Footprint=RES-3921 New Footprint=RES-0603
+Change Component Footprint: Designator=D1 Old Footprint=US1G_SMA New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D3 Old Footprint=US1G_SMA New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D6 Old Footprint=US1G_SMA New Footprint=FP-SMB-CA-MFG
+Change Component Footprint: Designator=D8 Old Footprint=US1G_SMA New Footprint=FP-SMB-CA-MFG
+Change Component Comment : Designator=C159 Old Comment=0.1uF New Comment=0.01uF
+Change Component Comment : Designator=C165 Old Comment=0.1uF New Comment=0.01uF
+Change Component Comment : Designator=C158 Old Comment=0.1uF New Comment=2.2uF
+Change Component Comment : Designator=C161 Old Comment=0.1uF New Comment=2.2uF
+Change Component Comment : Designator=C173 Old Comment=0.1uF New Comment=2.2uF
+Change Component Comment : Designator=C177 Old Comment=0.1uF New Comment=100uF_50V
+Change Component Comment : Designator=R29 Old Comment=1K New Comment=10
+Change Component Comment : Designator=R45 Old Comment=1K New Comment=10
+Change Component Comment : Designator=R14 Old Comment=1K New Comment=150
+Change Component Comment : Designator=R24 Old Comment=1K New Comment=150
+Change Component Comment : Designator=R162 Old Comment=1mOmh New Comment=10K
+Change Component Comment : Designator=R163 Old Comment=1mOmh New Comment=10K
+Change Component Comment : Designator=C168 Old Comment=1nF New Comment=330uF 25V
+Change Component Comment : Designator=C155 Old Comment=1uF New Comment=0.01uF
+Change Component Comment : Designator=C166 Old Comment=1uF New Comment=2.2uF
+Change Component Comment : Designator=C169 Old Comment=1uF New Comment=16V_47uF
+Change Component Comment : Designator=C180 Old Comment=1uF New Comment=16V_47uF
+Change Component Comment : Designator=C178 Old Comment=1uF New Comment=330uF 25V
+Change Component Comment : Designator=R8 Old Comment=10 New Comment=1K
+Change Component Comment : Designator=R23 Old Comment=10 New Comment=1K
+Change Component Comment : Designator=R43 Old Comment=10 New Comment=1K
+Change Component Comment : Designator=R46 Old Comment=10 New Comment=1K
+Change Component Comment : Designator=R159 Old Comment=10 New Comment=10K
+Change Component Comment : Designator=R167 Old Comment=10 New Comment=10K
+Change Component Comment : Designator=R2 Old Comment=10 New Comment=150
+Change Component Comment : Designator=R5 Old Comment=10 New Comment=150
+Change Component Comment : Designator=R27 Old Comment=10 New Comment=150
+Change Component Comment : Designator=R44 Old Comment=10 New Comment=150
+Change Component Comment : Designator=R152 Old Comment=12K New Comment=10K
+Change Component Comment : Designator=R169 Old Comment=12K New Comment=10K
+Change Component Comment : Designator=R160 Old Comment=15K New Comment=10K
+Change Component Comment : Designator=R168 Old Comment=15K New Comment=10K
+Change Component Comment : Designator=C172 Old Comment=16V_47uF New Comment=0.01uF
+Change Component Comment : Designator=R158 Old Comment=50 New Comment=10K
+Change Component Comment : Designator=R161 Old Comment=50 New Comment=10K
+Change Component Comment : Designator=R166 Old Comment=50 New Comment=10K
+Change Component Comment : Designator=R26 Old Comment=150 New Comment=1K
+Change Component Comment : Designator=R6 Old Comment=150 New Comment=10
+Change Component Comment : Designator=C171 Old Comment=330uF 25V New Comment=0.1uF
+Change Component Comment : Designator=U38 Old Comment=AMC3302DWER New Comment=SN74LVC541APWR
+Change Component Comment : Designator=U40 Old Comment=OPA2376AIDGKR New Comment=SN74LVC541APWR
+Change Component Comment : Designator=U35 Old Comment=REF2033AIDDCT New Comment=SN74LVC541APWR
+Change Component Comment : Designator=D1 Old Comment=US1G New Comment=SMBJ15CA-TR
+Change Component Comment : Designator=D3 Old Comment=US1G New Comment=SMBJ15CA-TR
+Change Component Comment : Designator=D6 Old Comment=US1G New Comment=SMBJ15CA-TR
+Change Component Comment : Designator=D8 Old Comment=US1G New Comment=SMBJ15CA-TR
+Added Component: Designator=J4(BUSBAR_062F_104729-1)
+Added Component: Designator=J5(BUSBAR_062F_104729-1)
+Add component: Footprint Not Found 61203421621
+Added Component: Designator=R195(RES-0603)
+Added Component: Designator=R196(RES-0603)
+Added Component: Designator=R197(RES-0603)
+Added Component: Designator=R198(RES-0603)
+Added Component: Designator=R199(RES-0603)
+Added Component: Designator=R200(RES-0603)
+Added Component: Designator=R201(RES-0603)
+Added Component: Designator=R202(RES-0603)
+Added Component: Designator=R203(RES-0603)
+Added Component: Designator=R204(RES-0603)
+Added Component: Designator=R205(RES-0603)
+Added Component: Designator=R206(RES-0603)
+Added Component: Designator=R207(RES-0603)
+Added Component: Designator=R208(RES-0603)
+Added Component: Designator=R209(RES-0603)
+Added Component: Designator=R210(RES-0603)
+Added Component: Designator=R211(RES-0603)
+Added Component: Designator=R212(RES-0603)
+Added Component: Designator=R213(RES-0603)
+Added Component: Designator=R214(RES-0603)
+Added Component: Designator=R215(RES-0603)
+Added Component: Designator=R216(RES-0603)
+Added Component: Designator=R217(RES-0603)
+Added Component: Designator=R218(RES-0603)
+Added Component: Designator=R219(RES-0603)
+Added Component: Designator=R220(RES-0603)
+Added Component: Designator=R221(RES-0603)
+Added Component: Designator=R222(RES-0603)
+Added Component: Designator=R223(RES-0603)
+Added Component: Designator=R224(RES-0603)
+Added Component: Designator=R225(RES-0603)
+Added Component: Designator=R226(RES-0603)
+Added Component: Designator=R227(RES-0603)
+Added Component: Designator=R228(RES-0603)
+Added Component: Designator=R229(RES-0603)
+Added Component: Designator=R230(RES-0603)
+Added Component: Designator=R231(RES-0603)
+Added Component: Designator=R232(RES-0603)
+Added Component: Designator=R233(RES-0603)
+Added Component: Designator=R234(RES-0603)
+Added Component: Designator=R235(RES-0603)
+Added Component: Designator=R236(RES-0603)
+Added Component: Designator=R237(RES-0603)
+Added Component: Designator=TP5(Test_Point)
+Added Component: Designator=TP6(Test_Point)
+Added Component: Designator=TP7(Test_Point)
+Added Component: Designator=TP8(Test_Point)
+Added Component: Designator=TP9(Test_Point)
+Added Component: Designator=TP10(Test_Point)
+Added Component: Designator=TP11(Test_Point)
+Added Component: Designator=TP12(Test_Point)
+Added Component: Designator=TP13(Test_Point)
+Added Component: Designator=TP14(Test_Point)
+Added Component: Designator=TP15(Test_Point)
+Added Component: Designator=TP16(Test_Point)
+Added Component: Designator=TP17(Test_Point)
+Added Component: Designator=TP18(Test_Point)
+Added Component: Designator=TP19(Test_Point)
+Added Component: Designator=TP20(Test_Point)
+Added Component: Designator=TP21(Test_Point)
+Added Component: Designator=TP22(Test_Point)
+Added Component: Designator=TP23(Test_Point)
+Added Component: Designator=TP24(Test_Point)
+Added Component: Designator=TP25(Test_Point)
+Added Component: Designator=TP26(Test_Point)
+Added Component: Designator=TP27(Test_Point)
+Added Component: Designator=TP28(Test_Point)
+Added Component: Designator=TP29(Test_Point)
+Added Component: Designator=TP30(Test_Point)
+Added Component: Designator=TP31(Test_Point)
+Added Component: Designator=TP32(Test_Point)
+Added Component: Designator=TP33(Test_Point)
+Added Component: Designator=TP34(Test_Point)
+Added Component: Designator=TP35(Test_Point)
+Added Component: Designator=TP36(Test_Point)
+Added Component: Designator=TP37(Test_Point)
+Added Component: Designator=TP38(Test_Point)
+Added Component: Designator=TP39(Test_Point)
+Added Component: Designator=TP40(Test_Point)
+Added Component: Designator=TP41(Test_Point)
+Added Component: Designator=TP42(Test_Point)
+Added Component: Designator=TP43(Test_Point)
+Added Component: Designator=TP44(Test_Point)
+Added Component: Designator=TP45(Test_Point)
+Added Component: Designator=TP46(Test_Point)
+Added Component: Designator=TP47(Test_Point)
+Added Component: Designator=TP48(Test_Point)
+Added Component: Designator=TP49(Test_Point)
+Added Component: Designator=TP50(Test_Point)
+Added Component: Designator=TP51(Test_Point)
+Added Component: Designator=TP52(Test_Point)
+Added Component: Designator=TP53(Test_Point)
+Added Component: Designator=TP54(Test_Point)
+Added Component: Designator=TP55(Test_Point)
+Added Component: Designator=VT23(TO-247-4-BEND)
+Added Component: Designator=VT24(TO-247-4-BEND)
+Added Pin To Net: NetName=+3V3 Pin=C155-2
+Added Pin To Net: NetName=+3V3 Pin=C158-2
+Added Pin To Net: NetName=+3V3 Pin=C159-2
+Added Pin To Net: NetName=+3V3 Pin=C161-2
+Added Pin To Net: NetName=+3V3 Pin=C165-2
+Added Pin To Net: NetName=+3V3 Pin=C166-2
+Added Pin To Net: NetName=+12 Pin=C168-1
+Added Pin To Net: NetName=GND Pin=C168-2
+Added Pin To Net: NetName=GND Pin=C172-1
+Added Pin To Net: NetName=+12 Pin=C172-2
+Added Pin To Net: NetName=+12 Pin=C173-1
+Added Pin To Net: NetName=GND Pin=C173-2
+Added Pin To Net: NetName=+12 Pin=C178-1
+Added Pin To Net: NetName=GND Pin=C178-2
+Added Pin To Net: NetName=NetC16_1 Pin=D1-1
+Added Pin To Net: NetName=NetC45_1 Pin=D2-1
+Added Pin To Net: NetName=NetC72_1 Pin=D3-1
+Added Pin To Net: NetName=NetC106_1 Pin=D5-1
+Added Pin To Net: NetName=NetC137_1 Pin=D6-1
+Added Pin To Net: NetName=NetL1_4 Pin=J4-1
+Added Pin To Net: NetName=NetL1_4 Pin=J4-1
+Added Pin To Net: NetName=NetU50_5 Pin=J5-1
+Added Pin To Net: NetName=NetU50_5 Pin=J5-1
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin P1-4
+Add Pin To Net: Unknown Pin: Pin P1-5
+Add Pin To Net: Unknown Pin: Pin P1-6
+Add Pin To Net: Unknown Pin: Pin P1-7
+Add Pin To Net: Unknown Pin: Pin P1-8
+Add Pin To Net: Unknown Pin: Pin P1-9
+Add Pin To Net: Unknown Pin: Pin P1-10
+Add Pin To Net: Unknown Pin: Pin P1-11
+Add Pin To Net: Unknown Pin: Pin P1-12
+Add Pin To Net: Unknown Pin: Pin P1-13
+Add Pin To Net: Unknown Pin: Pin P1-14
+Add Pin To Net: Unknown Pin: Pin P1-15
+Add Pin To Net: Unknown Pin: Pin P1-16
+Add Pin To Net: Unknown Pin: Pin P1-17
+Add Pin To Net: Unknown Pin: Pin P1-18
+Add Pin To Net: Unknown Pin: Pin P1-19
+Add Pin To Net: Unknown Pin: Pin P1-20
+Add Pin To Net: Unknown Pin: Pin P1-21
+Add Pin To Net: Unknown Pin: Pin P1-22
+Add Pin To Net: Unknown Pin: Pin P1-23
+Add Pin To Net: Unknown Pin: Pin P1-24
+Add Pin To Net: Unknown Pin: Pin P1-25
+Add Pin To Net: Unknown Pin: Pin P1-26
+Add Pin To Net: Unknown Pin: Pin P1-27
+Add Pin To Net: Unknown Pin: Pin P1-28
+Add Pin To Net: Unknown Pin: Pin P1-29
+Add Pin To Net: Unknown Pin: Pin P1-30
+Add Pin To Net: Unknown Pin: Pin P1-31
+Add Pin To Net: Unknown Pin: Pin P1-32
+Add Pin To Net: Unknown Pin: Pin P1-33
+Add Pin To Net: Unknown Pin: Pin P1-34
+Added Pin To Net: NetName=NetD1_2 Pin=R3-1
+Added Pin To Net: NetName=NetD1_2 Pin=R4-1
+Added Pin To Net: NetName=NetD2_2 Pin=R6-1
+Added Pin To Net: NetName=NetD2_2 Pin=R8-1
+Added Pin To Net: NetName=NetC45_1 Pin=R8-2
+Added Pin To Net: NetName=NetD3_2 Pin=R22-1
+Added Pin To Net: NetName=NetD3_2 Pin=R23-1
+Added Pin To Net: NetName=NetC72_1 Pin=R23-2
+Added Pin To Net: NetName=NetD5_2 Pin=R25-1
+Added Pin To Net: NetName=NetD5_2 Pin=R26-1
+Added Pin To Net: NetName=NetC106_1 Pin=R26-2
+Added Pin To Net: NetName=NetD6_2 Pin=R29-1
+Added Pin To Net: NetName=NetD6_2 Pin=R43-1
+Added Pin To Net: NetName=NetC137_1 Pin=R43-2
+Added Pin To Net: NetName=NetD7_2 Pin=R45-1
+Added Pin To Net: NetName=NetD7_2 Pin=R46-1
+Added Pin To Net: NetName=NetD8_2 Pin=R48-1
+Added Pin To Net: NetName=NetD8_2 Pin=R49-1
+Added Pin To Net: NetName=NetU50_5 Pin=R151-2
+Added Pin To Net: NetName=NetU50_5 Pin=R151-2
+Added Pin To Net: NetName=GND Pin=R152-1
+Added Pin To Net: NetName=GND Pin=R158-1
+Added Pin To Net: NetName=GND Pin=R159-1
+Added Pin To Net: NetName=GND Pin=R160-1
+Added Pin To Net: NetName=GND Pin=R161-1
+Added Pin To Net: NetName=GND Pin=R162-1
+Added Pin To Net: NetName=GND Pin=R163-1
+Added Pin To Net: NetName=GND Pin=R166-1
+Added Pin To Net: NetName=GND Pin=R167-1
+Added Pin To Net: NetName=GND Pin=R168-1
+Added Pin To Net: NetName=NetP1_2 Pin=R168-2
+Added Pin To Net: NetName=GND Pin=R169-1
+Added Pin To Net: NetName=NetP1_18 Pin=R169-2
+Added Pin To Net: NetName=GND Pin=R195-1
+Added Pin To Net: NetName=NetP1_16 Pin=R195-2
+Added Pin To Net: NetName=GND Pin=R196-1
+Added Pin To Net: NetName=NetP1_14 Pin=R196-2
+Added Pin To Net: NetName=GND Pin=R197-1
+Added Pin To Net: NetName=NetP1_12 Pin=R197-2
+Added Pin To Net: NetName=GND Pin=R198-1
+Added Pin To Net: NetName=NetP1_10 Pin=R198-2
+Added Pin To Net: NetName=GND Pin=R199-1
+Added Pin To Net: NetName=NetP1_8 Pin=R199-2
+Added Pin To Net: NetName=GND Pin=R200-1
+Added Pin To Net: NetName=NetP1_6 Pin=R200-2
+Added Pin To Net: NetName=GND Pin=R201-1
+Added Pin To Net: NetName=NetP1_4 Pin=R201-2
+Added Pin To Net: NetName=GND Pin=R202-1
+Added Pin To Net: NetName=NetR152_2 Pin=R202-2
+Added Pin To Net: NetName=GND Pin=R203-1
+Added Pin To Net: NetName=GND Pin=R204-1
+Added Pin To Net: NetName=GND Pin=R205-1
+Added Pin To Net: NetName=GND Pin=R206-1
+Added Pin To Net: NetName=GND Pin=R207-1
+Added Pin To Net: NetName=GND Pin=R208-1
+Added Pin To Net: NetName=GND Pin=R209-1
+Added Pin To Net: NetName=GND Pin=R210-1
+Added Pin To Net: NetName=GND Pin=R211-1
+Added Pin To Net: NetName=NetP1_2 Pin=R211-2
+Added Pin To Net: NetName=GND Pin=R212-1
+Added Pin To Net: NetName=NetP1_18 Pin=R212-2
+Added Pin To Net: NetName=GND Pin=R213-1
+Added Pin To Net: NetName=NetP1_16 Pin=R213-2
+Added Pin To Net: NetName=GND Pin=R214-1
+Added Pin To Net: NetName=NetP1_14 Pin=R214-2
+Added Pin To Net: NetName=GND Pin=R215-1
+Added Pin To Net: NetName=NetP1_12 Pin=R215-2
+Added Pin To Net: NetName=GND Pin=R216-1
+Added Pin To Net: NetName=NetP1_10 Pin=R216-2
+Added Pin To Net: NetName=GND Pin=R217-1
+Added Pin To Net: NetName=NetP1_8 Pin=R217-2
+Added Pin To Net: NetName=GND Pin=R218-1
+Added Pin To Net: NetName=NetP1_6 Pin=R218-2
+Added Pin To Net: NetName=GND Pin=R219-1
+Added Pin To Net: NetName=NetP1_4 Pin=R219-2
+Added Pin To Net: NetName=GND Pin=R220-1
+Added Pin To Net: NetName=NetR152_2 Pin=R220-2
+Added Pin To Net: NetName=GND Pin=R221-1
+Added Pin To Net: NetName=GND Pin=R222-1
+Added Pin To Net: NetName=GND Pin=R223-1
+Added Pin To Net: NetName=GND Pin=R224-1
+Added Pin To Net: NetName=GND Pin=R225-1
+Added Pin To Net: NetName=GND Pin=R226-1
+Added Pin To Net: NetName=GND Pin=R227-1
+Added Pin To Net: NetName=GND Pin=R228-1
+Added Pin To Net: NetName=GND Pin=R229-1
+Added Pin To Net: NetName=NetP1_2 Pin=R229-2
+Added Pin To Net: NetName=GND Pin=R230-1
+Added Pin To Net: NetName=NetP1_18 Pin=R230-2
+Added Pin To Net: NetName=GND Pin=R231-1
+Added Pin To Net: NetName=NetP1_16 Pin=R231-2
+Added Pin To Net: NetName=GND Pin=R232-1
+Added Pin To Net: NetName=NetP1_14 Pin=R232-2
+Added Pin To Net: NetName=GND Pin=R233-1
+Added Pin To Net: NetName=NetP1_12 Pin=R233-2
+Added Pin To Net: NetName=GND Pin=R234-1
+Added Pin To Net: NetName=NetP1_10 Pin=R234-2
+Added Pin To Net: NetName=GND Pin=R235-1
+Added Pin To Net: NetName=NetP1_8 Pin=R235-2
+Added Pin To Net: NetName=GND Pin=R236-1
+Added Pin To Net: NetName=NetP1_6 Pin=R236-2
+Added Pin To Net: NetName=GND Pin=R237-1
+Added Pin To Net: NetName=NetP1_4 Pin=R237-2
+Added Pin To Net: NetName=NetP1_2 Pin=TP5-1
+Added Pin To Net: NetName=NetP1_18 Pin=TP6-1
+Added Pin To Net: NetName=NetP1_16 Pin=TP7-1
+Added Pin To Net: NetName=NetP1_14 Pin=TP8-1
+Added Pin To Net: NetName=NetP1_12 Pin=TP9-1
+Added Pin To Net: NetName=NetP1_10 Pin=TP10-1
+Added Pin To Net: NetName=NetP1_8 Pin=TP11-1
+Added Pin To Net: NetName=NetP1_6 Pin=TP12-1
+Added Pin To Net: NetName=NetP1_4 Pin=TP13-1
+Added Pin To Net: NetName=NetR152_2 Pin=TP14-1
+Added Pin To Net: NetName=NetP1_2 Pin=TP22-1
+Added Pin To Net: NetName=NetP1_18 Pin=TP23-1
+Added Pin To Net: NetName=NetP1_16 Pin=TP24-1
+Added Pin To Net: NetName=NetP1_14 Pin=TP25-1
+Added Pin To Net: NetName=NetP1_12 Pin=TP26-1
+Added Pin To Net: NetName=NetP1_10 Pin=TP27-1
+Added Pin To Net: NetName=NetP1_8 Pin=TP28-1
+Added Pin To Net: NetName=NetP1_6 Pin=TP29-1
+Added Pin To Net: NetName=NetP1_4 Pin=TP30-1
+Added Pin To Net: NetName=NetR152_2 Pin=TP31-1
+Added Pin To Net: NetName=NetP1_2 Pin=TP39-1
+Added Pin To Net: NetName=NetP1_18 Pin=TP40-1
+Added Pin To Net: NetName=NetP1_16 Pin=TP41-1
+Added Pin To Net: NetName=NetP1_14 Pin=TP42-1
+Added Pin To Net: NetName=NetP1_12 Pin=TP43-1
+Added Pin To Net: NetName=NetP1_10 Pin=TP44-1
+Added Pin To Net: NetName=NetP1_8 Pin=TP45-1
+Added Pin To Net: NetName=NetP1_6 Pin=TP46-1
+Added Pin To Net: NetName=NetP1_4 Pin=TP47-1
+Added Pin To Net: NetName=NetR152_2 Pin=TP48-1
+Added Pin To Net: NetName=NetR6_2 Pin=U7-5
+Added Pin To Net: NetName=NetP1_2 Pin=U35-1
+Added Pin To Net: NetName=NetP1_4 Pin=U35-2
+Added Pin To Net: NetName=NetP1_6 Pin=U35-3
+Added Pin To Net: NetName=NetP1_8 Pin=U35-4
+Added Pin To Net: NetName=NetP1_10 Pin=U35-5
+Added Pin To Net: NetName=NetP1_12 Pin=U35-6
+Added Pin To Net: NetName=NetP1_14 Pin=U35-7
+Added Pin To Net: NetName=NetP1_16 Pin=U35-8
+Added Pin To Net: NetName=NetP1_18 Pin=U35-9
+Added Pin To Net: NetName=GND Pin=U35-10
+Added Pin To Net: NetName=NetR152_2 Pin=U35-11
+Added Pin To Net: NetName=+3V3 Pin=U35-20
+Added Pin To Net: NetName=NetP1_2 Pin=U38-1
+Added Pin To Net: NetName=NetP1_4 Pin=U38-2
+Added Pin To Net: NetName=NetP1_6 Pin=U38-3
+Added Pin To Net: NetName=NetP1_8 Pin=U38-4
+Added Pin To Net: NetName=NetP1_10 Pin=U38-5
+Added Pin To Net: NetName=NetP1_12 Pin=U38-6
+Added Pin To Net: NetName=NetP1_14 Pin=U38-7
+Added Pin To Net: NetName=NetP1_16 Pin=U38-8
+Added Pin To Net: NetName=NetP1_18 Pin=U38-9
+Added Pin To Net: NetName=GND Pin=U38-10
+Added Pin To Net: NetName=NetR152_2 Pin=U38-11
+Added Pin To Net: NetName=+3V3 Pin=U38-20
+Added Pin To Net: NetName=NetP1_2 Pin=U40-1
+Added Pin To Net: NetName=NetP1_4 Pin=U40-2
+Added Pin To Net: NetName=NetP1_6 Pin=U40-3
+Added Pin To Net: NetName=NetP1_8 Pin=U40-4
+Added Pin To Net: NetName=NetP1_10 Pin=U40-5
+Added Pin To Net: NetName=NetP1_12 Pin=U40-6
+Added Pin To Net: NetName=NetP1_14 Pin=U40-7
+Added Pin To Net: NetName=NetP1_16 Pin=U40-8
+Added Pin To Net: NetName=NetP1_18 Pin=U40-9
+Added Pin To Net: NetName=GND Pin=U40-10
+Added Pin To Net: NetName=NetR152_2 Pin=U40-11
+Added Pin To Net: NetName=+3V3 Pin=U40-20
+Added Pin To Net: NetName=NetR47_2 Pin=U42-1
+Added Pin To Net: NetName=NetC16_1 Pin=VT1-3
+Added Pin To Net: NetName=NetD1_2 Pin=VT1-4
+Added Pin To Net: NetName=NetC72_1 Pin=VT3-3
+Added Pin To Net: NetName=NetD3_2 Pin=VT3-4
+Added Pin To Net: NetName=NetC106_1 Pin=VT7-3
+Added Pin To Net: NetName=NetD5_2 Pin=VT7-4
+Added Pin To Net: NetName=NetC45_1 Pin=VT8-3
+Added Pin To Net: NetName=NetD2_2 Pin=VT8-4
+Added Pin To Net: NetName=NetD6_2 Pin=VT13-4
+Added Pin To Net: NetName=NetD8_2 Pin=VT15-4
+Added Pin To Net: NetName=NetD29_2 Pin=VT19-4
+Added Pin To Net: NetName=NetD7_2 Pin=VT20-4
+Added Pin To Net: NetName=NetVT11_1 Pin=VT23-1
+Added Pin To Net: NetName=NetC10_2 Pin=VT23-2
+Added Pin To Net: NetName=NetC10_2 Pin=VT23-2
+Added Pin To Net: NetName=NetVT11_1 Pin=VT24-1
+Added Pin To Net: NetName=NetC33_1 Pin=VT24-2
+Added Pin To Net: NetName=NetC33_1 Pin=VT24-2
+Change Net Name : Old Net Name=NetC162_1 New Net Name=NetC208_1
+Change Net Name : Old Net Name=NetD29_2 New Net Name=NetD37_2
+Change Net Name : Old Net Name=NetL1_4 New Net Name=NetJ4_1
+Change Net Name : Old Net Name=NetU50_5 New Net Name=NetJ5_1
+Added Pin To Net: NetName=NetC162_1 Pin=C162-1
+Added Pin To Net: NetName=NetC162_1 Pin=C167-2
+Added Pin To Net: NetName=NetC162_1 Pin=C169-1
+Added Pin To Net: NetName=NetC162_1 Pin=C170-2
+Added Pin To Net: NetName=NetC162_1 Pin=D7-1
+Added Pin To Net: NetName=NetC162_1 Pin=R46-2
+Added Pin To Net: NetName=NetC162_1 Pin=U36-6
+Added Pin To Net: NetName=NetC162_1 Pin=VT20-3
+Added Net: Name=NetC162_1
+Added Pin To Net: NetName=NetC169_2 Pin=C169-2
+Added Pin To Net: NetName=NetC169_2 Pin=C170-1
+Added Pin To Net: NetName=NetC169_2 Pin=U33-4
+Added Pin To Net: NetName=NetC169_2 Pin=U36-5
+Added Net: Name=NetC169_2
+Added Pin To Net: NetName=NetC171_1 Pin=C171-1
+Added Pin To Net: NetName=NetC171_1 Pin=C177-2
+Added Pin To Net: NetName=NetC171_1 Pin=C180-1
+Added Pin To Net: NetName=NetC171_1 Pin=C182-2
+Added Pin To Net: NetName=NetC171_1 Pin=D8-1
+Added Pin To Net: NetName=NetC171_1 Pin=R49-2
+Added Pin To Net: NetName=NetC171_1 Pin=U43-6
+Added Net: Name=NetC171_1
+Added Pin To Net: NetName=NetC171_2 Pin=C171-2
+Added Pin To Net: NetName=NetC171_2 Pin=C177-1
+Added Pin To Net: NetName=NetC171_2 Pin=U42-6
+Added Pin To Net: NetName=NetC171_2 Pin=U43-7
+Added Net: Name=NetC171_2
+Added Pin To Net: NetName=NetC180_2 Pin=C180-2
+Added Pin To Net: NetName=NetC180_2 Pin=C182-1
+Added Pin To Net: NetName=NetC180_2 Pin=U42-4
+Added Pin To Net: NetName=NetC180_2 Pin=U43-5
+Added Net: Name=NetC180_2
+Added Pin To Net: NetName=NetR2_1 Pin=R2-1
+Added Pin To Net: NetName=NetR2_1 Pin=R5-1
+Added Pin To Net: NetName=NetR2_1 Pin=R14-1
+Added Pin To Net: NetName=NetR2_1 Pin=R24-1
+Added Pin To Net: NetName=NetR2_1 Pin=R27-1
+Added Pin To Net: NetName=NetR2_1 Pin=R44-1
+Added Pin To Net: NetName=NetR2_1 Pin=R47-1
+Added Pin To Net: NetName=NetR2_1 Pin=R190-1
+Added Net: Name=NetR2_1
+Added Pin To Net: NetName=NetR2_2 Pin=R2-2
+Added Pin To Net: NetName=NetR2_2 Pin=U2-1
+Added Net: Name=NetR2_2
+Added Pin To Net: NetName=NetR3_2 Pin=R3-2
+Added Pin To Net: NetName=NetR3_2 Pin=U2-5
+Added Net: Name=NetR3_2
+Added Pin To Net: NetName=NetR5_2 Pin=R5-2
+Added Pin To Net: NetName=NetR5_2 Pin=U7-1
+Added Net: Name=NetR5_2
+Added Pin To Net: NetName=NetR14_2 Pin=R14-2
+Added Pin To Net: NetName=NetR14_2 Pin=U13-1
+Added Net: Name=NetR14_2
+Added Pin To Net: NetName=NetR22_2 Pin=R22-2
+Added Pin To Net: NetName=NetR22_2 Pin=U13-5
+Added Net: Name=NetR22_2
+Added Pin To Net: NetName=NetR24_2 Pin=R24-2
+Added Pin To Net: NetName=NetR24_2 Pin=U20-1
+Added Net: Name=NetR24_2
+Added Pin To Net: NetName=NetR25_2 Pin=R25-2
+Added Pin To Net: NetName=NetR25_2 Pin=U20-5
+Added Net: Name=NetR25_2
+Added Pin To Net: NetName=NetR27_2 Pin=R27-2
+Added Pin To Net: NetName=NetR27_2 Pin=U30-1
+Added Net: Name=NetR27_2
+Added Pin To Net: NetName=NetR29_2 Pin=R29-2
+Added Pin To Net: NetName=NetR29_2 Pin=U30-5
+Added Net: Name=NetR29_2
+Added Pin To Net: NetName=NetR44_2 Pin=R44-2
+Added Pin To Net: NetName=NetR44_2 Pin=U33-1
+Added Net: Name=NetR44_2
+Added Pin To Net: NetName=NetR45_2 Pin=R45-2
+Added Pin To Net: NetName=NetR45_2 Pin=U33-5
+Added Net: Name=NetR45_2
+Added Pin To Net: NetName=NetR48_2 Pin=R48-2
+Added Pin To Net: NetName=NetR48_2 Pin=U42-5
+Added Net: Name=NetR48_2
+Added Pin To Net: NetName=NetR158_2 Pin=R158-2
+Added Pin To Net: NetName=NetR158_2 Pin=R203-2
+Added Pin To Net: NetName=NetR158_2 Pin=R221-2
+Added Pin To Net: NetName=NetR158_2 Pin=TP15-1
+Added Pin To Net: NetName=NetR158_2 Pin=TP32-1
+Added Pin To Net: NetName=NetR158_2 Pin=TP49-1
+Added Pin To Net: NetName=NetR158_2 Pin=U35-12
+Added Pin To Net: NetName=NetR158_2 Pin=U38-12
+Added Pin To Net: NetName=NetR158_2 Pin=U40-12
+Added Net: Name=NetR158_2
+Added Pin To Net: NetName=NetR159_2 Pin=R159-2
+Added Pin To Net: NetName=NetR159_2 Pin=R204-2
+Added Pin To Net: NetName=NetR159_2 Pin=R222-2
+Added Pin To Net: NetName=NetR159_2 Pin=TP16-1
+Added Pin To Net: NetName=NetR159_2 Pin=TP33-1
+Added Pin To Net: NetName=NetR159_2 Pin=TP50-1
+Added Pin To Net: NetName=NetR159_2 Pin=U35-13
+Added Pin To Net: NetName=NetR159_2 Pin=U38-13
+Added Pin To Net: NetName=NetR159_2 Pin=U40-13
+Added Net: Name=NetR159_2
+Added Pin To Net: NetName=NetR160_2 Pin=R160-2
+Added Pin To Net: NetName=NetR160_2 Pin=R205-2
+Added Pin To Net: NetName=NetR160_2 Pin=R223-2
+Added Pin To Net: NetName=NetR160_2 Pin=TP17-1
+Added Pin To Net: NetName=NetR160_2 Pin=TP34-1
+Added Pin To Net: NetName=NetR160_2 Pin=TP51-1
+Added Pin To Net: NetName=NetR160_2 Pin=U35-14
+Added Pin To Net: NetName=NetR160_2 Pin=U38-14
+Added Pin To Net: NetName=NetR160_2 Pin=U40-14
+Added Net: Name=NetR160_2
+Added Pin To Net: NetName=NetR161_2 Pin=R161-2
+Added Pin To Net: NetName=NetR161_2 Pin=R206-2
+Added Pin To Net: NetName=NetR161_2 Pin=R224-2
+Added Pin To Net: NetName=NetR161_2 Pin=TP18-1
+Added Pin To Net: NetName=NetR161_2 Pin=TP35-1
+Added Pin To Net: NetName=NetR161_2 Pin=TP52-1
+Added Pin To Net: NetName=NetR161_2 Pin=U35-15
+Added Pin To Net: NetName=NetR161_2 Pin=U38-15
+Added Pin To Net: NetName=NetR161_2 Pin=U40-15
+Added Net: Name=NetR161_2
+Added Pin To Net: NetName=NetR162_2 Pin=R162-2
+Added Pin To Net: NetName=NetR162_2 Pin=R207-2
+Added Pin To Net: NetName=NetR162_2 Pin=R225-2
+Added Pin To Net: NetName=NetR162_2 Pin=TP19-1
+Added Pin To Net: NetName=NetR162_2 Pin=TP36-1
+Added Pin To Net: NetName=NetR162_2 Pin=TP53-1
+Added Pin To Net: NetName=NetR162_2 Pin=U35-16
+Added Pin To Net: NetName=NetR162_2 Pin=U38-16
+Added Pin To Net: NetName=NetR162_2 Pin=U40-16
+Added Net: Name=NetR162_2
+Added Pin To Net: NetName=NetR163_2 Pin=R163-2
+Added Pin To Net: NetName=NetR163_2 Pin=R208-2
+Added Pin To Net: NetName=NetR163_2 Pin=R226-2
+Added Pin To Net: NetName=NetR163_2 Pin=TP20-1
+Added Pin To Net: NetName=NetR163_2 Pin=TP37-1
+Added Pin To Net: NetName=NetR163_2 Pin=TP54-1
+Added Pin To Net: NetName=NetR163_2 Pin=U35-17
+Added Pin To Net: NetName=NetR163_2 Pin=U38-17
+Added Pin To Net: NetName=NetR163_2 Pin=U40-17
+Added Net: Name=NetR163_2
+Added Pin To Net: NetName=NetR166_2 Pin=R166-2
+Added Pin To Net: NetName=NetR166_2 Pin=R209-2
+Added Pin To Net: NetName=NetR166_2 Pin=R227-2
+Added Pin To Net: NetName=NetR166_2 Pin=TP21-1
+Added Pin To Net: NetName=NetR166_2 Pin=TP38-1
+Added Pin To Net: NetName=NetR166_2 Pin=TP55-1
+Added Pin To Net: NetName=NetR166_2 Pin=U35-18
+Added Pin To Net: NetName=NetR166_2 Pin=U38-18
+Added Pin To Net: NetName=NetR166_2 Pin=U40-18
+Added Net: Name=NetR166_2
+Added Pin To Net: NetName=NetR167_2 Pin=R167-2
+Added Pin To Net: NetName=NetR167_2 Pin=U35-19
+Added Net: Name=NetR167_2
+Added Pin To Net: NetName=NetR191_2 Pin=R191-2
+Added Pin To Net: NetName=NetR191_2 Pin=U44-5
+Added Net: Name=NetR191_2
+Added Pin To Net: NetName=NetR210_2 Pin=R210-2
+Added Pin To Net: NetName=NetR210_2 Pin=U38-19
+Added Net: Name=NetR210_2
+Added Pin To Net: NetName=NetR228_2 Pin=R228-2
+Added Pin To Net: NetName=NetR228_2 Pin=U40-19
+Added Net: Name=NetR228_2
+Added Pin To Net: NetName=NetVT6_4 Pin=VT6-4
+Added Net: Name=NetVT6_4
+Added Pin To Net: NetName=NetVT22_3 Pin=VT22-3
+Added Net: Name=NetVT22_3
+Added Pin To Net: NetName=NetVT22_4 Pin=VT22-4
+Added Net: Name=NetVT22_4
+Added Member To Class: ClassName=DC-AC_800V Member=Component J4 Klema_15_A
+Added Member To Class: ClassName=DC-AC_800V Member=Component J5 Klema_15_A
+Add Class Member: Failed to add class member : Component P1 61203421621
+Added Member To Class: ClassName=DC-AC_800V Member=Component R195 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R196 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R197 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R198 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R199 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R200 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R201 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R202 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R203 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R204 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R205 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R206 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R207 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R208 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R209 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R210 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R211 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R212 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R213 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R214 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R215 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R216 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R217 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R218 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R219 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R220 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R221 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R222 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R223 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R224 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R225 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R226 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R227 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R228 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R229 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R230 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R231 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R232 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R233 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R234 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R235 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R236 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component R237 10K
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP5 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP6 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP7 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP8 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP9 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP10 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP11 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP12 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP13 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP14 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP15 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP16 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP17 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP18 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP19 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP20 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP21 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP22 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP23 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP24 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP25 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP26 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP27 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP28 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP29 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP30 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP31 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP32 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP33 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP34 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP35 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP36 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP37 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP38 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP39 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP40 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP41 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP42 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP43 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP44 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP45 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP46 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP47 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP48 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP49 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP50 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP51 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP52 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP53 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP54 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component TP55 Test_Point_PCB
+Added Member To Class: ClassName=DC-AC_800V Member=Component VT23 C3M0022120K
+Added Member To Class: ClassName=DC-AC_800V Member=Component VT24 C3M0022120K
