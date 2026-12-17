@@ -245,6 +245,10 @@ int main(void)
   MX_USART3_UART_Init();
   MX_TIM15_Init();
   /* USER CODE BEGIN 2 */
+  /* USART3 IDLE IRQ for Modbus ReceiveToIdle DMA; kept outside CubeMX files. */
+  HAL_NVIC_SetPriority(USART3_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(USART3_IRQn);
+
   LED_1_ON;
   LED_2_ON;
   LED_3_ON;
@@ -1511,6 +1515,13 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+/* USART3 IRQ handler required by HAL_UARTEx_ReceiveToIdle_DMA(). */
+void USART3_IRQHandler(void)
+{
+    HAL_UART_IRQHandler(&huart3);
+}
+
 
 
 
