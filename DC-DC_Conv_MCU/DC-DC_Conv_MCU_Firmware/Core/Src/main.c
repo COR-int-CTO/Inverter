@@ -144,45 +144,34 @@ static void HRTIM_ADC_Trigger_Init(void);
 /* USER CODE BEGIN 0 */
 
 
-#define DAC_TEST_MAX       2800U
-#define DAC_TEST_STEP_MS   1U
+/* DAC2 OUT1 test: ramp 0->4095 in 2 s, hold 2 s, ramp down in 2 s. */
+#define DAC_TEST_MAX       4095U
 #define DAC_TEST_RAMP_MS   2000U
-#define DAC_TEST_HOLD_MS   20000U
+#define DAC_TEST_HOLD_MS   2000U
+#define DAC_TEST_PERIOD_MS (2U * DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS)
 
-static void DAC2_OUT1_Test(void)
+static void DAC2_OUT1_Update(uint32_t elapsed_ms)
 {
-    static uint32_t start_time = 0;
-
-    uint32_t elapsed;
+    uint32_t phase = elapsed_ms % DAC_TEST_PERIOD_MS;
     uint32_t value;
 
-    elapsed = HAL_GetTick() - start_time;
-
-    if (elapsed < DAC_TEST_RAMP_MS)
+    if (phase < DAC_TEST_RAMP_MS)
     {
-        // Ramp up: 0 -> 4095 in 2 seconds
-        value = (elapsed * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
+        value = (phase * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
     }
-    else if (elapsed < (DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
+    else if (phase < (DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
     {
-        // Hold at maximum for 2 seconds
         value = DAC_TEST_MAX;
-    }
-    else if (elapsed < (2U * DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
-    {
-        // Ramp down: 4095 -> 0 in 2 seconds
-        uint32_t down_time = elapsed - DAC_TEST_RAMP_MS - DAC_TEST_HOLD_MS;
-
-        value = DAC_TEST_MAX -(down_time * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
     }
     else
     {
-        // Restart cycle
-        start_time = HAL_GetTick();
-        value = 0;
+        uint32_t down_time = phase - DAC_TEST_RAMP_MS - DAC_TEST_HOLD_MS;
+        value = DAC_TEST_MAX -
+                (down_time * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
     }
 
-    HAL_DAC_SetValue(&hdac2,DAC_CHANNEL_1,DAC_ALIGN_12B_R, value);
+    (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
+                           DAC_ALIGN_12B_R, value);
 }
 
 
@@ -395,21 +384,10 @@ int main(void)
 	  printf("TIMA CNT+10ms = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
 	  printf("========================================\r\n");
 
-	  // DAC2 OUT1 test
-	  if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) != HAL_OK)
-	  {
-	      Error_Handler();
-	  }
-
-	  HAL_DAC_SetValue(&hdac2,DAC_CHANNEL_1,DAC_ALIGN_12B_R, 0);
-
-	  printf("DAC2 OUT1 started\r\n");
-          START_ON;
-          DELAY_ON;
-
-          HAL_Delay(500);
-          START_OFF;
-          DELAY_OFF;
+	        /* DAC2 OUT1 is controlled by the PE7 button in StartDefaultTask().
+       * Keep the output at zero until the button is pressed. */
+      (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
+                             DAC_ALIGN_12B_R, 0U);
 
     LED_1_OFF;
     LED_2_OFF;
@@ -1640,13 +1618,43 @@ static void HRTIM_ADC_Trigger_Init(void)
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
-  /* Infinite loop */
-  for(;;)
+  uint8_t dac_running = 0U;
+  uint32_t dac_start_tick = 0U;
+
+  (void)argument;
+
+  for (;;)
   {
-	//  DAC2_OUT1_Test();
+    /* EXT_INT / PE7: button pressed = GPIO_PIN_SET. */
+    uint8_t button_pressed =
+        (HAL_GPIO_ReadPin(EXT_INT_GPIO_Port, EXT_INT_Pin) == GPIO_PIN_SET);
+
+    if (button_pressed && !dac_running)
+    {
+      if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) == HAL_OK)
+      {
+        dac_running = 1U;
+        dac_start_tick = HAL_GetTick();
+        (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
+                               DAC_ALIGN_12B_R, 0U);
+      }
+    }
+    else if (!button_pressed && dac_running)
+    {
+      (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
+                             DAC_ALIGN_12B_R, 0U);
+      (void)HAL_DAC_Stop(&hdac2, DAC_CHANNEL_1);
+      dac_running = 0U;
+    }
+
+    if (dac_running)
+    {
+      DAC2_OUT1_Update(HAL_GetTick() - dac_start_tick);
+    }
+
     Modbus_UpdateAdcRawRegisters();
     Modbus_CheckTimeout(&modbusPort);
-    osDelay(1);
+    osDelay(1U);
   }
   /* USER CODE END 5 */
 }
