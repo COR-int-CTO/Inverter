@@ -1,60 +1,31 @@
-/*******************************
- *      modbusDevice.h
- *
- *  Created on: 1 feb. 2023
- *   Author: JorgeMaker
-*******************************/
-
-#ifndef INC_MODBUSMASTER_H__OLD_
-#define INC_MODBUSMASTER_H__OLD_
-
-#include "main.h"
-#include <string.h>
-
-#define PROCCESING_PAUSE 45
-#define DELAY_PRECCESING_FLAG
-extern uint8_t SLAVE_ID;
-extern TIM_HandleTypeDef htim15;
-typedef enum {
-	READ_COILs = 		0x01,
-	READ_DISC_INPUTs =	0x02,
-	READ_HOLDING_REGs =	0x03,
-	READ_INPUT_REGs = 	0x04,
-	WRITE_SINGLE_COIL = 0x05,
-	WRITE_SINGLE_REG = 	0x06,
-	WRITE_MULT_COILs = 	0x0F, // 15
-	WRITE_HOLDING_REGs =0x10  // 16
-
-} modbusOpCode;
-
-
-typedef enum {
-	ILEGAL_FUCTION 	=   	0x01,
-	ILLEGAL_DATA_ADDRESS=   0x02,
-	ILLEGAL_DATA_VALUE = 	0x03
-} modbusExceptionCode;
-
-typedef enum {
-	MODBUS_OK 	=  	0x01,
-	MODBUS_ERROR =  0x00
-} modbusResult;
-
-
-typedef enum{
-	ON  = 0x01,
-	OFF = 0x00
-}binaryDataValue;
-
-typedef enum{
-	True  = 0x01,
-	False = 0x00
-}BooleanValue;
-
-uint16_t calcCRC16ModBus (uint8_t *buffer, uint8_t u8length);
-void extractBinaryReceivedData(uint8_t len, uint8_t *receivedData,uint8_t *extractedBits);
-uint8_t encodeBitsIntoByte (uint8_t *bitToEncode, uint8_t len);
-uint8_t encodeCoils(uint8_t* coilValues, uint8_t coilsNum, uint8_t* output_array);
-void copyFrom_S_to_E_UpTo8Values(uint8_t* origin, uint8_t* destination, uint8_t start,  uint8_t end);
-modbusResult sendModBusRequest(UART_HandleTypeDef* huart,uint8_t* frame,uint8_t len);
-
-#endif /* INC_MODBUSMASTER_H__OLD_ */
+#ifndef INC_MODBUS_DEVICE_H_
+#define INC_MODBUS_DEVICE_H_
+#include "stm32g4xx_hal.h"
+#include <stdint.h>
+#ifndef MODBUS_SLAVE_ID
+#define MODBUS_SLAVE_ID 1U
+#endif
+#define MODBUS_RX_BUFFER_SIZE 256U
+#define MODBUS_TX_BUFFER_SIZE 256U
+#define MODBUS_HOLDING_REG_COUNT 60U
+#define MODBUS_INPUT_REG_COUNT 60U
+#define MODBUS_COIL_COUNT 200U
+#define MODBUS_DISCRETE_COUNT 200U
+#define MODBUS_TX_TIMEOUT_MS 1000U
+typedef struct {
+ UART_HandleTypeDef *huart; GPIO_TypeDef *dePort; uint16_t dePin;
+ uint8_t rxBuffer[MODBUS_RX_BUFFER_SIZE],txBuffer[MODBUS_TX_BUFFER_SIZE];
+ uint16_t holdingRegisters[MODBUS_HOLDING_REG_COUNT],inputRegisters[MODBUS_INPUT_REG_COUNT];
+ uint8_t coils[MODBUS_COIL_COUNT],discreteInputs[MODBUS_DISCRETE_COUNT];
+ volatile uint8_t txBusy; uint32_t txStartedAt; uint8_t initialized;
+} ModbusPort_t;
+uint16_t calcCRC16ModBus(const uint8_t*,uint16_t);
+HAL_StatusTypeDef Modbus_Init(ModbusPort_t*,UART_HandleTypeDef*,GPIO_TypeDef*,uint16_t);
+HAL_StatusTypeDef Modbus_UART_StartReceive(ModbusPort_t*);
+HAL_StatusTypeDef Modbus_UART_Reset(ModbusPort_t*);
+void Modbus_CheckTimeout(ModbusPort_t*);
+void Modbus_UART_RxEventCallback(UART_HandleTypeDef*,uint16_t);
+void Modbus_UART_TxCompleteCallback(UART_HandleTypeDef*);
+void Modbus_UART_ErrorCallback(UART_HandleTypeDef*);
+HAL_StatusTypeDef Modbus_SendFrame(ModbusPort_t*,const uint8_t*,uint16_t);
+#endif

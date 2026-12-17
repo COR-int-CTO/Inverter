@@ -66,6 +66,7 @@ void ADC4_IRQHandler(void);
 void ADC5_IRQHandler(void);
 /* USER CODE BEGIN EFP */
 
+void USART3_IRQHandler(void);
 /* USER CODE END EFP */
 
 #ifdef __cplusplus

@@ -22,6 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "modbusDevice.h"
 #include <stdio.h>
 #include <stdint.h>
 /* USER CODE END Includes */
@@ -92,6 +93,7 @@ volatile uint16_t adc2_dma[2];
 volatile uint16_t adc3_dma[2];
 volatile uint16_t adc4_dma[2];
 volatile uint16_t adc5_dma[2];
+static ModbusPort_t modbusPort;
 
 /* USER CODE END PV */
 
@@ -116,8 +118,7 @@ void ADC_Monitor(void *argument);
 /* USER CODE BEGIN PFP */
 static void HRTIM_ADC_CMP3_Init(void);
 static void HRTIM_ADC_Trigger_Init(void);
-void Check_USART1_Timeout(void);
-void Reset_USART1(void);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -236,6 +237,9 @@ int main(void)
   MX_USART3_UART_Init();
   MX_TIM15_Init();
   /* USER CODE BEGIN 2 */
+
+  /* Modbus RTU Slave: USART3, RS-485 DE = PD10 (DIRECT). */
+  if (Modbus_Init(&modbusPort, &huart3, GPIOD, GPIO_PIN_10) != HAL_OK) Error_Handler();
 
   /* ============================================================ * 1. ADC calibration * ============================================================ */
   printf("ADC calibration...\r\n");
@@ -1495,96 +1499,9 @@ static void MX_GPIO_Init(void)
 
 
 
-void Reset_USART1(void) {
-    // Включить индикатор (если требуется)
-    LED_4_ON;
-
-    // Остановить передачу и прием по DMA
-    if (HAL_UART_DMAStop(&huart1) != HAL_OK) {
-        // Обработка ошибки
-    }
-
-    // Прерывание активных DMA транзакций
-    if (hdma_usart1_rx.Instance != NULL) {
-        HAL_DMA_Abort(&hdma_usart1_rx);
-    }
-    if (hdma_usart1_tx.Instance != NULL) {
-        HAL_DMA_Abort(&hdma_usart1_tx);
-    }
-
-    // Отключить все прерывания UART
-    __HAL_UART_DISABLE_IT(&huart1, UART_IT_IDLE | UART_IT_TC | UART_IT_RXNE);
-
-    // Сбросить флаги ошибок UART
-    __HAL_UART_CLEAR_OREFLAG(&huart1);
-    __HAL_UART_CLEAR_FEFLAG(&huart1);
-
-    // Сбросить периферийный модуль USART1
-    __HAL_RCC_USART1_FORCE_RESET();
-    HAL_Delay(1); // Задержка для завершения сброса
-    __HAL_RCC_USART1_RELEASE_RESET();
-
-    // Деинициализация UART
-    if (HAL_UART_DeInit(&huart1) != HAL_OK) {
-        // Обработка ошибки
-    }
-
-    // Повторная инициализация UART
-    MX_USART1_UART_Init();
-
-    // Повторная настройка DMA
-    MX_DMA_Init();
-
-    // Настройка UART для приема данных с использованием DMA
-    if (HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxFrame, RX_BUFFER_SIZE) != HAL_OK) {
-        // Обработка ошибки
-    }
-    __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);
-
-    // Сброс параметров и таймеров
-    lastActivityTime = HAL_GetTick();
-    LED_4_OFF;
-
-}
-
-
-void Check_USART1_Timeout(void)
- {
-     if (HAL_GetTick() - lastActivityTime >= USART_TIMEOUT)
-     {
-         Reset_USART1();
-         RX_2;
-     }
- }
-
-
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
-
-{
-	    RX_2;
-	    lastActivityTime = HAL_GetTick();
-	    HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxFrame,RX_BUFFER_SIZE);
-	    __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
-	    __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);
-       LED_4_OFF;
-}
-
-
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
-{
-	if (huart->Instance == USART1)
-	{
-
-		lastActivityTime = HAL_GetTick();
-	    __HAL_UART_DISABLE_IT(&huart1, UART_IT_IDLE);
-	    HAL_DMA_Abort(&hdma_usart1_rx);
-	    Registers_handler(rxFrame, data_reg, rcv_data_reg,Size);
-
-	}
-}
-
-
-
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart){Modbus_UART_TxCompleteCallback(huart);}
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size){Modbus_UART_RxEventCallback(huart,Size);}
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart){Modbus_UART_ErrorCallback(huart);}
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
@@ -1696,7 +1613,7 @@ void StartDefaultTask(void *argument)
   for(;;)
   {
 	//  DAC2_OUT1_Test();
-
+    Modbus_CheckTimeout(&modbusPort);
     osDelay(1);
   }
   /* USER CODE END 5 */
