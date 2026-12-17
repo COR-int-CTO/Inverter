@@ -115,6 +115,50 @@ static void HRTIM_ADC_Trigger_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+
+#define DAC_TEST_MAX       2800U
+#define DAC_TEST_STEP_MS   1U
+#define DAC_TEST_RAMP_MS   2000U
+#define DAC_TEST_HOLD_MS   20000U
+
+static void DAC2_OUT1_Test(void)
+{
+    static uint32_t start_time = 0;
+
+    uint32_t elapsed;
+    uint32_t value;
+
+    elapsed = HAL_GetTick() - start_time;
+
+    if (elapsed < DAC_TEST_RAMP_MS)
+    {
+        // Ramp up: 0 -> 4095 in 2 seconds
+        value = (elapsed * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
+    }
+    else if (elapsed < (DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
+    {
+        // Hold at maximum for 2 seconds
+        value = DAC_TEST_MAX;
+    }
+    else if (elapsed < (2U * DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
+    {
+        // Ramp down: 4095 -> 0 in 2 seconds
+        uint32_t down_time = elapsed - DAC_TEST_RAMP_MS - DAC_TEST_HOLD_MS;
+
+        value = DAC_TEST_MAX -(down_time * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
+    }
+    else
+    {
+        // Restart cycle
+        start_time = HAL_GetTick();
+        value = 0;
+    }
+
+    HAL_DAC_SetValue(&hdac2,DAC_CHANNEL_1,DAC_ALIGN_12B_R, value);
+}
+
+
 #ifdef __GNUC__
 
 int _write(int file, char *ptr, int len)
@@ -313,6 +357,19 @@ int main(void)
 	  printf("TIMA CNT = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR); HAL_Delay(10);
 	  printf("TIMA CNT+10ms = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
 	  printf("========================================\r\n");
+
+	  // DAC2 OUT1 test
+	  if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) != HAL_OK)
+	  {
+	      Error_Handler();
+	  }
+
+	  HAL_DAC_SetValue(&hdac2,DAC_CHANNEL_1,DAC_ALIGN_12B_R, 0);
+
+	  printf("DAC2 OUT1 started\r\n");
+
+
+
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -1480,6 +1537,8 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
+	//  DAC2_OUT1_Test();
+
     osDelay(1);
   }
   /* USER CODE END 5 */
