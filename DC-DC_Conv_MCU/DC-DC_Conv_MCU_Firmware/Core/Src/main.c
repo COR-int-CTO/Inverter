@@ -237,6 +237,12 @@ int main(void)
   MX_USART3_UART_Init();
   MX_TIM15_Init();
   /* USER CODE BEGIN 2 */
+  LED_1_ON;
+  LED_2_ON;
+  LED_3_ON;
+  LED_4_ON;
+  LED_5_ON;
+  LED_6_ON;
 
   /* Modbus RTU Slave: USART3, RS-485 DE = PD10 (DIRECT). */
   if (Modbus_Init(&modbusPort, &huart3, GPIOD, GPIO_PIN_10) != HAL_OK) Error_Handler();
@@ -386,6 +392,12 @@ int main(void)
           START_OFF;
           DELAY_OFF;
 
+    LED_1_OFF;
+    LED_2_OFF;
+    LED_3_OFF;
+    LED_4_OFF;
+    LED_5_OFF;
+    LED_6_OFF;
 
   /* USER CODE END 2 */
 
@@ -1703,6 +1715,7 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
+	  LED_4_ON;
   }
   /* USER CODE END Error_Handler_Debug */
 }

@@ -1,4 +1,11 @@
-../Core/Src/modbusDevice.c:12:10:calcCRC16ModBus	4
-../Core/Src/modbusDevice.c:43:6:extractBinaryReceivedData	3
-../Core/Src/modbusDevice.c:55:14:sendModBusRequest	2
-../Core/Src/modbusDevice.c:78:6:sendError	1
+../Core/Src/modbusDevice.c:13:13:Dir	4
+../Core/Src/modbusDevice.c:26:13:Modbus_LogFrame	4
+../Core/Src/modbusDevice.c:45:10:calcCRC16ModBus	5
+../Core/Src/modbusDevice.c:74:19:Modbus_UART_StartReceive	6
+../Core/Src/modbusDevice.c:101:19:Modbus_UART_Reset	3
+../Core/Src/modbusDevice.c:124:19:Modbus_Init	3
+../Core/Src/modbusDevice.c:148:19:Modbus_SendFrame	8
+../Core/Src/modbusDevice.c:193:6:Modbus_UART_RxEventCallback	9
+../Core/Src/modbusDevice.c:219:6:Modbus_UART_TxCompleteCallback	3
+../Core/Src/modbusDevice.c:235:6:Modbus_UART_ErrorCallback	3
+../Core/Src/modbusDevice.c:245:6:Modbus_CheckTimeout	5
