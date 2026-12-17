@@ -354,14 +354,4 @@ void ADC5_IRQHandler(void)
 
 /* USER CODE BEGIN 1 */
 
-/*
- * USART3 IRQ is required by HAL_UARTEx_ReceiveToIdle_DMA().
- * Keep this handler inside a USER CODE section so CubeMX regeneration
- * does not remove the Modbus UART IDLE interrupt service.
- */
-void USART3_IRQHandler(void)
-{
-    HAL_UART_IRQHandler(&huart3);
-}
-
 /* USER CODE END 1 */
