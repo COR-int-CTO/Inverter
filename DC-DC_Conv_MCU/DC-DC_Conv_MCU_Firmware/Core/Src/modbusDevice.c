@@ -1,98 +1,14 @@
-/*******************************
- *      modbusDevice.c
- *
- *  Created on: 1 feb. 2023
- *   Author: JorgeMaker
-*******************************/
-
 #include "modbusDevice.h"
-
-
-// Compute the MODBUS RTU CRC
-uint16_t calcCRC16ModBus(uint8_t *buffer, uint8_t u8length) {
-	unsigned int temp, temp2, flag;
-	temp = 0xFFFF;
-	for (unsigned char i = 0; i < u8length; i++) {
-		temp = temp ^ buffer[i];
-		for (unsigned char j = 1; j <= 8; j++) {
-			flag = temp & 0x0001;
-			temp >>= 1;
-			if (flag)
-				temp ^= 0xA001;
-		}
-	}
-	// Reverse byte order.
-	temp2 = temp >> 8;
-	temp = (temp << 8) | temp2;
-	temp &= 0xFFFF;
-	// the returned value is already swapped
-	// crcLo byte is first & crcHi byte is last
-	return temp;
-
-}
-
-/**
- * @brief extractBinaryReceivedData is a function that takes an array of received data and extracts the individual bits from each byte,
- * storing them in another array.
- *
- * @param len: the length of the receivedData array
- * @param receivedData: the array containing the data to be extracted
- * @param extractedBits: the array where the extracted bits will be stored
- */
-
-void extractBinaryReceivedData(uint8_t len, uint8_t *receivedData, uint8_t *extractedBits) {
-	uint8_t rxDataCursor = 0;
-	for (uint8_t byteCursor = 0; byteCursor < len; byteCursor++) {
-		// Obtain each received byte containing
-		uint8_t currentByte = receivedData[byteCursor];
-		for (int i = 0; i < 8; i++) {
-			extractedBits[rxDataCursor] = (currentByte & (1 << i)) >> i;
-			rxDataCursor++;
-		}
-	}
-}
-
-modbusResult sendModBusRequest(UART_HandleTypeDef* huart, uint8_t* frame,uint8_t len) {
-
-    uint16_t crc = calcCRC16ModBus(frame, len);
-    frame[len+1] = crc & 0xFF;       // CRC LOW
-    frame[len] = (crc >> 8) & 0xFF;  // CRC HIGH
-
-    TX_2;
-  //  HAL_UART_Transmit_DMA(huart,  frame, len+2);
-  //  HAL_TIM_Base_Start_IT(&htim14);
-    if (HAL_UART_Transmit_DMA(huart,  frame, len+2) != HAL_OK) {
-
-    //	LED_1_OFF;
-
-	        Error_Handler();
-	    }
-
-	 else{
-		// RX_2;
-
-	  }
-return 1;
-}
-
-void sendError(UART_HandleTypeDef* huart, uint8_t opCode, uint8_t errorCode) {
-    uint8_t errorFrame[5];
-
-    errorFrame[0] = SLAVE_ID;       // ID устройства
-    errorFrame[1] = opCode | 0x80;  // Установка старшего бита для обозначения ошибки
-    errorFrame[2] = errorCode;      // Код ошибки
-
-    // Рассчитать CRC для сообщения об ошибке
-    uint16_t crc = calcCRC16ModBus(errorFrame, 3);
-    errorFrame[3] = crc & 0xFF;     // Младший байт CRC
-    errorFrame[4] = (crc >> 8) & 0xFF; // Старший байт CRC
-
-    // Отправка ответа
-
-    sendModBusRequest(huart,errorFrame, sizeof(errorFrame));
-
-}
-
-
-
-
+#include "Registers_handler.h"
+#include <string.h>
+static ModbusPort_t *s_port;
+static void Dir(ModbusPort_t*p,GPIO_PinState s){if(p&&p->dePort&&p->dePin)HAL_GPIO_WritePin(p->dePort,p->dePin,s);}
+uint16_t calcCRC16ModBus(const uint8_t*b,uint16_t n){uint16_t c=0xFFFFU;if(!b)return 0;for(uint16_t i=0;i<n;i++){c^=b[i];for(uint8_t j=0;j<8;j++)c=(c&1U)?(uint16_t)((c>>1)^0xA001U):(uint16_t)(c>>1);}return c;}
+HAL_StatusTypeDef Modbus_UART_StartReceive(ModbusPort_t*p){if(!p||!p->huart)return HAL_ERROR;if(p->txBusy)return HAL_BUSY;Dir(p,GPIO_PIN_RESET);HAL_StatusTypeDef s=HAL_UARTEx_ReceiveToIdle_DMA(p->huart,p->rxBuffer,MODBUS_RX_BUFFER_SIZE);if(s==HAL_OK&&p->huart->hdmarx)__HAL_DMA_DISABLE_IT(p->huart->hdmarx,DMA_IT_HT);return s;}
+HAL_StatusTypeDef Modbus_UART_Reset(ModbusPort_t*p){if(!p||!p->huart)return HAL_ERROR;(void)HAL_UART_Abort(p->huart);p->txBusy=0;__HAL_UART_CLEAR_OREFLAG(p->huart);__HAL_UART_CLEAR_FEFLAG(p->huart);__HAL_UART_CLEAR_NEFLAG(p->huart);__HAL_UART_CLEAR_PEFLAG(p->huart);memset(p->rxBuffer,0,sizeof(p->rxBuffer));Dir(p,GPIO_PIN_RESET);return Modbus_UART_StartReceive(p);}
+HAL_StatusTypeDef Modbus_Init(ModbusPort_t*p,UART_HandleTypeDef*u,GPIO_TypeDef*d,uint16_t pin){if(!p||!u)return HAL_ERROR;memset(p,0,sizeof(*p));p->huart=u;p->dePort=d;p->dePin=pin;p->initialized=1;s_port=p;Dir(p,GPIO_PIN_RESET);return Modbus_UART_StartReceive(p);}
+HAL_StatusTypeDef Modbus_SendFrame(ModbusPort_t*p,const uint8_t*f,uint16_t n){if(!p||!p->huart||!f||!n||n+2U>MODBUS_TX_BUFFER_SIZE)return HAL_ERROR;if(p->txBusy)return HAL_BUSY;memcpy(p->txBuffer,f,n);uint16_t c=calcCRC16ModBus(p->txBuffer,n);p->txBuffer[n]=(uint8_t)c;p->txBuffer[n+1]=(uint8_t)(c>>8);p->txBusy=1;p->txStartedAt=HAL_GetTick();Dir(p,GPIO_PIN_SET);HAL_StatusTypeDef s=HAL_UART_Transmit_DMA(p->huart,p->txBuffer,n+2U);if(s!=HAL_OK){p->txBusy=0;Dir(p,GPIO_PIN_RESET);(void)Modbus_UART_StartReceive(p);}return s;}
+void Modbus_UART_RxEventCallback(UART_HandleTypeDef*u,uint16_t n){ModbusPort_t*p=s_port;if(!p||!p->initialized||u!=p->huart)return;if(n>=4&&n<=MODBUS_RX_BUFFER_SIZE)Registers_handler(p,n);if(!p->txBusy)(void)Modbus_UART_StartReceive(p);}
+void Modbus_UART_TxCompleteCallback(UART_HandleTypeDef*u){ModbusPort_t*p=s_port;if(!p||u!=p->huart)return;p->txBusy=0;Dir(p,GPIO_PIN_RESET);(void)Modbus_UART_StartReceive(p);}
+void Modbus_UART_ErrorCallback(UART_HandleTypeDef*u){ModbusPort_t*p=s_port;if(p&&u==p->huart)(void)Modbus_UART_Reset(p);}
+void Modbus_CheckTimeout(ModbusPort_t*p){if(p&&p->initialized&&p->txBusy&&HAL_GetTick()-p->txStartedAt>=MODBUS_TX_TIMEOUT_MS)(void)Modbus_UART_Reset(p);}

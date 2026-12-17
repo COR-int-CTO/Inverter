@@ -295,6 +295,9 @@ void DMA1_Channel7_IRQHandler(void)
   /* USER CODE END DMA1_Channel7_IRQn 1 */
 }
 
+void USART3_IRQHandler(void){HAL_UART_IRQHandler(&huart3);}
+
+
 /**
   * @brief This function handles ADC1 and ADC2 global interrupt.
   */
