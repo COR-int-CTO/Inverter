@@ -95,6 +95,25 @@ volatile uint16_t adc4_dma[2];
 volatile uint16_t adc5_dma[2];
 static ModbusPort_t modbusPort;
 
+/* Копирование актуальных ADC DMA RAW в Input Registers 30-39 (FC04). */
+static void Modbus_UpdateAdcRawRegisters(void)
+{
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC1_RANK1] = adc1_dma[0];
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC1_RANK2] = adc1_dma[1];
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC2_RANK1] = adc2_dma[0];
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC2_RANK2] = adc2_dma[1];
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC3_RANK1] = adc3_dma[0];
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC3_RANK2] = adc3_dma[1];
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC4_RANK1] = adc4_dma[0];
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC4_RANK2] = adc4_dma[1];
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC5_RANK1] = adc5_dma[0];
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC5_RANK2] = adc5_dma[1];
+}
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -1625,6 +1644,7 @@ void StartDefaultTask(void *argument)
   for(;;)
   {
 	//  DAC2_OUT1_Test();
+    Modbus_UpdateAdcRawRegisters();
     Modbus_CheckTimeout(&modbusPort);
     osDelay(1);
   }
