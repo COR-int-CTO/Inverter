@@ -38,34 +38,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := 3PH_PFC
+BUILD_ARTIFACT_NAME := DC-DC_MCU_Firmware
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-3PH_PFC.elf \
+DC-DC_MCU_Firmware.elf \
 
 MAP_FILES += \
-3PH_PFC.map \
+DC-DC_MCU_Firmware.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-3PH_PFC.list \
+DC-DC_MCU_Firmware.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: 3PH_PFC.elf secondary-outputs
+main-build: DC-DC_MCU_Firmware.elf secondary-outputs
 
 # Tool invocations
-3PH_PFC.elf 3PH_PFC.map: $(OBJS) $(USER_OBJS) D:\GitHub\Inverter\AC-DC_PFC\Firmware\3PH_PFC\STM32G474VETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "3PH_PFC.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\GitHub\Inverter\AC-DC_PFC\Firmware\3PH_PFC\STM32G474VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="3PH_PFC.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+DC-DC_MCU_Firmware.elf DC-DC_MCU_Firmware.map: $(OBJS) $(USER_OBJS) D:\GitHub\Inverter\DC-DC_Conv_MCU\DC-DC_Conv_MCU_Firmware\STM32G474VETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "DC-DC_MCU_Firmware.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\GitHub\Inverter\DC-DC_Conv_MCU\DC-DC_Conv_MCU_Firmware\STM32G474VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="DC-DC_MCU_Firmware.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -74,14 +74,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-3PH_PFC.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "3PH_PFC.list"
+DC-DC_MCU_Firmware.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "DC-DC_MCU_Firmware.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) 3PH_PFC.elf 3PH_PFC.list 3PH_PFC.map default.size.stdout
+	-$(RM) DC-DC_MCU_Firmware.elf DC-DC_MCU_Firmware.list DC-DC_MCU_Firmware.map default.size.stdout
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)

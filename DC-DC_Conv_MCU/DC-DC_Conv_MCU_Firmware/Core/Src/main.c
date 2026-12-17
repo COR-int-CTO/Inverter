@@ -60,7 +60,11 @@ FDCAN_HandleTypeDef hfdcan1;
 
 HRTIM_HandleTypeDef hhrtim1;
 
+TIM_HandleTypeDef htim15;
+
 UART_HandleTypeDef huart3;
+DMA_HandleTypeDef hdma_usart3_rx;
+DMA_HandleTypeDef hdma_usart3_tx;
 
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -105,6 +109,7 @@ static void MX_DAC1_Init(void);
 static void MX_DAC2_Init(void);
 static void MX_FDCAN1_Init(void);
 static void MX_USART3_UART_Init(void);
+static void MX_TIM15_Init(void);
 void StartDefaultTask(void *argument);
 void ADC_Monitor(void *argument);
 
@@ -227,6 +232,7 @@ int main(void)
   MX_DAC2_Init();
   MX_FDCAN1_Init();
   MX_USART3_UART_Init();
+  MX_TIM15_Init();
   /* USER CODE BEGIN 2 */
 
   /* ============================================================ * 1. ADC calibration * ============================================================ */
@@ -367,7 +373,12 @@ int main(void)
 	  HAL_DAC_SetValue(&hdac2,DAC_CHANNEL_1,DAC_ALIGN_12B_R, 0);
 
 	  printf("DAC2 OUT1 started\r\n");
+          START_ON;
+          DELAY_ON;
 
+          HAL_Delay(500);
+          START_OFF;
+          DELAY_OFF;
 
 
   /* USER CODE END 2 */
@@ -1268,6 +1279,52 @@ static void MX_HRTIM1_Init(void)
 }
 
 /**
+  * @brief TIM15 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM15_Init(void)
+{
+
+  /* USER CODE BEGIN TIM15_Init 0 */
+
+  /* USER CODE END TIM15_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM15_Init 1 */
+
+  /* USER CODE END TIM15_Init 1 */
+  htim15.Instance = TIM15;
+  htim15.Init.Prescaler = 0;
+  htim15.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim15.Init.Period = 65535;
+  htim15.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim15.Init.RepetitionCounter = 0;
+  htim15.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim15) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim15, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim15, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM15_Init 2 */
+
+  /* USER CODE END TIM15_Init 2 */
+
+}
+
+/**
   * @brief USART3 Initialization Function
   * @param None
   * @retval None
@@ -1283,7 +1340,7 @@ static void MX_USART3_UART_Init(void)
 
   /* USER CODE END USART3_Init 1 */
   huart3.Instance = USART3;
-  huart3.Init.BaudRate = 115200;
+  huart3.Init.BaudRate = 9600;
   huart3.Init.WordLength = UART_WORDLENGTH_8B;
   huart3.Init.StopBits = UART_STOPBITS_1;
   huart3.Init.Parity = UART_PARITY_NONE;
@@ -1341,6 +1398,12 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel5_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 5, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+  /* DMA1_Channel6_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel6_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel6_IRQn);
+  /* DMA1_Channel7_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel7_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel7_IRQn);
 
 }
 
@@ -1365,11 +1428,11 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, ERR_OUT_Pin|LED_7_Pin|LED_6_Pin|LED_4_Pin
-                          |LED_5_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, ERR_OUT_Pin|LED_1_Pin|LED_2_Pin|LED_3_Pin
+                          |LED_4_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOF, LED_2_Pin|LED_3_Pin|LED_1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOF, LED_5_Pin|LED_6_Pin|LED_1F2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(DIRECT_GPIO_Port, DIRECT_Pin, GPIO_PIN_RESET);
@@ -1377,17 +1440,17 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOC, START_Pin|DELAY_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : ERR_OUT_Pin LED_7_Pin LED_6_Pin LED_4_Pin
-                           LED_5_Pin */
-  GPIO_InitStruct.Pin = ERR_OUT_Pin|LED_7_Pin|LED_6_Pin|LED_4_Pin
-                          |LED_5_Pin;
+  /*Configure GPIO pins : ERR_OUT_Pin LED_1_Pin LED_2_Pin LED_3_Pin
+                           LED_4_Pin */
+  GPIO_InitStruct.Pin = ERR_OUT_Pin|LED_1_Pin|LED_2_Pin|LED_3_Pin
+                          |LED_4_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LED_2_Pin LED_3_Pin LED_1_Pin */
-  GPIO_InitStruct.Pin = LED_2_Pin|LED_3_Pin|LED_1_Pin;
+  /*Configure GPIO pins : LED_5_Pin LED_6_Pin LED_1F2_Pin */
+  GPIO_InitStruct.Pin = LED_5_Pin|LED_6_Pin|LED_1F2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
