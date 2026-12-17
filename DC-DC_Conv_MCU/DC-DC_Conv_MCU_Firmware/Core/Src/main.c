@@ -384,7 +384,7 @@ int main(void)
 	  printf("TIMA CNT+10ms = 0x%04lX\r\n", (unsigned long)HRTIM1->sTimerxRegs[0].CNTxR);
 	  printf("========================================\r\n");
 
-	        /* DAC2 OUT1 is controlled by the PE7 button in StartDefaultTask().
+	        /* DAC2 OUT1 is controlled by the PB8 button in StartDefaultTask().
        * Keep the output at zero until the button is pressed. */
       (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
                              DAC_ALIGN_12B_R, 0U);
@@ -1625,9 +1625,9 @@ void StartDefaultTask(void *argument)
 
   for (;;)
   {
-    /* EXT_INT / PE7: button pressed = GPIO_PIN_SET. */
+    /* PB8: idle = LOW, pressed = HIGH. */
     uint8_t button_pressed =
-        (HAL_GPIO_ReadPin(EXT_INT_GPIO_Port, EXT_INT_Pin) == GPIO_PIN_SET);
+        (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_8) == GPIO_PIN_SET);
 
     if (button_pressed && !dac_running)
     {
