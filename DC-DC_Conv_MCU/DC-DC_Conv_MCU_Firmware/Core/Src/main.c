@@ -116,6 +116,8 @@ void ADC_Monitor(void *argument);
 /* USER CODE BEGIN PFP */
 static void HRTIM_ADC_CMP3_Init(void);
 static void HRTIM_ADC_Trigger_Init(void);
+void Check_USART1_Timeout(void);
+void Reset_USART1(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -1490,6 +1492,99 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+
+
+void Reset_USART1(void) {
+    // Включить индикатор (если требуется)
+    LED_4_ON;
+
+    // Остановить передачу и прием по DMA
+    if (HAL_UART_DMAStop(&huart1) != HAL_OK) {
+        // Обработка ошибки
+    }
+
+    // Прерывание активных DMA транзакций
+    if (hdma_usart1_rx.Instance != NULL) {
+        HAL_DMA_Abort(&hdma_usart1_rx);
+    }
+    if (hdma_usart1_tx.Instance != NULL) {
+        HAL_DMA_Abort(&hdma_usart1_tx);
+    }
+
+    // Отключить все прерывания UART
+    __HAL_UART_DISABLE_IT(&huart1, UART_IT_IDLE | UART_IT_TC | UART_IT_RXNE);
+
+    // Сбросить флаги ошибок UART
+    __HAL_UART_CLEAR_OREFLAG(&huart1);
+    __HAL_UART_CLEAR_FEFLAG(&huart1);
+
+    // Сбросить периферийный модуль USART1
+    __HAL_RCC_USART1_FORCE_RESET();
+    HAL_Delay(1); // Задержка для завершения сброса
+    __HAL_RCC_USART1_RELEASE_RESET();
+
+    // Деинициализация UART
+    if (HAL_UART_DeInit(&huart1) != HAL_OK) {
+        // Обработка ошибки
+    }
+
+    // Повторная инициализация UART
+    MX_USART1_UART_Init();
+
+    // Повторная настройка DMA
+    MX_DMA_Init();
+
+    // Настройка UART для приема данных с использованием DMA
+    if (HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxFrame, RX_BUFFER_SIZE) != HAL_OK) {
+        // Обработка ошибки
+    }
+    __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);
+
+    // Сброс параметров и таймеров
+    lastActivityTime = HAL_GetTick();
+    LED_4_OFF;
+
+}
+
+
+void Check_USART1_Timeout(void)
+ {
+     if (HAL_GetTick() - lastActivityTime >= USART_TIMEOUT)
+     {
+         Reset_USART1();
+         RX_2;
+     }
+ }
+
+
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+
+{
+	    RX_2;
+	    lastActivityTime = HAL_GetTick();
+	    HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxFrame,RX_BUFFER_SIZE);
+	    __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+	    __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);
+       LED_4_OFF;
+}
+
+
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+	if (huart->Instance == USART1)
+	{
+
+		lastActivityTime = HAL_GetTick();
+	    __HAL_UART_DISABLE_IT(&huart1, UART_IT_IDLE);
+	    HAL_DMA_Abort(&hdma_usart1_rx);
+	    Registers_handler(rxFrame, data_reg, rcv_data_reg,Size);
+
+	}
+}
+
+
+
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
