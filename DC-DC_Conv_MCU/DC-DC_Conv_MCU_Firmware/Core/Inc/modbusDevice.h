@@ -12,6 +12,38 @@
 #define MODBUS_COIL_COUNT 200U
 #define MODBUS_DISCRETE_COUNT 200U
 #define MODBUS_TX_TIMEOUT_MS 1000U
+/*
+ * Input Register map (FC04).
+ * Номера в комментариях — 1-based Modbus register numbers.
+ * Индексы массива inputRegisters[] — 0-based PDU addresses.
+ */
+typedef enum
+{
+    MODBUS_INPUT_REG_VIN             = 0U,  /* Register 01 */
+    MODBUS_INPUT_REG_VOUT            = 1U,  /* Register 02 */
+    MODBUS_INPUT_REG_VMID            = 2U,  /* Register 03 */
+    MODBUS_INPUT_REG_IIN             = 3U,  /* Register 04 */
+    MODBUS_INPUT_REG_IOUT            = 4U,  /* Register 05 */
+    MODBUS_INPUT_REG_IL1             = 5U,  /* Register 06 */
+    MODBUS_INPUT_REG_IL2             = 6U,  /* Register 07 */
+    MODBUS_INPUT_REG_TEMPERATURE_1   = 7U,  /* Register 08 */
+    MODBUS_INPUT_REG_TEMPERATURE_2   = 8U,  /* Register 09 */
+    MODBUS_INPUT_REG_STATUS          = 9U,  /* Register 10 */
+
+    /* Registers 11-29 reserved. */
+
+    MODBUS_INPUT_REG_ADC1_RANK1      = 29U, /* Register 30 */
+    MODBUS_INPUT_REG_ADC1_RANK2      = 30U, /* Register 31 */
+    MODBUS_INPUT_REG_ADC2_RANK1      = 31U, /* Register 32 */
+    MODBUS_INPUT_REG_ADC2_RANK2      = 32U, /* Register 33 */
+    MODBUS_INPUT_REG_ADC3_RANK1      = 33U, /* Register 34 */
+    MODBUS_INPUT_REG_ADC3_RANK2      = 34U, /* Register 35 */
+    MODBUS_INPUT_REG_ADC4_RANK1      = 35U, /* Register 36 */
+    MODBUS_INPUT_REG_ADC4_RANK2      = 36U, /* Register 37 */
+    MODBUS_INPUT_REG_ADC5_RANK1      = 37U, /* Register 38 */
+    MODBUS_INPUT_REG_ADC5_RANK2      = 38U  /* Register 39 */
+} ModbusInputRegister_t;
+
 typedef struct {
  UART_HandleTypeDef *huart; GPIO_TypeDef *dePort; uint16_t dePin;
  uint8_t rxBuffer[MODBUS_RX_BUFFER_SIZE],txBuffer[MODBUS_TX_BUFFER_SIZE];
