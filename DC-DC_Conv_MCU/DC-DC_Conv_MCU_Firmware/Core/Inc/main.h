@@ -110,6 +110,8 @@ extern UART_HandleTypeDef huart3;
 #define START_GPIO_Port GPIOC
 #define DELAY_Pin GPIO_PIN_9
 #define DELAY_GPIO_Port GPIOC
+#define BUTTON_Pin GPIO_PIN_8
+#define BUTTON_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
