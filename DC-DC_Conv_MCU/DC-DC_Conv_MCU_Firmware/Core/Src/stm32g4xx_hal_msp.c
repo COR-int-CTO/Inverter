@@ -1027,13 +1027,6 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
 
     /* USER CODE BEGIN USART3_MspInit 1 */
 
-    /*
-     * Required for ReceiveToIdle: DMA moves bytes, USART3 IRQ detects IDLE.
-     * This user block is preserved by CubeMX code generation.
-     */
-    HAL_NVIC_SetPriority(USART3_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(USART3_IRQn);
-
     /* USER CODE END USART3_MspInit 1 */
 
   }
