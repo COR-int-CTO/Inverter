@@ -145,7 +145,7 @@ static void HRTIM_ADC_Trigger_Init(void);
 
 
 /* DAC2 OUT1 test: ramp 0->4095 in 2 s, hold 2 s, ramp down in 2 s. */
-#define DAC_TEST_MAX       4095U
+#define DAC_TEST_MAX       2900U
 #define DAC_TEST_RAMP_MS   2000U
 #define DAC_TEST_HOLD_MS   2000U
 #define DAC_TEST_PERIOD_MS (2U * DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS)
