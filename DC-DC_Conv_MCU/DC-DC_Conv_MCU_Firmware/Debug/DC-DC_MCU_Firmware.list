@@ -39,9 +39,9 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  17 .debug_line   0002a4f8  00000000  00000000  00075fde  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    001479a2  00000000  00000000  000a04d6  2**0
+ 18 .debug_str    001479a3  00000000  00000000  000a04d6  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  001e7e78  2**0
+ 19 .comment      00000043  00000000  00000000  001e7e79  2**0
                   CONTENTS, READONLY
  20 .debug_frame  0000a798  00000000  00000000  001e7ebc  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
@@ -664,7 +664,7 @@ static void Modbus_UpdateAdcRawRegisters(void)
 
 08000760 <DAC2_OUT1_Update>:
 #define DAC_TEST_RAMP_MS   2000U
-#define DAC_TEST_HOLD_MS   2000U
+#define DAC_TEST_HOLD_MS   12000U
 #define DAC_TEST_PERIOD_MS (2U * DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS)
 
 static void DAC2_OUT1_Update(uint32_t elapsed_ms)
@@ -675,10 +675,10 @@ static void DAC2_OUT1_Update(uint32_t elapsed_ms)
  8000766:	6078      	str	r0, [r7, #4]
     uint32_t phase = elapsed_ms % DAC_TEST_PERIOD_MS;
  8000768:	687b      	ldr	r3, [r7, #4]
- 800076a:	4a1e      	ldr	r2, [pc, #120]	@ (80007e4 <DAC2_OUT1_Update+0x84>)
+ 800076a:	4a1f      	ldr	r2, [pc, #124]	@ (80007e8 <DAC2_OUT1_Update+0x88>)
  800076c:	fba2 1203 	umull	r1, r2, r2, r3
- 8000770:	09d2      	lsrs	r2, r2, #7
- 8000772:	f241 7170 	movw	r1, #6000	@ 0x1770
+ 8000770:	0a92      	lsrs	r2, r2, #10
+ 8000772:	f44f 517a 	mov.w	r1, #16000	@ 0x3e80
  8000776:	fb01 f202 	mul.w	r2, r1, r2
  800077a:	1a9b      	subs	r3, r3, r2
  800077c:	613b      	str	r3, [r7, #16]
@@ -697,52 +697,53 @@ static void DAC2_OUT1_Update(uint32_t elapsed_ms)
  8000792:	fba2 2303 	umull	r2, r3, r2, r3
  8000796:	09db      	lsrs	r3, r3, #7
  8000798:	617b      	str	r3, [r7, #20]
- 800079a:	e018      	b.n	80007ce <DAC2_OUT1_Update+0x6e>
+ 800079a:	e01a      	b.n	80007d2 <DAC2_OUT1_Update+0x72>
     }
     else if (phase < (DAC_TEST_RAMP_MS + DAC_TEST_HOLD_MS))
  800079c:	693b      	ldr	r3, [r7, #16]
- 800079e:	f5b3 6f7a 	cmp.w	r3, #4000	@ 0xfa0
- 80007a2:	d203      	bcs.n	80007ac <DAC2_OUT1_Update+0x4c>
+ 800079e:	f243 62af 	movw	r2, #13999	@ 0x36af
+ 80007a2:	4293      	cmp	r3, r2
+ 80007a4:	d803      	bhi.n	80007ae <DAC2_OUT1_Update+0x4e>
     {
         value = DAC_TEST_MAX;
- 80007a4:	f640 3354 	movw	r3, #2900	@ 0xb54
- 80007a8:	617b      	str	r3, [r7, #20]
- 80007aa:	e010      	b.n	80007ce <DAC2_OUT1_Update+0x6e>
+ 80007a6:	f640 3354 	movw	r3, #2900	@ 0xb54
+ 80007aa:	617b      	str	r3, [r7, #20]
+ 80007ac:	e011      	b.n	80007d2 <DAC2_OUT1_Update+0x72>
     }
     else
     {
         uint32_t down_time = phase - DAC_TEST_RAMP_MS - DAC_TEST_HOLD_MS;
- 80007ac:	693b      	ldr	r3, [r7, #16]
- 80007ae:	f5a3 637a 	sub.w	r3, r3, #4000	@ 0xfa0
- 80007b2:	60fb      	str	r3, [r7, #12]
+ 80007ae:	693b      	ldr	r3, [r7, #16]
+ 80007b0:	f5a3 535a 	sub.w	r3, r3, #13952	@ 0x3680
+ 80007b4:	3b30      	subs	r3, #48	@ 0x30
+ 80007b6:	60fb      	str	r3, [r7, #12]
         value = DAC_TEST_MAX -
                 (down_time * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
- 80007b4:	68fb      	ldr	r3, [r7, #12]
- 80007b6:	f640 3254 	movw	r2, #2900	@ 0xb54
- 80007ba:	fb02 f303 	mul.w	r3, r2, r3
- 80007be:	4a0a      	ldr	r2, [pc, #40]	@ (80007e8 <DAC2_OUT1_Update+0x88>)
- 80007c0:	fba2 2303 	umull	r2, r3, r2, r3
- 80007c4:	09db      	lsrs	r3, r3, #7
+ 80007b8:	68fb      	ldr	r3, [r7, #12]
+ 80007ba:	f640 3254 	movw	r2, #2900	@ 0xb54
+ 80007be:	fb02 f303 	mul.w	r3, r2, r3
+ 80007c2:	4a09      	ldr	r2, [pc, #36]	@ (80007e8 <DAC2_OUT1_Update+0x88>)
+ 80007c4:	fba2 2303 	umull	r2, r3, r2, r3
+ 80007c8:	09db      	lsrs	r3, r3, #7
         value = DAC_TEST_MAX -
- 80007c6:	f5c3 6335 	rsb	r3, r3, #2896	@ 0xb50
- 80007ca:	3304      	adds	r3, #4
- 80007cc:	617b      	str	r3, [r7, #20]
+ 80007ca:	f5c3 6335 	rsb	r3, r3, #2896	@ 0xb50
+ 80007ce:	3304      	adds	r3, #4
+ 80007d0:	617b      	str	r3, [r7, #20]
     }
 
     (void)HAL_DAC_SetValue(&hdac2, DAC_CHANNEL_1,
- 80007ce:	697b      	ldr	r3, [r7, #20]
- 80007d0:	2200      	movs	r2, #0
- 80007d2:	2100      	movs	r1, #0
- 80007d4:	4805      	ldr	r0, [pc, #20]	@ (80007ec <DAC2_OUT1_Update+0x8c>)
- 80007d6:	f005 fb87 	bl	8005ee8 <HAL_DAC_SetValue>
+ 80007d2:	697b      	ldr	r3, [r7, #20]
+ 80007d4:	2200      	movs	r2, #0
+ 80007d6:	2100      	movs	r1, #0
+ 80007d8:	4804      	ldr	r0, [pc, #16]	@ (80007ec <DAC2_OUT1_Update+0x8c>)
+ 80007da:	f005 fb85 	bl	8005ee8 <HAL_DAC_SetValue>
                            DAC_ALIGN_12B_R, value);
 }
- 80007da:	bf00      	nop
- 80007dc:	3718      	adds	r7, #24
- 80007de:	46bd      	mov	sp, r7
- 80007e0:	bd80      	pop	{r7, pc}
- 80007e2:	bf00      	nop
- 80007e4:	057619f1 	.word	0x057619f1
+ 80007de:	bf00      	nop
+ 80007e0:	3718      	adds	r7, #24
+ 80007e2:	46bd      	mov	sp, r7
+ 80007e4:	bd80      	pop	{r7, pc}
+ 80007e6:	bf00      	nop
  80007e8:	10624dd3 	.word	0x10624dd3
  80007ec:	20000498 	.word	0x20000498
 

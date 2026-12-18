@@ -8212,41 +8212,41 @@ LOAD C:/ST/STM32CubeIDE_2.1.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exte
  .debug_line    0x0002933e      0x812 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
  .debug_line    0x00029b50      0x9a8 ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
 
-.debug_str      0x00000000   0x1479a2
- .debug_str     0x00000000   0x1479a2 ./Core/Src/Registers_handler.o
+.debug_str      0x00000000   0x1479a3
+ .debug_str     0x00000000   0x1479a3 ./Core/Src/Registers_handler.o
                              0x12d0fb (size before relaxing)
- .debug_str     0x001479a2   0x138546 ./Core/Src/main.o
- .debug_str     0x001479a2   0x130a2a ./Core/Src/modbusDevice.o
- .debug_str     0x001479a2   0x130329 ./Core/Src/modbusSlave.o
- .debug_str     0x001479a2   0x12ef9e ./Core/Src/stm32g4xx_hal_msp.o
- .debug_str     0x001479a2   0x1315fa ./Core/Src/stm32g4xx_it.o
- .debug_str     0x001479a2     0x9979 ./Core/Src/syscalls.o
- .debug_str     0x001479a2     0x7723 ./Core/Src/sysmem.o
- .debug_str     0x001479a2   0x12cb9a ./Core/Src/system_stm32g4xx.o
- .debug_str     0x001479a2       0x78 ./Core/Startup/startup_stm32g474vetx.o
- .debug_str     0x001479a2   0x12d8ac ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
- .debug_str     0x001479a2   0x12dbc7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
- .debug_str     0x001479a2   0x12db6d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
- .debug_str     0x001479a2   0x12d568 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
- .debug_str     0x001479a2   0x12d26f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dac.o
- .debug_str     0x001479a2   0x12cf74 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
- .debug_str     0x001479a2   0x12e141 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_fdcan.o
- .debug_str     0x001479a2   0x12cd25 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
- .debug_str     0x001479a2   0x12ef94 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_hrtim.o
- .debug_str     0x001479a2   0x12d088 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
- .debug_str     0x001479a2   0x12d2b9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
- .debug_str     0x001479a2   0x12d2e3 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
- .debug_str     0x001479a2   0x12e098 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
- .debug_str     0x001479a2   0x12dd0c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
- .debug_str     0x001479a2   0x12db55 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
- .debug_str     0x001479a2   0x12d353 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
- .debug_str     0x001479a2   0x1378b2 ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
- .debug_str     0x001479a2     0xabaa ./Middlewares/Third_Party/FreeRTOS/Source/list.o
- .debug_str     0x001479a2     0xc6ea ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
- .debug_str     0x001479a2     0xd1a7 ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
- .debug_str     0x001479a2     0xcc1c ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
- .debug_str     0x001479a2     0x87c6 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
- .debug_str     0x001479a2     0xb4ec ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
+ .debug_str     0x001479a3   0x138547 ./Core/Src/main.o
+ .debug_str     0x001479a3   0x130a2a ./Core/Src/modbusDevice.o
+ .debug_str     0x001479a3   0x130329 ./Core/Src/modbusSlave.o
+ .debug_str     0x001479a3   0x12ef9e ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_str     0x001479a3   0x1315fa ./Core/Src/stm32g4xx_it.o
+ .debug_str     0x001479a3     0x9979 ./Core/Src/syscalls.o
+ .debug_str     0x001479a3     0x7723 ./Core/Src/sysmem.o
+ .debug_str     0x001479a3   0x12cb9a ./Core/Src/system_stm32g4xx.o
+ .debug_str     0x001479a3       0x78 ./Core/Startup/startup_stm32g474vetx.o
+ .debug_str     0x001479a3   0x12d8ac ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
+ .debug_str     0x001479a3   0x12dbc7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
+ .debug_str     0x001479a3   0x12db6d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
+ .debug_str     0x001479a3   0x12d568 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
+ .debug_str     0x001479a3   0x12d26f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dac.o
+ .debug_str     0x001479a3   0x12cf74 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
+ .debug_str     0x001479a3   0x12e141 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_fdcan.o
+ .debug_str     0x001479a3   0x12cd25 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
+ .debug_str     0x001479a3   0x12ef94 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_hrtim.o
+ .debug_str     0x001479a3   0x12d088 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
+ .debug_str     0x001479a3   0x12d2b9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
+ .debug_str     0x001479a3   0x12d2e3 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
+ .debug_str     0x001479a3   0x12e098 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
+ .debug_str     0x001479a3   0x12dd0c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
+ .debug_str     0x001479a3   0x12db55 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
+ .debug_str     0x001479a3   0x12d353 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
+ .debug_str     0x001479a3   0x1378b2 ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
+ .debug_str     0x001479a3     0xabaa ./Middlewares/Third_Party/FreeRTOS/Source/list.o
+ .debug_str     0x001479a3     0xc6ea ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
+ .debug_str     0x001479a3     0xd1a7 ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
+ .debug_str     0x001479a3     0xcc1c ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
+ .debug_str     0x001479a3     0x87c6 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
+ .debug_str     0x001479a3     0xb4ec ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/Registers_handler.o
