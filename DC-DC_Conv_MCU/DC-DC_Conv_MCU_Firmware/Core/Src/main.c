@@ -82,6 +82,22 @@ const osThreadAttr_t AdcMonitoringTa_attributes = {
   .stack_size = 256 * 4
 };
 /* USER CODE BEGIN PV */
+/*
+ * ADC voltage conversion coefficients.
+ * Assumption: VDDA = 3.3 V, 12-bit ADC (0..4095).
+ * Divider factors: Vin/Vout = 501; U/2 = 247.40657.
+ * Conversion runs only in the low-priority ADC_Monitor task.
+ */
+#define ADC_VIN_VOLTS_PER_COUNT       (0.40373626f)
+#define ADC_VOUT_VOLTS_PER_COUNT      (0.40373626f)
+#define ADC_U_HALF_VOLTS_PER_COUNT    (0.19937526f)
+
+/* Updated every 10 ms by ADC_Monitor(); values are in volts. */
+volatile float g_adc_vin_v = 0.0f;
+volatile float g_adc_vout_v = 0.0f;
+volatile float g_adc_u_half_v = 0.0f;
+volatile float g_adc_u_total_v = 0.0f;
+
 volatile uint32_t adc1_dma_count = 0;
 volatile uint32_t adc2_dma_count = 0;
 volatile uint32_t adc3_dma_count = 0;
@@ -1686,66 +1702,113 @@ void StartDefaultTask(void *argument)
 void ADC_Monitor(void *argument)
 {
   /* USER CODE BEGIN ADC_Monitor */
-  /* Infinite loop */
+  uint32_t old1 = 0U;
+  uint32_t old2 = 0U;
+  uint32_t old3 = 0U;
+  uint32_t old4 = 0U;
+  uint32_t old5 = 0U;
+  uint32_t print_divider = 0U;
 
-	    uint32_t old1 = 0;
-	    uint32_t old2 = 0;
-	    uint32_t old3 = 0;
-	    uint32_t old4 = 0;
-	    uint32_t old5 = 0;
+  (void)argument;
 
-	for (;;)
-	    {
-	        osDelay(1000);
+  for (;;)
+  {
+    uint16_t raw_vin;
+    uint16_t raw_vout;
+    uint16_t raw_u_half;
+    uint32_t vin_mv;
+    uint32_t vout_mv;
+    uint32_t u_half_mv;
+    uint32_t u_total_mv;
 
-	        printf(
-	            "\r\n"
-	            "ADC1: %4u %4u  DMA=%lu\r\n"
-	            "ADC2: %4u %4u  DMA=%lu\r\n"
-	            "ADC3: %4u %4u  DMA=%lu\r\n"
-	            "ADC4: %4u %4u  DMA=%lu\r\n"
-	            "ADC5: %4u %4u  DMA=%lu\r\n"
-	            "ERR : %08lX %08lX %08lX %08lX %08lX\r\n",
-	            adc1_dma[0], adc1_dma[1], adc1_dma_count,
-	            adc2_dma[0], adc2_dma[1], adc2_dma_count,
-	            adc3_dma[0], adc3_dma[1], adc3_dma_count,
-	            adc4_dma[0], adc4_dma[1], adc4_dma_count,
-	            adc5_dma[0], adc5_dma[1], adc5_dma_count,
-	            HAL_ADC_GetError(&hadc1),
-	            HAL_ADC_GetError(&hadc2),
-	            HAL_ADC_GetError(&hadc3),
-	            HAL_ADC_GetError(&hadc4),
-	            HAL_ADC_GetError(&hadc5)
-	        );
+    /*
+     * Copy the selected DMA ranks once per update. ADC DMA remains
+     * circular and is not modified by this monitoring task.
+     */
+    raw_vin = adc1_dma[1];       /* ADC1_IN2: Vin */
+    raw_vout = adc2_dma[1];     /* ADC2_IN5: Vout */
+    raw_u_half = adc3_dma[1];   /* ADC3_IN2: U/2 */
 
-	        printf(
-	            "ADC state: %08lX %08lX %08lX %08lX %08lX\r\n",
-	            HAL_ADC_GetState(&hadc1),
-	            HAL_ADC_GetState(&hadc2),
-	            HAL_ADC_GetState(&hadc3),
-	            HAL_ADC_GetState(&hadc4),
-	            HAL_ADC_GetState(&hadc5)
-	        );
+    /* Slow-path conversion only: never called from ADC/HRTIM IRQs. */
+    g_adc_vin_v = (float)raw_vin * ADC_VIN_VOLTS_PER_COUNT;
+    g_adc_vout_v = (float)raw_vout * ADC_VOUT_VOLTS_PER_COUNT;
+    g_adc_u_half_v = (float)raw_u_half * ADC_U_HALF_VOLTS_PER_COUNT;
+    g_adc_u_total_v = g_adc_u_half_v * 2.0f;
 
-	        if (adc1_dma_count != old1 ||
-	            adc2_dma_count != old2 ||
-	            adc3_dma_count != old3 ||
-	            adc4_dma_count != old4 ||
-	            adc5_dma_count != old5)
-	        {
-	            printf("ADC DMA IS RUNNING\r\n");
-	        }
-	        else
-	        {
-	            printf("WARNING: ADC DMA COUNTERS NOT CHANGING\r\n");
-	        }
+    /* Integer millivolts avoid requiring float support in printf. */
+    vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
+    vout_mv = (uint32_t)(g_adc_vout_v * 1000.0f + 0.5f);
+    u_half_mv = (uint32_t)(g_adc_u_half_v * 1000.0f + 0.5f);
+    u_total_mv = (uint32_t)(g_adc_u_total_v * 1000.0f + 0.5f);
 
-	        old1 = adc1_dma_count;
-	        old2 = adc2_dma_count;
-	        old3 = adc3_dma_count;
-	        old4 = adc4_dma_count;
-	        old5 = adc5_dma_count;
-	    }
+    /*
+     * Update calculated values every 10 ms. Keep diagnostic UART
+     * output at one report per 100 iterations (approximately 1 s).
+     */
+    if (++print_divider >= 100U)
+    {
+      print_divider = 0U;
+
+      printf(
+          "\r\n"
+          "ADC1: %4u %4u  DMA=%lu\r\n"
+          "ADC2: %4u %4u  DMA=%lu\r\n"
+          "ADC3: %4u %4u  DMA=%lu\r\n"
+          "ADC4: %4u %4u  DMA=%lu\r\n"
+          "ADC5: %4u %4u  DMA=%lu\r\n"
+          "ERR : %08lX %08lX %08lX %08lX %08lX\r\n",
+          adc1_dma[0], adc1_dma[1], adc1_dma_count,
+          adc2_dma[0], adc2_dma[1], adc2_dma_count,
+          adc3_dma[0], adc3_dma[1], adc3_dma_count,
+          adc4_dma[0], adc4_dma[1], adc4_dma_count,
+          adc5_dma[0], adc5_dma[1], adc5_dma_count,
+          HAL_ADC_GetError(&hadc1),
+          HAL_ADC_GetError(&hadc2),
+          HAL_ADC_GetError(&hadc3),
+          HAL_ADC_GetError(&hadc4),
+          HAL_ADC_GetError(&hadc5)
+      );
+
+      printf(
+          "VOLT: Vin=%lu.%03lu V  Vout=%lu.%03lu V  "
+          "U/2=%lu.%03lu V  U=%lu.%03lu V\r\n",
+          vin_mv / 1000U, vin_mv % 1000U,
+          vout_mv / 1000U, vout_mv % 1000U,
+          u_half_mv / 1000U, u_half_mv % 1000U,
+          u_total_mv / 1000U, u_total_mv % 1000U
+      );
+
+      printf(
+          "ADC state: %08lX %08lX %08lX %08lX %08lX\r\n",
+          HAL_ADC_GetState(&hadc1),
+          HAL_ADC_GetState(&hadc2),
+          HAL_ADC_GetState(&hadc3),
+          HAL_ADC_GetState(&hadc4),
+          HAL_ADC_GetState(&hadc5)
+      );
+
+      if (adc1_dma_count != old1 ||
+          adc2_dma_count != old2 ||
+          adc3_dma_count != old3 ||
+          adc4_dma_count != old4 ||
+          adc5_dma_count != old5)
+      {
+        printf("ADC DMA IS RUNNING\r\n");
+      }
+      else
+      {
+        printf("WARNING: ADC DMA COUNTERS NOT CHANGING\r\n");
+      }
+
+      old1 = adc1_dma_count;
+      old2 = adc2_dma_count;
+      old3 = adc3_dma_count;
+      old4 = adc4_dma_count;
+      old5 = adc5_dma_count;
+    }
+
+    osDelay(10U);
+  }
   /* USER CODE END ADC_Monitor */
 }
 

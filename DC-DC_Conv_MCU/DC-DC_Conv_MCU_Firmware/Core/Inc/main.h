@@ -83,6 +83,12 @@ void Error_Handler(void);
 /* USER CODE BEGIN EFP */
 extern UART_HandleTypeDef huart3;
 
+/* ADC monitor results, updated every 10 ms (volts). */
+extern volatile float g_adc_vin_v;
+extern volatile float g_adc_vout_v;
+extern volatile float g_adc_u_half_v;
+extern volatile float g_adc_u_total_v;
+
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
