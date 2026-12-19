@@ -130,6 +130,42 @@ static void Modbus_UpdateAdcRawRegisters(void)
     modbusPort.inputRegisters[MODBUS_INPUT_REG_ADC5_RANK2] = adc5_dma[1];
 }
 
+/*
+ * Publish measured voltages to Input Registers 01-03.
+ * Register format is 0.1 V per bit (e.g. 800.0 V -> 8000).
+ * Register 03 contains the measured half-bus / midpoint voltage U/2.
+ */
+static uint16_t Modbus_VoltageToRegister(float voltage_v)
+{
+    float scaled;
+
+    if (voltage_v <= 0.0f)
+    {
+        return 0U;
+    }
+
+    scaled = voltage_v * 10.0f;
+
+    if (scaled >= 65535.0f)
+    {
+        return 65535U;
+    }
+
+    return (uint16_t)(scaled + 0.5f);
+}
+
+static void Modbus_UpdateVoltageRegisters(void)
+{
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_VIN] =
+        Modbus_VoltageToRegister(g_adc_vin_v);
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_VOUT] =
+        Modbus_VoltageToRegister(g_adc_vout_v);
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_VMID] =
+        Modbus_VoltageToRegister(g_adc_u_half_v);
+}
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -1734,6 +1770,9 @@ void ADC_Monitor(void *argument)
     g_adc_vout_v = (float)raw_vout * ADC_VOUT_VOLTS_PER_COUNT;
     g_adc_u_half_v = (float)raw_u_half * ADC_U_HALF_VOLTS_PER_COUNT;
     g_adc_u_total_v = g_adc_u_half_v * 2.0f;
+
+    /* Publish voltage values to Modbus FC04 registers 01-03. */
+    Modbus_UpdateVoltageRegisters();
 
     /* Integer millivolts avoid requiring float support in printf. */
     vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
