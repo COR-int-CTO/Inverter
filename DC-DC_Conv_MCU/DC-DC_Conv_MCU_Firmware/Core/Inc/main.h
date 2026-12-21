@@ -87,7 +87,7 @@ extern UART_HandleTypeDef huart3;
 extern volatile float g_adc_vin_v;
 extern volatile float g_adc_vout_v;
 extern volatile float g_adc_u_half_v;
-extern volatile float g_adc_u_total_v;
+extern volatile float g_adc_vout_minus_mid_v;
 
 /* USER CODE END EFP */
 
