@@ -1944,7 +1944,7 @@ void ADC_Monitor(void *argument)
       );
 
       printf(
-          "NTC: T1=%d dC  T2=%d dC (0.1 degC/register)\\r\\n",
+          "NTC: T1=%d dC  T2=%d dC (0.1 degC/register)\r\n",
           (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_1],
           (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_2]
       );
