@@ -1755,7 +1755,8 @@ void ADC_Monitor(void *argument)
     uint32_t vin_mv;
     uint32_t vout_mv;
     uint32_t u_half_mv;
-    uint32_t vout_minus_mid_mv;
+    int32_t vout_minus_mid_mv;
+    uint32_t vout_minus_mid_abs_mv;
 
     /*
      * Copy the selected DMA ranks once per update. ADC DMA remains
@@ -1778,7 +1779,10 @@ void ADC_Monitor(void *argument)
     vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
     vout_mv = (uint32_t)(g_adc_vout_v * 1000.0f + 0.5f);
     u_half_mv = (uint32_t)(g_adc_u_half_v * 1000.0f + 0.5f);
-    vout_minus_mid_mv = (uint32_t)(g_adc_vout_minus_mid_v * 1000.0f + 0.5f);
+    vout_minus_mid_mv = (int32_t)(g_adc_vout_minus_mid_v * 1000.0f +
+                                  ((g_adc_vout_minus_mid_v >= 0.0f) ? 0.5f : -0.5f));
+    vout_minus_mid_abs_mv = (uint32_t)((vout_minus_mid_mv < 0) ?
+                                      -vout_minus_mid_mv : vout_minus_mid_mv);
 
     /*
      * Update calculated values every 10 ms. Keep diagnostic UART
@@ -1810,11 +1814,12 @@ void ADC_Monitor(void *argument)
 
       printf(
           "VOLT: Vin=%lu.%03lu V  Vout=%lu.%03lu V  "
-          "Mid=%lu.%03lu V  Vout-Mid=%lu.%03lu V\r\n",
+          "Mid=%lu.%03lu V  Vout-Mid=%s%lu.%03lu V\r\n",
           vin_mv / 1000U, vin_mv % 1000U,
           vout_mv / 1000U, vout_mv % 1000U,
           u_half_mv / 1000U, u_half_mv % 1000U,
-          vout_minus_mid_mv / 1000U, vout_minus_mid_mv % 1000U
+          (vout_minus_mid_mv < 0) ? "-" : "",
+          vout_minus_mid_abs_mv / 1000U, vout_minus_mid_abs_mv % 1000U
       );
 
       printf(
