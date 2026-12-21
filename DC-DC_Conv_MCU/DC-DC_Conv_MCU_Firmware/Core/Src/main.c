@@ -1769,7 +1769,7 @@ void ADC_Monitor(void *argument)
     g_adc_vin_v = (float)raw_vin * ADC_VIN_VOLTS_PER_COUNT;
     g_adc_vout_v = (float)raw_vout * ADC_VOUT_VOLTS_PER_COUNT;
     g_adc_u_half_v = (float)raw_u_half * ADC_U_HALF_VOLTS_PER_COUNT;
-    g_adc_u_total_v = g_adc_u_half_v * 2.0f;
+    g_adc_u_total_v = g_adc_vout_v - g_adc_u_half_v ;
 
     /* Publish voltage values to Modbus FC04 registers 01-03. */
     Modbus_UpdateVoltageRegisters();
