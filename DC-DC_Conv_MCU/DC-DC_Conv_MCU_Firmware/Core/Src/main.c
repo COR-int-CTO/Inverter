@@ -96,7 +96,7 @@ const osThreadAttr_t AdcMonitoringTa_attributes = {
 volatile float g_adc_vin_v = 0.0f;
 volatile float g_adc_vout_v = 0.0f;
 volatile float g_adc_u_half_v = 0.0f;
-volatile float g_adc_u_total_v = 0.0f;
+volatile float g_adc_vout_minus_mid_v = 0.0f;
 
 volatile uint32_t adc1_dma_count = 0;
 volatile uint32_t adc2_dma_count = 0;
@@ -1755,7 +1755,7 @@ void ADC_Monitor(void *argument)
     uint32_t vin_mv;
     uint32_t vout_mv;
     uint32_t u_half_mv;
-    uint32_t u_total_mv;
+    uint32_t vout_minus_mid_mv;
 
     /*
      * Copy the selected DMA ranks once per update. ADC DMA remains
@@ -1769,7 +1769,7 @@ void ADC_Monitor(void *argument)
     g_adc_vin_v = (float)raw_vin * ADC_VIN_VOLTS_PER_COUNT;
     g_adc_vout_v = (float)raw_vout * ADC_VOUT_VOLTS_PER_COUNT;
     g_adc_u_half_v = (float)raw_u_half * ADC_U_HALF_VOLTS_PER_COUNT;
-    g_adc_u_total_v = g_adc_vout_v - g_adc_u_half_v ;
+    g_adc_vout_minus_mid_v = g_adc_vout_v - g_adc_u_half_v;
 
     /* Publish voltage values to Modbus FC04 registers 01-03. */
     Modbus_UpdateVoltageRegisters();
@@ -1778,7 +1778,7 @@ void ADC_Monitor(void *argument)
     vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
     vout_mv = (uint32_t)(g_adc_vout_v * 1000.0f + 0.5f);
     u_half_mv = (uint32_t)(g_adc_u_half_v * 1000.0f + 0.5f);
-    u_total_mv = (uint32_t)(g_adc_u_total_v * 1000.0f + 0.5f);
+    vout_minus_mid_mv = (uint32_t)(g_adc_vout_minus_mid_v * 1000.0f + 0.5f);
 
     /*
      * Update calculated values every 10 ms. Keep diagnostic UART
@@ -1810,11 +1810,11 @@ void ADC_Monitor(void *argument)
 
       printf(
           "VOLT: Vin=%lu.%03lu V  Vout=%lu.%03lu V  "
-          "U/2=%lu.%03lu V  U=%lu.%03lu V\r\n",
+          "Mid=%lu.%03lu V  Vout-Mid=%lu.%03lu V\r\n",
           vin_mv / 1000U, vin_mv % 1000U,
           vout_mv / 1000U, vout_mv % 1000U,
           u_half_mv / 1000U, u_half_mv % 1000U,
-          u_total_mv / 1000U, u_total_mv % 1000U
+          vout_minus_mid_mv / 1000U, vout_minus_mid_mv % 1000U
       );
 
       printf(
