@@ -169,10 +169,10 @@ static void Modbus_UpdateVoltageRegisters(void)
 
 
 /*
- * NTC10k / Beta3950 temperature measurement.
- * Divider: +3.3 V -- 10k pull-up -- ADC input -- NTC10k -- GND.
- * ADC resolution: 12 bit (0..4095). Temperature registers use signed
- * 0.1 degC units (two's-complement int16 in Modbus Input Registers 08/09).
+ * Измерение температуры термисторами NTC 10 кОм, Beta = 3950.
+ * Схема: +3,3 В — резистор 10 кОм — вход АЦП — NTC — GND.
+ * Разрешение АЦП — 12 бит (0...4095).
+ * Регистры Modbus 08/09 содержат знаковую температуру с шагом 0,1 °C.
  */
 #define NTC_PULLUP_OHM             (10000.0f)
 #define NTC_R25_OHM                (10000.0f)
@@ -180,7 +180,7 @@ static void Modbus_UpdateVoltageRegisters(void)
 #define NTC_T25_K                  (298.15f)
 #define NTC_ADC_MAX                (4095U)
 #define NTC_FILTER_ALPHA           (0.20f)
-#define NTC_UPDATE_DIVIDER         (10U)  /* ADC_Monitor 10 ms -> 100 ms */
+#define NTC_UPDATE_DIVIDER         (10U)  /* ADC_Monitor: 10 мс × 10 = 100 мс */
 
 static uint8_t NTC_RawToCelsius(uint16_t raw, float *temperature_c)
 {
@@ -193,8 +193,9 @@ static uint8_t NTC_RawToCelsius(uint16_t raw, float *temperature_c)
         return 0U;
     }
 
+    /* Для схемы: +3,3 В — подтяжка 10 кОм — вход АЦП — NTC — GND. */
     resistance_ohm = NTC_PULLUP_OHM *
-                     ((float)(NTC_ADC_MAX - raw) / (float)raw);
+                     ((float)raw / (float)(NTC_ADC_MAX - raw));
 
     if (resistance_ohm <= 0.0f)
     {
@@ -212,7 +213,7 @@ static uint8_t NTC_RawToCelsius(uint16_t raw, float *temperature_c)
 
     temperature = (1.0f / inverse_temperature) - 273.15f;
 
-    /* Reject open/short or otherwise implausible sensor readings. */
+    /* Отбрасываем обрыв, короткое замыкание и неправдоподобные значения. */
     if ((temperature < -100.0f) || (temperature > 200.0f))
     {
         return 0U;
