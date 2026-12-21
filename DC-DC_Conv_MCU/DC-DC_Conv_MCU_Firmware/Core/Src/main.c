@@ -25,6 +25,7 @@
 #include "modbusDevice.h"
 #include <stdio.h>
 #include <stdint.h>
+#include <math.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -164,6 +165,115 @@ static void Modbus_UpdateVoltageRegisters(void)
 
     modbusPort.inputRegisters[MODBUS_INPUT_REG_VMID] =
         Modbus_VoltageToRegister(g_adc_u_half_v);
+}
+
+
+/*
+ * NTC10k / Beta3950 temperature measurement.
+ * Divider: +3.3 V -- 10k pull-up -- ADC input -- NTC10k -- GND.
+ * ADC resolution: 12 bit (0..4095). Temperature registers use signed
+ * 0.1 degC units (two's-complement int16 in Modbus Input Registers 08/09).
+ */
+#define NTC_PULLUP_OHM             (10000.0f)
+#define NTC_R25_OHM                (10000.0f)
+#define NTC_BETA                   (3950.0f)
+#define NTC_T25_K                  (298.15f)
+#define NTC_ADC_MAX                (4095U)
+#define NTC_FILTER_ALPHA           (0.20f)
+#define NTC_UPDATE_DIVIDER         (10U)  /* ADC_Monitor 10 ms -> 100 ms */
+
+static uint8_t NTC_RawToCelsius(uint16_t raw, float *temperature_c)
+{
+    float resistance_ohm;
+    float inverse_temperature;
+    float temperature;
+
+    if ((temperature_c == NULL) || (raw == 0U) || (raw >= NTC_ADC_MAX))
+    {
+        return 0U;
+    }
+
+    resistance_ohm = NTC_PULLUP_OHM *
+                     ((float)(NTC_ADC_MAX - raw) / (float)raw);
+
+    if (resistance_ohm <= 0.0f)
+    {
+        return 0U;
+    }
+
+    inverse_temperature =
+        (1.0f / NTC_T25_K) +
+        (logf(resistance_ohm / NTC_R25_OHM) / NTC_BETA);
+
+    if (inverse_temperature <= 0.0f)
+    {
+        return 0U;
+    }
+
+    temperature = (1.0f / inverse_temperature) - 273.15f;
+
+    /* Reject open/short or otherwise implausible sensor readings. */
+    if ((temperature < -100.0f) || (temperature > 200.0f))
+    {
+        return 0U;
+    }
+
+    *temperature_c = temperature;
+    return 1U;
+}
+
+static void NTC_UpdateModbusRegisters(uint16_t raw_ntc1, uint16_t raw_ntc2)
+{
+    static float filtered_ntc1_c = 0.0f;
+    static float filtered_ntc2_c = 0.0f;
+    static uint8_t ntc1_initialized = 0U;
+    static uint8_t ntc2_initialized = 0U;
+    float measured_c;
+    int16_t temperature_x10;
+
+    if (NTC_RawToCelsius(raw_ntc1, &measured_c) != 0U)
+    {
+        if (ntc1_initialized == 0U)
+        {
+            filtered_ntc1_c = measured_c;
+            ntc1_initialized = 1U;
+        }
+        else
+        {
+            filtered_ntc1_c += NTC_FILTER_ALPHA *
+                               (measured_c - filtered_ntc1_c);
+        }
+
+        temperature_x10 = (int16_t)(
+            (filtered_ntc1_c >= 0.0f) ?
+            (filtered_ntc1_c * 10.0f + 0.5f) :
+            (filtered_ntc1_c * 10.0f - 0.5f));
+
+        modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_1] =
+            (uint16_t)temperature_x10;
+    }
+
+    if (NTC_RawToCelsius(raw_ntc2, &measured_c) != 0U)
+    {
+        if (ntc2_initialized == 0U)
+        {
+            filtered_ntc2_c = measured_c;
+            ntc2_initialized = 1U;
+        }
+        else
+        {
+            filtered_ntc2_c += NTC_FILTER_ALPHA *
+                               (measured_c - filtered_ntc2_c);
+        }
+
+        temperature_x10 = (int16_t)(
+            (filtered_ntc2_c >= 0.0f) ?
+            (filtered_ntc2_c * 10.0f + 0.5f) :
+            (filtered_ntc2_c * 10.0f - 0.5f));
+
+        modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_2] =
+            (uint16_t)temperature_x10;
+    }
 }
 
 /* USER CODE END PV */
@@ -1744,6 +1854,7 @@ void ADC_Monitor(void *argument)
   uint32_t old4 = 0U;
   uint32_t old5 = 0U;
   uint32_t print_divider = 0U;
+  uint32_t temperature_divider = 0U;
 
   (void)argument;
 
@@ -1774,6 +1885,16 @@ void ADC_Monitor(void *argument)
 
     /* Publish voltage values to Modbus FC04 registers 01-03. */
     Modbus_UpdateVoltageRegisters();
+
+    /*
+     * NTC sampling is decimated to 100 ms. ADC4_IN2 is Rank 2;
+     * ADC5_IN10 is Rank 1 (verified in MX_ADC4/5_Init).
+     */
+    if (++temperature_divider >= NTC_UPDATE_DIVIDER)
+    {
+      temperature_divider = 0U;
+      NTC_UpdateModbusRegisters(adc4_dma[1], adc5_dma[0]);
+    }
 
     /* Integer millivolts avoid requiring float support in printf. */
     vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
@@ -1820,6 +1941,12 @@ void ADC_Monitor(void *argument)
           u_half_mv / 1000U, u_half_mv % 1000U,
           (vout_minus_mid_mv < 0) ? "-" : "",
           vout_minus_mid_abs_mv / 1000U, vout_minus_mid_abs_mv % 1000U
+      );
+
+      printf(
+          "NTC: T1=%d dC  T2=%d dC (0.1 degC/register)\r\n",
+          (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_1],
+          (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_2]
       );
 
       printf(
