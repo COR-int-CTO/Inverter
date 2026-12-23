@@ -2059,7 +2059,7 @@ void ADC_Monitor(void *argument)
       Current_PrintValue("BAT", g_current_battery_a);
       printf("  ");
       Current_PrintValue("BUS", g_current_bus_a);
-      printf("\\r\\n");
+      printf("\r\n");
 
       printf(
           "ADC state: %08lX %08lX %08lX %08lX %08lX\r\n",
