@@ -112,6 +112,86 @@ volatile uint16_t adc4_dma[2];
 volatile uint16_t adc5_dma[2];
 static ModbusPort_t modbusPort;
 
+/*
+ * Расчёт токов для датчиков Sinomags STK-50PL/A.
+ * U25A: K1 = R56/R58 = 6,6 кОм / 10 кОм = 0,66.
+ * Делитель R93/R95: K2 = 200 / (200 + 10) = 0,952381.
+ * Чувствительность датчика 16 мВ/А; итоговая чувствительность 10,05714 мВ/А.
+ * При VBIAS = 1,65 В ноль на входе АЦП равен 1,57143 В,
+ * что соответствует коду 1950 при VDDA = 3,3 В.
+ * Ноль задаётся отдельно для каждого канала и уточняется измерением RAW
+ * при физически нулевом токе.
+ */
+#define CURRENT_ADC_VDDA_V                 (3.3f)
+#define CURRENT_SENSOR_SENSITIVITY_V_A     (0.016f)
+#define CURRENT_STAGE_GAIN_U25A            (0.66f)
+#define CURRENT_INPUT_DIVIDER_GAIN         (200.0f / 210.0f)
+#define CURRENT_TOTAL_SENSITIVITY_V_A      (CURRENT_SENSOR_SENSITIVITY_V_A * CURRENT_STAGE_GAIN_U25A * CURRENT_INPUT_DIVIDER_GAIN)
+#define CURRENT_ADC_COUNTS_PER_AMP         (4095.0f * CURRENT_TOTAL_SENSITIVITY_V_A / CURRENT_ADC_VDDA_V)
+#define CURRENT_ZERO_RAW_DEFAULT           (1950U)
+
+/* Теоретический ноль; после измерения без тока откалибровать отдельно. */
+#define CURRENT_ZERO_ADC_IL1               CURRENT_ZERO_RAW_DEFAULT
+#define CURRENT_ZERO_ADC_IL2               CURRENT_ZERO_RAW_DEFAULT
+#define CURRENT_ZERO_ADC_BATTERY           CURRENT_ZERO_RAW_DEFAULT
+#define CURRENT_ZERO_ADC_BUS               CURRENT_ZERO_RAW_DEFAULT
+
+/* Рассчитанные токи, обновляются в ADC_Monitor каждые 10 мс. */
+static volatile float g_current_inductor_1_a = 0.0f;
+static volatile float g_current_inductor_2_a = 0.0f;
+static volatile float g_current_battery_a = 0.0f;
+static volatile float g_current_bus_a = 0.0f;
+
+static float Current_RawToAmps(uint16_t raw, uint16_t zero_raw)
+{
+    return ((float)((int32_t)raw - (int32_t)zero_raw)) /
+           CURRENT_ADC_COUNTS_PER_AMP;
+}
+
+static int32_t Current_AmpsToCentiAmps(float current_a)
+{
+    float scaled = current_a * 100.0f;
+    return (int32_t)((scaled >= 0.0f) ? (scaled + 0.5f) : (scaled - 0.5f));
+}
+
+/* Знаковое значение в Input Register: 0,01 А/бит, дополнительный код. */
+static uint16_t Current_AmpsToModbus(float current_a)
+{
+    int32_t centi_amps = Current_AmpsToCentiAmps(current_a);
+
+    if (centi_amps > 32767)
+        centi_amps = 32767;
+    else if (centi_amps < -32768)
+        centi_amps = -32768;
+
+    return (uint16_t)((int16_t)centi_amps);
+}
+
+static void Modbus_UpdateCurrentRegisters(void)
+{
+    /* Регистры 04/05 — батарея/шина, 06/07 — дроссели 1/2. */
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_IIN] =
+        Current_AmpsToModbus(g_current_battery_a);
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_IOUT] =
+        Current_AmpsToModbus(g_current_bus_a);
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_IL1] =
+        Current_AmpsToModbus(g_current_inductor_1_a);
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_IL2] =
+        Current_AmpsToModbus(g_current_inductor_2_a);
+}
+
+static void Current_PrintValue(const char *name, float current_a)
+{
+    int32_t centi_amps = Current_AmpsToCentiAmps(current_a);
+    uint32_t magnitude = (uint32_t)((centi_amps < 0) ? -centi_amps : centi_amps);
+
+    printf("%s=%s%lu.%02lu A",
+           name,
+           (centi_amps < 0) ? "-" : "",
+           (unsigned long)(magnitude / 100U),
+           (unsigned long)(magnitude % 100U));
+}
+
 /* Копирование актуальных ADC DMA RAW в Input Registers 30-39 (FC04). */
 static void Modbus_UpdateAdcRawRegisters(void)
 {
@@ -1864,6 +1944,10 @@ void ADC_Monitor(void *argument)
     uint16_t raw_vin;
     uint16_t raw_vout;
     uint16_t raw_u_half;
+    uint16_t raw_inductor_1;
+    uint16_t raw_inductor_2;
+    uint16_t raw_battery;
+    uint16_t raw_bus;
     uint32_t vin_mv;
     uint32_t vout_mv;
     uint32_t u_half_mv;
@@ -1875,8 +1959,25 @@ void ADC_Monitor(void *argument)
      * circular and is not modified by this monitoring task.
      */
     raw_vin = adc1_dma[1];       /* ADC1_IN2: Vin */
-    raw_vout = adc2_dma[1];     /* ADC2_IN5: Vout */
-    raw_u_half = adc3_dma[1];   /* ADC3_IN2: U/2 */
+    raw_vout = adc2_dma[1];      /* ADC2_IN5: Vout */
+    raw_u_half = adc3_dma[1];    /* ADC3_IN2: U/2 */
+
+    /* Токи снимаются с первого ранга соответствующих АЦП. */
+    raw_inductor_1 = adc1_dma[0]; /* ADC1_IN1: ток дросселя 1 */
+    raw_inductor_2 = adc2_dma[0]; /* ADC2_IN4: ток дросселя 2 */
+    raw_battery = adc3_dma[0];    /* ADC3_IN3: ток батареи */
+    raw_bus = adc4_dma[0];        /* ADC4_IN1: ток шины */
+
+    g_current_inductor_1_a =
+        Current_RawToAmps(raw_inductor_1, CURRENT_ZERO_ADC_IL1);
+    g_current_inductor_2_a =
+        Current_RawToAmps(raw_inductor_2, CURRENT_ZERO_ADC_IL2);
+    g_current_battery_a =
+        Current_RawToAmps(raw_battery, CURRENT_ZERO_ADC_BATTERY);
+    g_current_bus_a =
+        Current_RawToAmps(raw_bus, CURRENT_ZERO_ADC_BUS);
+
+    Modbus_UpdateCurrentRegisters();
 
     /* Slow-path conversion only: never called from ADC/HRTIM IRQs. */
     g_adc_vin_v = (float)raw_vin * ADC_VIN_VOLTS_PER_COUNT;
@@ -1949,6 +2050,16 @@ void ADC_Monitor(void *argument)
           (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_1],
           (int16_t)modbusPort.inputRegisters[MODBUS_INPUT_REG_TEMPERATURE_2]
       );
+
+      printf("CURR: ");
+      Current_PrintValue("IL1", g_current_inductor_1_a);
+      printf("  ");
+      Current_PrintValue("IL2", g_current_inductor_2_a);
+      printf("  ");
+      Current_PrintValue("BAT", g_current_battery_a);
+      printf("  ");
+      Current_PrintValue("BUS", g_current_bus_a);
+      printf("\\r\\n");
 
       printf(
           "ADC state: %08lX %08lX %08lX %08lX %08lX\r\n",
