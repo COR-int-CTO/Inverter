@@ -131,10 +131,11 @@ static ModbusPort_t modbusPort;
 #define CURRENT_ZERO_RAW_DEFAULT           (1950U)
 
 /* Теоретический ноль; после измерения без тока откалибровать отдельно. */
-#define CURRENT_ZERO_ADC_IL1               CURRENT_ZERO_RAW_DEFAULT
-#define CURRENT_ZERO_ADC_IL2               CURRENT_ZERO_RAW_DEFAULT
-#define CURRENT_ZERO_ADC_BATTERY           CURRENT_ZERO_RAW_DEFAULT
-#define CURRENT_ZERO_ADC_BUS               CURRENT_ZERO_RAW_DEFAULT
+/* Измеренные нули RAW при отсутствии тока: ADC1, ADC2, ADC3, ADC4. */
+#define CURRENT_ZERO_ADC_IL1               (1937U)
+#define CURRENT_ZERO_ADC_IL2               (1944U)
+#define CURRENT_ZERO_ADC_BATTERY           (1947U)
+#define CURRENT_ZERO_ADC_BUS               (1950U)
 
 /* Рассчитанные токи, обновляются в ADC_Monitor каждые 10 мс. */
 static volatile float g_current_inductor_1_a = 0.0f;
