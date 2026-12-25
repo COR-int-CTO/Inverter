@@ -209,12 +209,8 @@ static void Modbus_UpdatePowerRegisters(void)
     float output_power_abs_w = fabsf(bus_power_w);
 
     /* Сохраняем направление потока энергии в знаке обеих мощностей. */
-    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_IN_LOW,
-                               MODBUS_INPUT_REG_PWR_IN_HIGH,
-                               Power_WToInt32(battery_power_w));
-    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_OUT_LOW,
-                               MODBUS_INPUT_REG_PWR_OUT_HIGH,
-                               Power_WToInt32(bus_power_w));
+    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_IN_LOW,MODBUS_INPUT_REG_PWR_IN_HIGH,Power_WToInt32(battery_power_w));
+    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_OUT_LOW,MODBUS_INPUT_REG_PWR_OUT_HIGH,Power_WToInt32(bus_power_w));
 
     /*
      * КПД рассчитывается только при достаточной входной мощности
@@ -225,8 +221,7 @@ static void Modbus_UpdatePowerRegisters(void)
         ((battery_power_w >= 0.0f && bus_power_w >= 0.0f) ||
          (battery_power_w < 0.0f && bus_power_w < 0.0f)))
     {
-        efficiency_percent_x100 =
-            (output_power_abs_w / input_power_abs_w) * 10000.0f;
+        efficiency_percent_x100 = (output_power_abs_w / input_power_abs_w) * 10000.0f;
 
         if (efficiency_percent_x100 > 65535.0f)
             efficiency_percent_x100 = 65535.0f;
