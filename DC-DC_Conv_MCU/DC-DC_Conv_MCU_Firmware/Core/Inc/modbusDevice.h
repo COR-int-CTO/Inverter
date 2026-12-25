@@ -30,10 +30,13 @@ typedef enum
     MODBUS_INPUT_REG_TEMPERATURE_2   = 8U,  /* Register 09 */
     MODBUS_INPUT_REG_STATUS          = 9U,  /* Register 10 */
 
-	MODBUS_INPUT_REG_PWR_IN_lOW      =11U,  /* Register 12 */
+    MODBUS_INPUT_REG_PWR_IN_LOW      = 10U, /* Register 11: мощность батарейной стороны, младшее слово */
+    MODBUS_INPUT_REG_PWR_IN_HIGH     = 11U, /* Register 12: мощность батарейной стороны, старшее слово */
+    MODBUS_INPUT_REG_PWR_OUT_LOW     = 12U, /* Register 13: мощность стороны DC-шины, младшее слово */
+    MODBUS_INPUT_REG_PWR_OUT_HIGH    = 13U, /* Register 14: мощность стороны DC-шины, старшее слово */
+    MODBUS_INPUT_REG_EFFICIENCY      = 14U, /* Register 15: КПД, 0,01 %/бит */
 
-
-    /* Registers 11-29 reserved. */
+    /* Registers 16-29 reserved. */
 
     MODBUS_INPUT_REG_ADC1_RANK1      = 29U, /* Register 30 */
     MODBUS_INPUT_REG_ADC1_RANK2      = 30U, /* Register 31 */

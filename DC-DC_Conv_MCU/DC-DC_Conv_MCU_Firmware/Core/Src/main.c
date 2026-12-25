@@ -168,6 +168,74 @@ static uint16_t Current_AmpsToModbus(float current_a)
     return (uint16_t)((int16_t)centi_amps);
 }
 
+/*
+ * Расчёт мощностей DC-DC преобразователя.
+ * VIN/IIN относятся к батарейной стороне, VOUT/IOUT — к стороне DC-шины.
+ * Принятое направление: разряд — обе мощности положительные,
+ * заряд — обе мощности отрицательные.
+ * Мощности передаются как знаковый int32_t в ваттах:
+ * младшее слово — регистр 11/13, старшее — регистр 12/14.
+ * КПД передаётся в сотых долях процента: 9856 = 98,56 %.
+ */
+#define POWER_EFFICIENCY_MIN_INPUT_W       (100.0f)
+
+static int32_t Power_WToInt32(float power_w)
+{
+    if (power_w >= 2147483520.0f)
+        return INT32_MAX;
+    if (power_w <= -2147483648.0f)
+        return INT32_MIN;
+
+    return (int32_t)((power_w >= 0.0f) ?
+                     (power_w + 0.5f) : (power_w - 0.5f));
+}
+
+static void Modbus_WriteInt32Registers(uint16_t low_index,
+                                       uint16_t high_index,
+                                       int32_t value)
+{
+    uint32_t raw = (uint32_t)value;
+
+    modbusPort.inputRegisters[low_index] = (uint16_t)(raw & 0xFFFFU);
+    modbusPort.inputRegisters[high_index] = (uint16_t)(raw >> 16);
+}
+
+static void Modbus_UpdatePowerRegisters(void)
+{
+    float battery_power_w = g_adc_vin_v * g_current_battery_a;
+    float bus_power_w = g_adc_vout_v * g_current_bus_a;
+    float efficiency_percent_x100 = 0.0f;
+    float input_power_abs_w = fabsf(battery_power_w);
+    float output_power_abs_w = fabsf(bus_power_w);
+
+    /* Сохраняем направление потока энергии в знаке обеих мощностей. */
+    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_IN_LOW,
+                               MODBUS_INPUT_REG_PWR_IN_HIGH,
+                               Power_WToInt32(battery_power_w));
+    Modbus_WriteInt32Registers(MODBUS_INPUT_REG_PWR_OUT_LOW,
+                               MODBUS_INPUT_REG_PWR_OUT_HIGH,
+                               Power_WToInt32(bus_power_w));
+
+    /*
+     * КПД рассчитывается только при достаточной входной мощности
+     * и согласованном направлении потока на обеих сторонах.
+     * При малой мощности или переходном рассогласовании записываем 0.
+     */
+    if ((input_power_abs_w >= POWER_EFFICIENCY_MIN_INPUT_W) &&
+        ((battery_power_w >= 0.0f && bus_power_w >= 0.0f) ||
+         (battery_power_w < 0.0f && bus_power_w < 0.0f)))
+    {
+        efficiency_percent_x100 =
+            (output_power_abs_w / input_power_abs_w) * 10000.0f;
+
+        if (efficiency_percent_x100 > 65535.0f)
+            efficiency_percent_x100 = 65535.0f;
+    }
+
+    modbusPort.inputRegisters[MODBUS_INPUT_REG_EFFICIENCY] =
+        (uint16_t)(efficiency_percent_x100 + 0.5f);
+}
+
 static void Modbus_UpdateCurrentRegisters(void)
 {
     /* Регистры 04/05 — батарея/шина, 06/07 — дроссели 1/2. */
@@ -398,7 +466,6 @@ static void DAC2_OUT1_Update(uint32_t elapsed_ms)
 {
     uint32_t phase = elapsed_ms % DAC_TEST_PERIOD_MS;
     uint32_t value;
-
     if (phase < DAC_TEST_RAMP_MS)
     {
         value = (phase * DAC_TEST_MAX) / DAC_TEST_RAMP_MS;
@@ -797,8 +864,7 @@ static void MX_ADC1_Init(void)
   sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
-  sConfig.SingleDiff = ADC_SINGLE_ENDED;
-  sConfig.OffsetNumber = ADC_OFFSET_NONE;
+  sConfig.SingleDiff = ADC_SINGLE_ENDED;  sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
   {
@@ -1198,7 +1264,6 @@ static void MX_DAC2_Init(void)
   /* USER CODE BEGIN DAC2_Init 2 */
 
   /* USER CODE END DAC2_Init 2 */
-
 }
 
 /**
@@ -1598,7 +1663,6 @@ static void MX_USART3_UART_Init(void)
   /* USER CODE BEGIN USART3_Init 0 */
 
   /* USER CODE END USART3_Init 0 */
-
   /* USER CODE BEGIN USART3_Init 1 */
 
   /* USER CODE END USART3_Init 1 */
@@ -1989,6 +2053,9 @@ void ADC_Monitor(void *argument)
     /* Publish voltage values to Modbus FC04 registers 01-03. */
     Modbus_UpdateVoltageRegisters();
 
+    /* Мощности и КПД обновляются вместе с измерениями каждые 10 мс. */
+    Modbus_UpdatePowerRegisters();
+
     /*
      * NTC sampling is decimated to 100 ms. ADC4_IN2 is Rank 2;
      * ADC5_IN10 is Rank 1 (verified in MX_ADC4/5_Init).
@@ -1998,7 +2065,6 @@ void ADC_Monitor(void *argument)
       temperature_divider = 0U;
       NTC_UpdateModbusRegisters(adc4_dma[1], adc5_dma[0]);
     }
-
     /* Integer millivolts avoid requiring float support in printf. */
     vin_mv = (uint32_t)(g_adc_vin_v * 1000.0f + 0.5f);
     vout_mv = (uint32_t)(g_adc_vout_v * 1000.0f + 0.5f);
