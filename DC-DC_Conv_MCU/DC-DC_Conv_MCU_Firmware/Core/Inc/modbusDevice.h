@@ -30,6 +30,9 @@ typedef enum
     MODBUS_INPUT_REG_TEMPERATURE_2   = 8U,  /* Register 09 */
     MODBUS_INPUT_REG_STATUS          = 9U,  /* Register 10 */
 
+	MODBUS_INPUT_REG_PWR_IN_lOW      =11U,  /* Register 12 */
+
+
     /* Registers 11-29 reserved. */
 
     MODBUS_INPUT_REG_ADC1_RANK1      = 29U, /* Register 30 */
