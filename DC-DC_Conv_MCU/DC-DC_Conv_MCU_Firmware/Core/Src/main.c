@@ -1498,10 +1498,22 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
+
+  /*
+   * TC1 повторяет фазу TA1 (группа A+C).
+   * CMP1 таймера C равен CMP2 таймера A (0x51B).
+   * Источники SET/RESET оставляем эквивалентными TA1.
+   */
+  pOutputCfg.SetSource = HRTIM_OUTPUTSET_TIMPER;
+  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP1;
   if (HAL_HRTIM_WaveformOutputConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, HRTIM_OUTPUT_TC1, &pOutputCfg) != HAL_OK)
   {
     Error_Handler();
   }
+
+  /* TD1 сохраняет исходную фазу TB1 (группа B+D). */
+  pOutputCfg.SetSource = HRTIM_OUTPUTSET_TIMCMP1;
+  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMPER;
   if (HAL_HRTIM_WaveformOutputConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_D, HRTIM_OUTPUT_TD1, &pOutputCfg) != HAL_OK)
   {
     Error_Handler();
